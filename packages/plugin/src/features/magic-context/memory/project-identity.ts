@@ -606,14 +606,16 @@ function assertProjectAllowed(directory: string, allowHomeProject: boolean): voi
 export function resolveProjectIdentity(
     directory: string,
     allowHomeProject = homeProjectPermission,
+    options: { cache?: boolean } = {},
 ): string {
-    return runIdentityProbe(probeProjectIdentity(directory, allowHomeProject, true));
+    return runIdentityProbe(probeProjectIdentity(directory, allowHomeProject, true, options));
 }
 
 function* probeProjectIdentity(
     directory: string,
     allowHomeProject: boolean,
     allowRefresh: boolean,
+    options: { cache?: boolean } = {},
 ): IdentityProbe<string> {
     assertProjectAllowed(directory, allowHomeProject);
     const canonical = path.resolve(directory);
@@ -660,7 +662,7 @@ function* probeProjectIdentity(
     }
 
     try {
-        return yield* probeStrictIdentity(directory, allowHomeProject);
+        return yield* probeStrictIdentity(directory, allowHomeProject, options);
     } catch (error) {
         if (error instanceof ProjectIdentityError && shouldUseDirectoryFallback(error)) {
             // Do not cache unborn fallbacks: the first commit must switch the identity to git:.
@@ -694,16 +696,18 @@ function refreshIdentity(directory: string, canonical: string, allowHomeProject:
 export function resolveProjectIdentityOrFallback(
     directory: string,
     allowHomeProject = homeProjectPermission,
+    options: { cache?: boolean } = {},
 ): string {
-    return runIdentityProbe(probeIdentityOrFallback(directory, allowHomeProject));
+    return runIdentityProbe(probeIdentityOrFallback(directory, allowHomeProject, options));
 }
 
 function* probeIdentityOrFallback(
     directory: string,
     allowHomeProject: boolean,
+    options: { cache?: boolean } = {},
 ): IdentityProbe<string> {
     try {
-        return yield* probeProjectIdentity(directory, allowHomeProject, true);
+        return yield* probeProjectIdentity(directory, allowHomeProject, true, options);
     } catch (error) {
         const canonical = path.resolve(directory);
         if (
@@ -819,8 +823,9 @@ export function isUsableProjectIdentity(identity: string | null | undefined): id
 export function resolveProjectIdentityForSession(
     directory: string,
     allowHomeProject = homeProjectPermission,
+    options: { cache?: boolean } = {},
 ): string | undefined {
-    return runIdentityProbe(probeSessionIdentity(directory, allowHomeProject, false));
+    return runIdentityProbe(probeSessionIdentity(directory, allowHomeProject, false, options));
 }
 
 /** Fill the session cache before OpenCode registers the synchronous consumers. */
@@ -846,6 +851,7 @@ function* probeSessionIdentity(
     directory: string,
     allowHomeProject: boolean,
     startup: boolean,
+    options: { cache?: boolean } = {},
 ): IdentityProbe<string | undefined> {
     const resolvedDirectory = path.resolve(directory);
     const cacheKey = `${allowHomeProject ? "1" : "0"}\0${resolvedDirectory}`;
@@ -877,7 +883,7 @@ function* probeSessionIdentity(
     } else {
         const target = isUserHomeDirectory(directory) ? canonicalUserHomeDirectory() : directory;
         try {
-            identity = yield* probeIdentityOrFallback(target, allowHomeProject);
+            identity = yield* probeIdentityOrFallback(target, allowHomeProject, options);
         } catch (error) {
             if (!(error instanceof ProjectIdentityError)) throw error;
             const reason =
