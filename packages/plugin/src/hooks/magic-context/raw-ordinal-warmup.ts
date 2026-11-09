@@ -80,7 +80,7 @@ export type RawOrdinalWarmupReply =
     | { kind: "indexed"; inserted: boolean; measurements?: IndexWorkerMeasurements }
     | { kind: "exact-ordinal-ids"; ids: Array<[number, string | null]> }
     | { kind: "v2-historian"; payload: string }
-    | { kind: "search-archive"; text: string | null }
+    | { kind: "search-archive"; text: string | null; truncated: boolean }
     | { kind: "fts-rowid-backfill"; checkpointFullfsync?: number }
     | { kind: "error"; error: string; code?: string; errcode?: number };
 
@@ -252,7 +252,8 @@ export function runSessionWarmupWorker(
                 finish({ inserted: reply.inserted, measurements: reply.measurements });
             else if (reply.kind === "exact-ordinal-ids") finish({ exactOrdinalIds: reply.ids });
             else if (reply.kind === "v2-historian") finish({ v2Historian: reply.payload });
-            else if (reply.kind === "search-archive") finish({ searchArchive: reply.text });
+            else if (reply.kind === "search-archive")
+                finish({ searchArchive: { text: reply.text, truncated: reply.truncated } });
             else if (reply.kind === "fts-rowid-backfill")
                 finish({ ftsRowidBackfill: true, checkpointFullfsync: reply.checkpointFullfsync });
             else
@@ -373,7 +374,7 @@ type WorkerResult =
     | { inserted: boolean; measurements?: IndexWorkerMeasurements }
     | { exactOrdinalIds: Array<[number, string | null]> }
     | { v2Historian: string }
-    | { searchArchive: string | null }
+    | { searchArchive: { text: string | null; truncated: boolean } }
     | { ftsRowidBackfill: true; checkpointFullfsync?: number }
     | { failure: RawOrdinalWarmupFailureReason; detail: string; code?: string; errcode?: number };
 
