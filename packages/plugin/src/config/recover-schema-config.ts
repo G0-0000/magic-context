@@ -1,5 +1,9 @@
 import { pruneNestedConfigLeaf } from "./prune-config-leaf";
-import { MagicContextConfigSchema, PROTECTED_TOKENS_MIN } from "./schema/magic-context";
+import {
+    isValidWikiSourceRoot,
+    MagicContextConfigSchema,
+    PROTECTED_TOKENS_MIN,
+} from "./schema/magic-context";
 
 const MAX_RECOVERY_ROUNDS = 16;
 const GENERIC_ZOD_PREFIXES = ["Too big", "Too small", "Invalid input", "Invalid", "Expected"];
@@ -60,6 +64,13 @@ export function recoverSchemaConfig(
     // A retry can expose a refinement that did not run with invalid fields.
     // Keep the migrated input so a legacy alias cannot bring back a removed field.
     const patched = { ...migrated };
+    const rawWiki = migrated.wiki;
+    const invalidWikiSourceRoot =
+        typeof rawWiki === "object" &&
+        rawWiki !== null &&
+        !Array.isArray(rawWiki) &&
+        Object.hasOwn(rawWiki, "source_root") &&
+        !isValidWikiSourceRoot((rawWiki as Record<string, unknown>).source_root);
     for (let round = 0; round < MAX_RECOVERY_ROUNDS && !parsed.success; round++) {
         const issues = new Map<string, { paths: PropertyKey[][]; reason?: string }>();
         for (const issue of parsed.error.issues) {
@@ -87,6 +98,14 @@ export function recoverSchemaConfig(
             if (!Object.hasOwn(patched, key)) continue;
             changed = true;
             appendUnique(recoveredTopLevelKeys, key);
+            if (key === "wiki" && invalidWikiSourceRoot) {
+                appendUnique(recoveredFieldPaths, "wiki");
+                delete patched.wiki;
+                warnings.push(
+                    `"wiki": wiki.source_root must be an absolute directory path and non-empty; the whole block was reset to ${JSON.stringify(defaults.wiki)}.`,
+                );
+                continue;
+            }
             const value = patched[key];
             const suffix = reason ? ` ${reason}` : "";
             // In the last round, try block defaults before discarding unrelated settings.

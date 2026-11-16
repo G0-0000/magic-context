@@ -362,6 +362,7 @@ Sources (omit for all):
 - git_commit — commit history; "when did this change" (pair with message for regression hunts)
 - primer — reusable project Q&A distilled from recurring questions; "have we answered this before"
 - note — parked follow-ups with their recorded text; "did we leave a follow-up"
+- wiki — global read-only Markdown corpus; literal content matches with path and line, when enabled in user config
 Use from/to to restrict every source to an inclusive UTC date range.
 ```
 
@@ -386,7 +387,7 @@ Use from/to to restrict every source to an inclusive UTC date range.
     "type": "string"
   },
   "sources": {
-    "description": "Restrict to these sources; omitting it or passing [] searches every source.",
+    "description": "Restrict to these sources; omitting it or passing [] searches every enabled source.",
     "type": "array",
     "items": {
       "type": "string",
@@ -395,7 +396,8 @@ Use from/to to restrict every source to an inclusive UTC date range.
         "message",
         "git_commit",
         "primer",
-        "note"
+        "note",
+        "wiki"
       ]
     }
   }

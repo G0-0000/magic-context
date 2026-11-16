@@ -1821,6 +1821,7 @@ async function setupContext(
                   moduleToolBackends?.backends,
                   (id) => hiddenChildHook.owns(id),
                   embeddings.ensureRegistered,
+                  (sessionID) => readAllForConversion(sessionID),
               )
             : undefined;
     if (tools) cleanup.tools = () => tools.dispose();
