@@ -1229,12 +1229,16 @@ async function selfCheck(context: CacheContext, watermark: CacheWatermark): Prom
  * the saved slot into the same server turn, so restore → generate → save is
  * atomic and no other client can change slot 0 in between.
  *
- * Two failures are retried once each, and both are side-effect free:
+ * Three failures are retried once each, and all of them are side-effect free:
  * - any 409: a concurrent same-name save (`splice_stale`) or explicit model
  *   control reporting the model busy (`model_busy`); the server writes nothing
  *   on that reply, so replaying the whole request is safe.
  * - 404 while restoring: there is no slot to reuse yet (first build). The retry
  *   drops the restore and creates it instead of failing the run.
+ * - 400 while restoring a slot saved by another model: the model fingerprint
+ *   changed, so that slot can never be restored. The retry drops the restore
+ *   and rebuilds the slot without prefix reuse, which keeps the cache
+ *   recoverable instead of failing forever.
  *
  * A `save_error` reply means the slot was not written: the run fails so pending
  * changes are kept for the next attempt. A `skipped_recovery` sidecar is flagged
@@ -1256,6 +1260,7 @@ async function generateAndSave(
         : { save: slotFile };
     let conflictRetried = false;
     let missingRetried = false;
+    let foreignRetried = false;
     while (true) {
         try {
             const reply = await chat(context, input, session);
@@ -1291,6 +1296,19 @@ async function generateAndSave(
                 log("strata-cache save: no saved slot to restore; creating without prefix reuse");
                 continue;
             }
+            if (
+                failure?.status === 400 &&
+                session.restore &&
+                !foreignRetried &&
+                (failure.serverMessage ?? "").toLowerCase().includes("another model")
+            ) {
+                foreignRetried = true;
+                session = { save: slotFile };
+                log(
+                    "strata-cache save: the saved slot belongs to another model; rebuilding without prefix reuse",
+                );
+                continue;
+            }
             throw error;
         }
     }
@@ -1313,9 +1331,10 @@ function unlinkLedgerForRebuild(path: string): void {
 
 /**
  * Restore this project's saved slot so the next chat reuses it as the KV prefix.
- * A missing remote slot (http_404) is the only tolerated failure: there is
- * nothing to reuse yet. Any other failure aborts, since the slot state is then
- * unknown. Returns whether a saved slot was restored.
+ * A missing remote slot (http_404) and a slot saved by another model are the
+ * only tolerated failures: neither can be reused, so both are treated as no
+ * saved slot. Any other failure aborts, since the slot state is then unknown.
+ * Returns whether a saved slot was restored.
  */
 async function restoreSavedSlot(context: CacheContext): Promise<boolean> {
     if (!existsSync(context.connection.prefixPath)) return false;
@@ -1324,6 +1343,14 @@ async function restoreSavedSlot(context: CacheContext): Promise<boolean> {
         return true;
     } catch (error) {
         if (error instanceof Error && error.message === "http_404") return false;
+        // A slot whose model fingerprint differs can never be restored, so it is
+        // treated as absent and the caller rebuilds from the DB snapshot.
+        if (
+            error instanceof StrataCacheRequestError &&
+            error.status === 400 &&
+            (error.serverMessage ?? "").toLowerCase().includes("another model")
+        )
+            return false;
         throw error;
     }
 }
