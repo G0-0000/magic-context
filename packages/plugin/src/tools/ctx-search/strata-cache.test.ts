@@ -369,6 +369,7 @@ type CacheFixture = {
     lockSeenDuringCalls: boolean[];
     failNextChecks: (count: number) => void;
     failRestore: (status: number | null, times?: number) => void;
+    failForeignRestore: (times?: number) => void;
     failSaves: (kind: SaveFailureKind, times?: number) => void;
     onNextSave: (callback: () => void) => void;
     onNextCheck: (callback: () => void) => void;
@@ -383,6 +384,19 @@ function lockCandidates(directory: string): string[] {
     } catch {
         return [];
     }
+}
+
+/** The reply a slot written by another model gets: 400 with the server's own wording. */
+function foreignModelSlotResponse(): Response {
+    return Response.json(
+        {
+            error: {
+                type: "model_mismatch",
+                message: "session file: saved with another model (model fingerprint differs)",
+            },
+        },
+        { status: 400 },
+    );
 }
 
 /**
@@ -418,7 +432,7 @@ async function withCacheFixture(
     process.env.XDG_CONFIG_HOME = configHome;
     process.env.XDG_DATA_HOME = dataHome;
     let failingChecks = 0;
-    let restoreFailures: { status: number; remaining: number } | null = null;
+    let restoreFailures: { status: number; remaining: number; foreign: boolean } | null = null;
     let saveFailures: { kind: SaveFailureKind; remaining: number } | null = null;
     let nextSave: (() => void) | undefined;
     let nextCheck: (() => void) | undefined;
@@ -439,6 +453,7 @@ async function withCacheFixture(
                 calls.push(slotAction ?? "slot");
                 if (restoreFailures && restoreFailures.remaining > 0) {
                     restoreFailures.remaining--;
+                    if (restoreFailures.foreign) return foreignModelSlotResponse();
                     return new Response("restore rejected", { status: restoreFailures.status });
                 }
                 return Response.json({ n_restored: 1 });
@@ -453,6 +468,7 @@ async function withCacheFixture(
             // A restore rides either the bare probe or the composite write.
             if (session?.restore && restoreFailures && restoreFailures.remaining > 0) {
                 restoreFailures.remaining--;
+                if (restoreFailures.foreign) return foreignModelSlotResponse();
                 return new Response("session file: no such file", {
                     status: restoreFailures.status,
                 });
@@ -605,7 +621,11 @@ async function withCacheFixture(
                 failingChecks = count;
             },
             failRestore: (status, times = 1) => {
-                restoreFailures = status === null ? null : { status, remaining: times };
+                restoreFailures =
+                    status === null ? null : { status, remaining: times, foreign: false };
+            },
+            failForeignRestore: (times = 1) => {
+                restoreFailures = { status: 400, remaining: times, foreign: true };
             },
             failSaves: (kind, times = 1) => {
                 saveFailures = { kind, remaining: times };
@@ -2417,6 +2437,31 @@ describe("remote slot lifecycle", () => {
             expect(saves).toHaveLength(2);
             expect(saves[0]?.strata_session).toEqual(saves[1]?.strata_session);
         }, false);
+    });
+
+    it("rebuilds without prefix reuse when the saved slot belongs to another model", async () => {
+        await withCacheFixture(
+            async ({ directory, project, db, failForeignRestore, chatBodies }) => {
+                insertMemory(db, {
+                    projectPath: project,
+                    category: "OPS_RULES",
+                    content: "one memory",
+                });
+                expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+                // The saved slot was written by another model (new drafter, new
+                // fingerprint), so it can never be restored. The run must drop the
+                // restore and rebuild instead of failing forever.
+                failForeignRestore();
+                chatBodies.length = 0;
+                expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+                const sessions = chatSessions(chatBodies) as Array<Record<string, unknown>>;
+                expect(sessions[0]).toEqual({ restore: SLOT_FILE, save: SLOT_FILE });
+                // The retry keeps the save; only the prefix reuse is dropped.
+                expect(sessions[1]).toEqual({ save: SLOT_FILE });
+                expect(sessions[1]?.restore).toBeUndefined();
+            },
+            false,
+        );
     });
 
     it("fails the write on a persistent conflict and publishes nothing", async () => {
