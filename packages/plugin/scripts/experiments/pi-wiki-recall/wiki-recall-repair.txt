@@ -1,0 +1,2 @@
+The previous retrieval-plan response was rejected for this reason: {error}
+Return a corrected plan for the ORIGINAL question above. Output ONLY one JSON object whose sole top-level key is queries, containing one to eight groups that exactly follow the schema and mode-specific fields already provided. Do not answer the question, output a bare array or string, or add reasoning, markdown, a code fence, or explanation. Preserve the original technical identifiers, conditions, and project scope; do not copy unrelated terms from examples.
