@@ -125,6 +125,9 @@ function createCtxSearchTool(deps: CtxSearchToolDeps): ToolDefinition {
             if (!query) {
                 return "Error: 'query' is required.";
             }
+            if (process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
+                log("ctx_search.query", { query: rawQuery, sessionId: toolContext.sessionID, ...(toolContext.messageID !== undefined ? { messageId: toolContext.messageID } : {}) });
+            }
             let dateRange: ReturnType<typeof parseSearchDateRange>;
             try {
                 dateRange = parseSearchDateRange(args.from, args.to);
