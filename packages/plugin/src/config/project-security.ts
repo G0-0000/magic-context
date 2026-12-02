@@ -563,6 +563,7 @@ export function stripUnsafeProjectConfigFields(projectRaw: Record<string, unknow
         "transient_budget_tokens",
         "context_docs_budget_tokens",
         "timeout_ms",
+        "wire_api",
     ] as const;
     const memory = projectRaw.memory;
     if (isPlainObject(memory) && isPlainObject(memory.strata_ask)) {
