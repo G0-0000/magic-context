@@ -209,6 +209,55 @@ describe("strata ask config", () => {
         expect(resolve(8193)).toBe(DEFAULT_TRANSIENT_BUDGET_TOKENS);
     });
 
+    it("maps only the two known wire APIs and leaves the key absent otherwise", () => {
+        const raw = {
+            enabled: true,
+            base_url: "http://localhost:9",
+            api_key: "key",
+            model: "model",
+            project: "git:main",
+            slot_file: "main.bin",
+            prefix_path: "/tmp/main.json",
+            max_tokens: 2048,
+            timeout_ms: 60000,
+        };
+        const resolve = (wire_api?: unknown) =>
+            strataAskConnectionFromConfig({
+                memory: {
+                    strata_ask: {
+                        ...raw,
+                        wire_api: wire_api as "chat" | "responses" | undefined,
+                    },
+                },
+            });
+        expect(resolve()?.wireApi).toBeUndefined();
+        // Unset keeps the parsed connection byte-identical: no key at all.
+        expect(Object.keys(resolve()!).sort()).toEqual([
+            "apiKey",
+            "apiKeyEnv",
+            "baseUrl",
+            "contextDocsBudgetTokens",
+            "maxTokens",
+            "model",
+            "prefixPath",
+            "project",
+            "slotFile",
+            "timeoutMs",
+            "transientBudgetTokens",
+        ]);
+        expect(resolve("responses")?.wireApi).toBe("responses");
+        expect(resolve("chat")?.wireApi).toBe("chat");
+        // An unknown value is ignored exactly like an absent one.
+        expect("wireApi" in resolve("grpc")!).toBe(false);
+        // The schema takes the two known wires, no default, and nothing else.
+        const parse = (value: unknown) =>
+            MagicContextConfigSchema.safeParse({ memory: { strata_ask: { wire_api: value } } });
+        expect(parse("chat").success).toBe(true);
+        expect(parse("responses").success).toBe(true);
+        expect(parse("grpc").success).toBe(false);
+        expect(MagicContextConfigSchema.parse({}).memory.strata_ask).not.toHaveProperty("wire_api");
+    });
+
     it("requires exactly the three target strings", () => {
         const parse = (target: object) =>
             MagicContextConfigSchema.safeParse({ memory: { strata_ask: { targets: [target] } } });
@@ -1052,6 +1101,176 @@ describe("tryStrataAsk", () => {
                 role: "user",
                 content: STRATA_ASK_T4.replace("{status}", "").replace("{q}", "q"),
             },
+        ]);
+    });
+
+    it("carries the same single splice turn on the responses wire and reads its reply", async () => {
+        const seen: Array<{ path: string; body: unknown; auth: string | null }> = [];
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        const server = serve(async (req) => {
+            seen.push({
+                path: new URL(req.url).pathname,
+                body: await req.json(),
+                auth: req.headers.get("Authorization"),
+            });
+            return Response.json({
+                output: [
+                    {
+                        type: "reasoning",
+                        content: [{ type: "reasoning_text", text: "do-not-surface" }],
+                    },
+                    {
+                        type: "message",
+                        role: "assistant",
+                        content: [
+                            { type: "output_text", text: '{"answer":"答' },
+                            { type: "output_text", text: '案一行","memoryIds":[]}' },
+                        ],
+                    },
+                ],
+                session: {
+                    restored: { tokens: 78 },
+                    splice: { base_tokens: 77, delta_tokens: 28, resume: 77, resume_ok: false },
+                },
+            });
+        });
+        try {
+            const result = await tryStrataAsk({
+                query: "sqlite 在哪",
+                config: connection(String(server.url).replace(/\/$/, ""), {
+                    wireApi: "responses",
+                }),
+            });
+            expect(seen.map((row) => row.path)).toEqual(["/v1/responses"]);
+            expect(seen[0]?.auth).toBe("Bearer strata-test-key");
+            expect(seen[0]?.body).toEqual({
+                model: "qwen-test",
+                input: [
+                    {
+                        type: "message",
+                        role: "user",
+                        content: renderQueryMessage("sqlite 在哪"),
+                    },
+                ],
+                max_output_tokens: 2048,
+                store: false,
+                stream: false,
+                strata_session: { restore: "mc-mem-v1.bin", splice: true },
+                reasoning: { effort: "none" },
+            });
+            // Only the message item's output_text parts reach the answer, joined.
+            expect(result).toBe(
+                `答案：\n答案一行\n\n依据记忆：\n无可核验的记忆依据\n${STRATA_ASK_FOOTER}`,
+            );
+            expect(result).not.toContain("do-not-surface");
+            // The responses reply's session block is read like the chat one's.
+            expect(JSON.stringify(logged.mock.calls)).toContain("splice resume missed");
+        } finally {
+            logged.mockRestore();
+        }
+    });
+
+    it("treats a responses reply with no output items as an invalid reply", async () => {
+        const fetchImpl: typeof fetch = async () => Response.json({ output: [] });
+        expect(
+            await tryStrataAskDetailed({
+                query: "q",
+                config: connection("http://127.0.0.1:9", { wireApi: "responses" }),
+                fetchImpl,
+                statusDocument: null,
+            }),
+        ).toEqual({ status: "failed", reason: "invalid_reply" });
+    });
+
+    it("treats a responses reply without an output_text part as an invalid reply", async () => {
+        let output: unknown[] = [];
+        const fetchImpl: typeof fetch = async () => Response.json({ output });
+        const config = connection("http://127.0.0.1:9", { wireApi: "responses" });
+        for (output of [
+            // A reasoning item only: its text is not the answer.
+            [{ type: "reasoning", content: [{ type: "reasoning_text", text: "想一想" }] }],
+            // A message item with no output_text part. A refusal is not the
+            // answer either, even when it quotes the exact miss string.
+            [
+                {
+                    type: "message",
+                    role: "assistant",
+                    content: [{ type: "refusal", refusal: "记忆库中无" }],
+                },
+            ],
+        ]) {
+            expect(
+                await tryStrataAskDetailed({ query: "q", config, fetchImpl, statusDocument: null }),
+            ).toEqual({ status: "failed", reason: "invalid_reply" });
+        }
+    });
+
+    it("marks the sidecar stale on a responses splice failure exactly like the chat wire", async () => {
+        const tmp = tempPrefix();
+        const rows: Array<{ path: string; body: { strata_session?: unknown } }> = [];
+        const server = serve(async (req) => {
+            rows.push({
+                path: new URL(req.url).pathname,
+                body: (await req.json()) as { strata_session?: unknown },
+            });
+            return Response.json(
+                { error: { type: "splice_stale", message: "sidecar cannot splice" } },
+                { status: 409 },
+            );
+        });
+        try {
+            const result = await tryStrataAskDetailed({
+                query: "q",
+                config: connection(String(server.url).replace(/\/$/, ""), {
+                    prefixPath: tmp.prefixPath,
+                    wireApi: "responses",
+                }),
+                statusDocument: null,
+            });
+            expect(result).toEqual({ status: "failed", reason: "http_409" });
+            expect(rows.map((row) => row.path)).toEqual(["/v1/responses"]);
+            expect(rows[0]?.body.strata_session).toEqual({
+                restore: "mc-mem-v1.bin",
+                splice: true,
+            });
+            expect(readSidecarStale(tmp.prefixPath)?.reason).toBe("splice_stale");
+        } finally {
+            tmp.cleanup();
+        }
+    });
+
+    it("keeps the chat wire for an explicit chat value", async () => {
+        const seen: Array<{ path: string; body: Record<string, unknown> }> = [];
+        const fetchImpl: typeof fetch = async (input, init) => {
+            seen.push({
+                path: new URL(String(input)).pathname,
+                body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+            });
+            return Response.json({
+                choices: [
+                    { message: { content: JSON.stringify({ answer: "答案", memoryIds: [] }) } },
+                ],
+            });
+        };
+        const query = { query: "q", fetchImpl, statusDocument: null };
+        const defaulted = await tryStrataAskDetailed({
+            ...query,
+            config: connection("http://127.0.0.1:9"),
+        });
+        const explicit = await tryStrataAskDetailed({
+            ...query,
+            config: connection("http://127.0.0.1:9", { wireApi: "chat" }),
+        });
+        expect(seen.map((row) => row.path)).toEqual([
+            "/v1/chat/completions",
+            "/v1/chat/completions",
+        ]);
+        // Absent and "chat" are one wire: the same body, byte for byte.
+        expect(seen[1]?.body).toEqual(seen[0]?.body);
+        expect(explicit).toEqual(defaulted);
+        expect(seen[0]?.body.input).toBeUndefined();
+        expect(seen[0]?.body.messages).toEqual([
+            { role: "user", content: renderQueryMessage("q") },
         ]);
     });
 

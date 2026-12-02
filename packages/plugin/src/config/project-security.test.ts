@@ -417,6 +417,7 @@ describe("stripUnsafeProjectConfigFields", () => {
                     transient_budget_tokens: 1,
                     context_docs_budget_tokens: 1,
                     timeout_ms: 1,
+                    wire_api: "responses",
                 },
             },
         };
@@ -429,6 +430,7 @@ describe("stripUnsafeProjectConfigFields", () => {
         expect(warnings.join("\n")).toContain("/prefix_path/project/");
         expect(warnings.join("\n")).toContain("transient_budget_tokens");
         expect(warnings.join("\n")).toContain("/context_docs_budget_tokens/");
+        expect(warnings.join("\n")).toContain("wire_api");
         expect(warnings.join("\n")).not.toContain("project-key");
     });
 });
