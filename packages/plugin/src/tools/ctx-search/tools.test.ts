@@ -66,6 +66,24 @@ describe("createCtxSearchTools", () => {
         closeQuietly(db);
     });
 
+    it("traces only enabled nonblank calls with original query whitespace", async () => {
+        const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        const tools = createCtxSearchTools({ db, resolveProjectPath: () => undefined });
+        try {
+            delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            await tools.ctx_search.execute({ query: " off ", from: "invalid" }, toolContext());
+            process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+            await tools.ctx_search.execute({ query: "   " }, toolContext());
+            await tools.ctx_search.execute({ query: "  original  ", from: "invalid" }, toolContext("ses-search", undefined, "msg-1"));
+            expect(logged.mock.calls).toEqual([["ctx_search.query", { query: "  original  ", sessionId: "ses-search", messageId: "msg-1" }]]);
+        } finally {
+            logged.mockRestore();
+            if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
+        }
+    });
+
     it("hosted reranking reaches OpenCode output and cancellation without exposing the key", async () => {
         const originalSearch = searchModule.unifiedSearch;
         // Repeated comparisons must not change retrieval counters and reorder tied hits.
