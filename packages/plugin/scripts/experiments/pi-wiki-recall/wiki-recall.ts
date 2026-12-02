@@ -42,6 +42,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { performance } from "node:perf_hooks";
+import { log } from "../../../src/shared/logger";
 import type {
     GrepCursor,
     GrepOptions,
@@ -795,6 +796,8 @@ function safeTransportField(value: unknown, secret: string | null, limit: number
     return redactForLog(redacted.replace(/\bBearer\s+[^\s,;"']+/gi, "Bearer [redacted]"), secret).slice(0, limit);
 }
 
+const incompleteTraceOutput = new WeakMap<PlannerReply, string>();
+
 export async function callPlanner(
     fetchImpl: FetchLike,
     apiKey: string,
@@ -893,7 +896,7 @@ export async function callPlanner(
             };
         }
         if (payload.status !== "completed") {
-            return {
+            const reply: PlannerReply = {
                 content: null,
                 usage,
                 latencyMs: performance.now() - started,
@@ -901,6 +904,18 @@ export async function callPlanner(
                 httpStatus,
                 responseStatus,
             };
+            if (payload.status === "incomplete" && process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
+                const partial = outputText(payload.output);
+                if (partial !== null) {
+                    try {
+                        assertNoSecret(partial, apiKey);
+                        incompleteTraceOutput.set(reply, partial);
+                    } catch {
+                        // A reflected key must never reach the trace.
+                    }
+                }
+            }
+            return reply;
         }
         const content = outputText(payload.output);
         if (content === null) {
@@ -945,6 +960,10 @@ function reflectsSecret(value: unknown, secret: string): boolean {
         );
     }
     return false;
+}
+
+function redactPlannerOutput(content: string, secret: string | null): string {
+    return redactForLog(content, secret).replace(/\bBearer\s+[^\s,;"']+/gi, "Bearer [redacted]");
 }
 
 function assertNoSecret(content: string, secret: string | null): void {
@@ -1036,6 +1055,17 @@ export async function callPlannerWithRepair(
         try {
             reply = await planner(current);
             if (reply.content !== null) assertNoSecret(reply.content, secret);
+            if (process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
+                const output = reply.error === null ? reply.content ?? undefined : incompleteTraceOutput.get(reply);
+                if (output !== undefined) {
+                    try {
+                        assertNoSecret(output, secret);
+                        log("wiki_recall.output", { output: redactPlannerOutput(output, secret), attempt });
+                    } catch {
+                        // Keep incomplete-response repair unchanged if its text reflects a key.
+                    }
+                }
+            }
             if (reply.content === null || reply.error !== null) failPlan(fixedPlannerError(reply.error));
             const parsed = parsePlannerPlan(reply.content, context);
             groups = parsed.groups;
@@ -1074,7 +1104,7 @@ export async function callPlannerWithRepair(
         }
         const content = error === KEY_REFLECTION_ERROR || reply?.content == null
             ? null
-            : redactForLog(reply.content, secret).replace(/\bBearer\s+[^\s,;"']+/gi, "Bearer [redacted]");
+            : redactPlannerOutput(reply.content, secret);
         const row: PlannerAttempt = {
             attempt,
             plannerValid: groups !== null,

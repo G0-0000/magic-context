@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import * as logger from "../../../src/shared/logger";
 import {
     callPlanner,
     callPlannerWithRepair,
@@ -1360,6 +1361,29 @@ function validationQuestions(count: number): Question[] {
 }
 
 describe("bounded planner repairs", () => {
+    it("traces safe available output only when enabled", async () => {
+        const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        const valid = planWith([literalGroup()]);
+        const request = plannerRequest("q", context, "SYSTEM");
+        const reply = (content: string) => ({ content, usage: null, latencyMs: 1, error: null });
+        try {
+            delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            await callPlannerWithRepair(request, context, async () => reply(valid));
+            process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+            let attempt = 0;
+            await callPlannerWithRepair(request, context, async () => reply(++attempt === 1 ? "invalid JSON Bearer other-credential" : valid));
+            await callPlannerWithRepair(request, context, async () => reply("reflected-secret"), "reflected-secret");
+            expect(logged.mock.calls).toEqual([
+                ["wiki_recall.output", { output: "invalid JSON Bearer [redacted]", attempt: 1 }],
+                ["wiki_recall.output", { output: valid, attempt: 2 }],
+            ]);
+        } finally {
+            logged.mockRestore();
+            if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
+        }
+    });
     it("repairs a schema 502 using the resource and preserves the request prefix", async () => {
         const key = "sk-test-secret";
         const request = plannerRequest("original question", "ontology bytes\n", "SYSTEM");
@@ -1452,6 +1476,38 @@ describe("bounded planner repairs", () => {
             }, "key", request));
             expect(result).toMatchObject({ firstPassValid: false, valid: true, totalAttempts: 2, retryCount: 1 });
             expect(calls).toBe(2);
+        }
+        const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        const valid = planWith([literalGroup()]);
+        try {
+            process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+            let calls = 0;
+            const result = await validatePlan("SYSTEM", "q", context, (request) => callPlanner(async () => {
+                calls += 1;
+                return calls === 1
+                    ? responsesEnvelope(PLANNER_MODEL, "partial Bearer other-credential", { status: "incomplete" })
+                    : responsesEnvelope(PLANNER_MODEL, valid);
+            }, "provider-secret", request), "provider-secret");
+            expect(result).toMatchObject({ valid: true, totalAttempts: 2, retryCount: 1 });
+            expect(result.attempts[0]).toMatchObject({ output: null, error: "planner reply did not finish normally" });
+            expect(logged.mock.calls).toEqual([
+                ["wiki_recall.output", { output: "partial Bearer [redacted]", attempt: 1 }],
+                ["wiki_recall.output", { output: valid, attempt: 2 }],
+            ]);
+            logged.mockClear();
+            calls = 0;
+            await validatePlan("SYSTEM", "q", context, (request) => callPlanner(async () => {
+                calls += 1;
+                return calls === 1
+                    ? responsesEnvelope(PLANNER_MODEL, "partial provider-secret", { status: "incomplete" })
+                    : responsesEnvelope(PLANNER_MODEL, valid);
+            }, "provider-secret", request), "provider-secret");
+            expect(logged.mock.calls).toEqual([["wiki_recall.output", { output: valid, attempt: 2 }]]);
+        } finally {
+            logged.mockRestore();
+            if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
         }
     });
 

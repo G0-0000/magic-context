@@ -44,6 +44,28 @@ import {
 import { createCtxSearchTool, resolvePiStrataAsk } from "./ctx-search";
 
 describe("createCtxSearchTool", () => {
+	it("traces only enabled nonblank calls with original query whitespace", async () => {
+		const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+		const logged = spyOn(logger, "log").mockImplementation(() => {});
+		const db = createTestDb();
+		const tool = createCtxSearchTool({ db });
+		const ctx = fakeContext("ses-search") as never;
+		const invoke = (query: string) => tool.execute("call-1", { query, from: "invalid" }, new AbortController().signal, undefined, ctx);
+		try {
+			delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+			await invoke(" off ");
+			process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+			await invoke("   ");
+			await invoke("  original  ");
+			expect(logged.mock.calls.filter(([event]) => event === "ctx_search.query")).toEqual([["ctx_search.query", { query: "  original  ", sessionId: "ses-search", toolCallId: "call-1" }]]);
+		} finally {
+			logged.mockRestore();
+			closeQuietly(db);
+			if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+			else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
+		}
+	});
+
 	it("hosted reranking reaches Pi output and cancellation without exposing the key", async () => {
 		const originalSearch = searchModule.unifiedSearch;
 		// Repeated comparisons must not change retrieval counters and reorder tied hits.

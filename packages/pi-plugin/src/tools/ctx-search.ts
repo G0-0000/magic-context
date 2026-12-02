@@ -210,6 +210,9 @@ export function createCtxSearchTool(
 					isError: true,
 				};
 			}
+			if (process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
+				log("ctx_search.query", { query: rawQuery, sessionId: ctx.sessionManager.getSessionId(), toolCallId });
+			}
 			let dateRange: ReturnType<typeof parseSearchDateRange>;
 			try {
 				dateRange = parseSearchDateRange(params.from, params.to);
