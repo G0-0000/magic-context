@@ -18,6 +18,7 @@ import {
     parseArgs,
     parseContext,
     parsePlan,
+    parsePlannerPlan,
     PLANNER_MODEL,
     PLANNER_REPAIR_PATH,
     PLANNER_SCHEMA_PATH,
@@ -238,7 +239,7 @@ function pathGroup(changes: Partial<PathGroup> = {}): PathGroup {
 }
 
 function planWith(groups: unknown[]): string {
-    return JSON.stringify({ queries: groups });
+    return JSON.stringify({ queries: groups, embedding_queries: ["Find the relevant documentation"] });
 }
 
 interface FakeConfig {
@@ -408,6 +409,7 @@ function environment(config: FakeConfig = {}): Environment {
     const fetchCalls: { url: string; init: RequestInit }[] = [];
     const plans: Record<string, unknown> = {
         "alpha beta": {
+            embedding_queries: ["Find alpha beta documentation"],
             queries: [
                 {
                     mode: "multiGrep_literal",
@@ -634,8 +636,12 @@ describe("planner request payload", () => {
         const schema = loadPlannerSchema();
         expect(schema).toEqual(JSON.parse(readFileSync(PLANNER_SCHEMA_PATH, "utf8")));
         expect(schema.additionalProperties).toBe(false);
-        expect(schema.required).toEqual(["queries"]);
+        expect(schema.required).toEqual(["queries", "embedding_queries"]);
         const properties = schema.properties as Record<string, Record<string, unknown>>;
+        const embedding = properties.embedding_queries!;
+        expect(embedding.minItems).toBe(1);
+        expect(embedding.maxItems).toBe(2);
+        expect(embedding.items).toEqual({ type: "string", minLength: 1, pattern: "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])" });
         const queries = properties.queries!;
         expect(queries.minItems).toBe(1);
         expect(queries.maxItems).toBe(8);
@@ -691,6 +697,10 @@ describe("planner request payload", () => {
         ((noLiteral.properties.queries.items.oneOf[0]!.properties as Record<string, Record<string, unknown>>).keywords!).minItems = undefined;
         write(path, JSON.stringify(noLiteral));
         expect(() => loadPlannerSchema(path)).toThrow("keyword");
+        const noEmbedding = clone() as typeof base & { required: string[] };
+        noEmbedding.required = ["queries"];
+        write(path, JSON.stringify(noEmbedding));
+        expect(() => loadPlannerSchema(path)).toThrow("embedding_queries");
     });
 
     it("posts the approved Responses body to the Responses endpoint without Chat fields", async () => {
@@ -2662,6 +2672,7 @@ describe("run artifacts", () => {
         write(paths.context, JSON.stringify(context, null, 2));
         write(paths.prompt, JSON.stringify({ instructions: ["SYSTEM"] }));
         const plan = {
+            embedding_queries: ["Find alpha documentation"],
             queries: [
                 literalGroup({ keywords: ["alpha"], must_keywords: [] }),
                 pathGroup({ query: "first" }),
@@ -2707,6 +2718,7 @@ describe("run artifacts", () => {
         };
         const row = artifact.rows[0]!;
         expect(row.planner).toMatchObject({ valid: true, error: null });
+        expect(row.embedding_queries).toEqual(["Find alpha documentation"]);
         // Both path groups ran; the six candidate documents exceed the five-shard
         // budget, so a per-group budget would show shards from the second group.
         expect(finder!.calls.fileSearch.map((call) => call.query)).toContain("first");
@@ -2994,6 +3006,34 @@ describe("literal core keywords", () => {
         expect(result.error).toContain("core_keywords");
         const valid = await validatePlan("SYSTEM", "q", context, async () => ({ content: planWith([literalGroup()]), usage: null, latencyMs: 1, error: null }));
         expect(valid.valid).toBe(true);
+    });
+
+    it("preserves embedding queries in order and allows archived plans without them", async () => {
+        const groups = [literalGroup()];
+        const embedding_queries = ["How does Pi handle context?", "Where is its history stored?"];
+        const raw = JSON.stringify({ queries: groups, embedding_queries });
+        expect(parsePlannerPlan(raw, context)).toEqual({ groups, embedding_queries });
+        expect(parsePlannerPlan(JSON.stringify({ queries: groups }), context)).toEqual({ groups });
+        const planner = async () => ({ content: raw, usage: null, latencyMs: 1, error: null });
+        expect((await validatePlan("SYSTEM", "q", context, planner)).embedding_queries).toEqual(embedding_queries);
+        expect((await resolvePlan("SYSTEM", "q", context, planner)).embedding_queries).toEqual(embedding_queries);
+        expect(parsePlannerPlan(JSON.stringify({ queries: groups, embedding_queries: ["One question?"] }), context).embedding_queries).toEqual(["One question?"]);
+    });
+
+    it("rejects malformed embedding queries in archives and missing or malformed fresh fields", async () => {
+        const groups = [literalGroup()];
+        const invalid = [null, "question", [], [""], ["   "], [" question"], ["question "], ["question\n"], [1], ["one", "two", "three"]];
+        for (const embedding_queries of invalid) {
+            const raw = JSON.stringify({ queries: groups, embedding_queries });
+            expect(() => parsePlannerPlan(raw, context)).toThrow("embedding_queries");
+            const result = await validatePlan("SYSTEM", "q", context, async () => ({ content: raw, usage: null, latencyMs: 1, error: null }));
+            expect(result.valid).toBe(false);
+            expect(result.embedding_queries).toBeNull();
+        }
+        const old = JSON.stringify({ queries: groups });
+        const result = await validatePlan("SYSTEM", "q", context, async () => ({ content: old, usage: null, latencyMs: 1, error: null }));
+        expect(result.valid).toBe(false);
+        expect(result.error).toContain("embedding_queries");
     });
 
     it("deduplicates absent and empty core lists but distinguishes different lists", () => {

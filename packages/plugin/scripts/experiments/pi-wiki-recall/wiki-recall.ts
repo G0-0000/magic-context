@@ -232,6 +232,7 @@ export interface PlannerAttempt {
 
 export interface PlanResolution {
     groups: QueryGroup[];
+    embedding_queries: string[] | null;
     valid: boolean;
     error: string | null;
     fallback: boolean;
@@ -248,6 +249,7 @@ export interface PlanValidation {
     valid: boolean;
     /** Null on any failure: the pure validator never substitutes a fallback plan. */
     groups: QueryGroup[] | null;
+    embedding_queries: string[] | null;
     error: string | null;
     /** Sanitized planner output, withheld when it reflects the current API key. */
     content: string | null;
@@ -575,7 +577,7 @@ function groupSignature(group: QueryGroup): string {
     return JSON.stringify([group.mode, sorted(group.projects), sorted(group.categories), group.query]);
 }
 
-export function parsePlan(raw: string, context: RuntimeContext): QueryGroup[] {
+export function parsePlannerPlan(raw: string, context: RuntimeContext): { groups: QueryGroup[]; embedding_queries?: string[] } {
     let value: unknown;
     try {
         value = JSON.parse(raw);
@@ -583,7 +585,18 @@ export function parsePlan(raw: string, context: RuntimeContext): QueryGroup[] {
         return failPlan("planner output is not strict JSON");
     }
     if (!isObject(value)) failPlan("planner output must be one JSON object");
-    checkKeys(value, ["queries"], [], "planner output", failPlan);
+    checkKeys(value, ["queries"], ["embedding_queries"], "planner output", failPlan);
+    let embedding_queries: string[] | undefined;
+    if (Object.hasOwn(value, "embedding_queries")) {
+        const entries = planArray(value.embedding_queries, "planner output.embedding_queries");
+        if (entries.length < 1 || entries.length > 2) failPlan("planner output.embedding_queries must contain 1-2 strings");
+        embedding_queries = entries.map((entry, index) => {
+            if (typeof entry !== "string" || !entry.length || entry.trim() !== entry) {
+                failPlan(`planner output.embedding_queries[${index}] must be a non-empty trimmed string`);
+            }
+            return entry;
+        });
+    }
     const queries = planArray(value.queries, "planner output.queries");
     if (queries.length < 1 || queries.length > MAX_GROUPS) {
         failPlan(`planner output must contain 1-${MAX_GROUPS} query groups`);
@@ -602,7 +615,11 @@ export function parsePlan(raw: string, context: RuntimeContext): QueryGroup[] {
     if (!groups.some((group) => group.mode !== "fileSearch_path")) {
         failPlan("planner output must include at least one content group (multiGrep_literal or grep_fuzzy)");
     }
-    return groups;
+    return embedding_queries === undefined ? { groups } : { groups, embedding_queries };
+}
+
+export function parsePlan(raw: string, context: RuntimeContext): QueryGroup[] {
+    return parsePlannerPlan(raw, context).groups;
 }
 
 export function fallbackPlan(question: string): LiteralGroup | null {
@@ -633,7 +650,7 @@ export const PLANNER_REPAIR_PATH = join(HERE, "wiki-recall-repair.txt");
 
 /**
  * Reads and structurally checks the adjacent planner-schema resource: closed
- * root object, `queries` the only required key, 1-8 groups, three mode-specific
+ * root object, required `queries` and `embedding_queries`, 1-8 groups, three mode-specific
  * group schemas, at least one content group in the root plan, and a nonempty
  * keyword list in every literal group. The branch bodies are
  * covered by the offline tests.
@@ -649,11 +666,17 @@ export function loadPlannerSchema(path: string = PLANNER_SCHEMA_PATH): PlannerSc
     if (value.type !== "object" || value.additionalProperties !== false) {
         fail("planner schema root must be a closed object");
     }
-    if (JSON.stringify(value.required) !== JSON.stringify(["queries"])) {
-        fail("planner schema root must require exactly queries");
+    if (JSON.stringify(value.required) !== JSON.stringify(["queries", "embedding_queries"])) {
+        fail("planner schema root must require exactly queries and embedding_queries");
     }
     const properties = value.properties;
     if (!isObject(properties)) fail("planner schema root has no properties object");
+    const embedding = properties.embedding_queries;
+    if (!isObject(embedding) || embedding.type !== "array" || embedding.minItems !== 1 || embedding.maxItems !== 2 ||
+        !isObject(embedding.items) || embedding.items.type !== "string" || embedding.items.minLength !== 1 ||
+        embedding.items.pattern !== "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])") {
+        fail("planner schema embedding_queries must contain 1-2 non-empty trimmed strings");
+    }
     const queries = properties.queries;
     if (!isObject(queries) || queries.type !== "array") fail("planner schema queries must be an array");
     if (queries.minItems !== 1 || queries.maxItems !== MAX_GROUPS) {
@@ -1007,18 +1030,23 @@ export async function callPlannerWithRepair(
         };
         let reply: PlannerReply | null = null;
         let groups: QueryGroup[] | null = null;
+        let embedding_queries: string[] | null = null;
         let error: string | null = null;
         let correctable: string | null = null;
         try {
             reply = await planner(current);
             if (reply.content !== null) assertNoSecret(reply.content, secret);
             if (reply.content === null || reply.error !== null) failPlan(fixedPlannerError(reply.error));
-            groups = parsePlan(reply.content, context);
+            const parsed = parsePlannerPlan(reply.content, context);
+            groups = parsed.groups;
+            if (parsed.embedding_queries === undefined) failPlan("planner output is missing field: embedding_queries");
+            embedding_queries = parsed.embedding_queries;
             if (groups.some((group) => group.mode === "multiGrep_literal" && group.core_keywords === undefined)) {
                 failPlan("planner literal group is missing field: core_keywords");
             }
         } catch (caught) {
             groups = null;
+            embedding_queries = null;
             error = plannerErrorCode(caught);
             const status = reply?.httpStatus ?? null;
             const successfulHttp = status !== null && status >= 200 && status < 300;
@@ -1064,6 +1092,7 @@ export async function callPlannerWithRepair(
             return {
                 valid: row.plannerValid,
                 groups,
+                embedding_queries,
                 error: row.error,
                 content: row.output,
                 usage: row.usage,
@@ -1109,6 +1138,7 @@ export async function resolvePlan(
     if (validation.valid && validation.groups !== null) {
         return {
             groups: validation.groups,
+            embedding_queries: validation.embedding_queries,
             valid: true,
             error: null,
             fallback: false,
@@ -1123,6 +1153,7 @@ export async function resolvePlan(
     const fallback = fallbackPlan(question);
     return {
         groups: fallback === null ? [] : [fallback],
+        embedding_queries: null,
         valid: false,
         error: validation.error,
         fallback: fallback !== null,
@@ -1803,6 +1834,7 @@ export interface RunRow {
         latencyMs: number | null;
     };
     plan: QueryGroup[];
+    embedding_queries: string[] | null;
     groupCount: number;
     groups: GroupSummary[];
     scopeFallbacks: number[];
@@ -1952,6 +1984,7 @@ export async function run(
                     latencyMs: resolution.latencyMs,
                 },
                 plan: resolution.groups,
+                embedding_queries: resolution.embedding_queries,
                 groupCount: resolution.groups.length,
                 groups: summaries,
                 scopeFallbacks: summaries
