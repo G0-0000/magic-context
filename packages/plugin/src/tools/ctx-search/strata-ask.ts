@@ -1,12 +1,13 @@
 /**
  * Bare ctx_search → Strata session-file cache.
  *
- * A query is ONE `POST /v1/chat/completions` carrying just the new user turn
- * plus `strata_session: { restore, splice: true }`. The server restores the
- * saved slot, splices the base into the prompt and runs the completion inside
- * one fifo turn, so no other client — and no other Magic Context process — can
- * clobber slot 0 in between. The base tokens come from the server-side token
- * sidecar, not from a locally replayed prefix.
+ * A query is ONE `POST /v1/chat/completions` — or, when the connection's
+ * `wireApi` is `"responses"`, the same turn on `POST /v1/responses` — carrying
+ * just the new user turn plus `strata_session: { restore, splice: true }`. The
+ * server restores the saved slot, splices the base into the prompt and runs the
+ * completion inside one fifo turn, so no other client — and no other Magic
+ * Context process — can clobber slot 0 in between. The base tokens come from the
+ * server-side token sidecar, not from a locally replayed prefix.
  *
  * That one turn carries three things together: the status document (the memory
  * changes the archived copy does not carry yet, read from the ledger beside
@@ -168,6 +169,14 @@ export interface StrataAskConnection {
     timeoutMs: number;
     transientBudgetTokens: number;
     contextDocsBudgetTokens: number;
+    /**
+     * Wire API carrying the one composite query request. `"chat"` (and an
+     * absent value, which is the default) posts `POST /v1/chat/completions`
+     * exactly as before; `"responses"` posts the same single turn to
+     * `POST /v1/responses` as one user input message. Opt-in only: the chat
+     * path is byte-identical whenever this is not `"responses"`.
+     */
+    wireApi?: "chat" | "responses";
 }
 
 export interface StrataAskConfigSource {
@@ -190,6 +199,7 @@ export interface StrataAskConfigSource {
             max_tokens?: number;
             timeout_ms?: number;
             transient_budget_tokens?: number;
+            wire_api?: "chat" | "responses";
         };
     };
 }
@@ -269,6 +279,10 @@ export function strataAskConnectionFromConfig(
     const maxTokens = raw.max_tokens;
     const timeoutMs = raw.timeout_ms;
     const contextDocsBudgetTokens = raw.context_docs_budget_tokens;
+    // Only the two known wires count; anything else leaves the key absent, so
+    // the chat path is what an unrecognised value falls back to.
+    const wireApi =
+        raw.wire_api === "responses" || raw.wire_api === "chat" ? raw.wire_api : undefined;
     if (
         typeof maxTokens !== "number" ||
         !Number.isFinite(maxTokens) ||
@@ -303,6 +317,8 @@ export function strataAskConnectionFromConfig(
             contextDocsBudgetTokens <= 32768
                 ? contextDocsBudgetTokens
                 : DEFAULT_CONTEXT_DOCS_BUDGET_TOKENS,
+        // Spread so an unset wire keeps the returned object byte-identical.
+        ...(wireApi ? { wireApi } : {}),
     };
 }
 
@@ -775,6 +791,34 @@ interface AskRequest {
     db?: Database;
 }
 
+/**
+ * A Responses reply in the shape `outcomeOf` reads: the content of the single
+ * `choices[0].message` is the `text` of every `output[]` message item's
+ * `output_text` part, in order, joined into one string. Only those parts count —
+ * a reasoning item and a refusal part carry no `output_text`, so neither ever
+ * reaches the answer. Nothing else is produced: a splice observation reads the
+ * raw reply body, not this mapping.
+ */
+function responsesReplyAsChat(json: unknown): unknown {
+    if (!json || typeof json !== "object" || Array.isArray(json)) return json;
+    const output = (json as { output?: unknown }).output;
+    const parts: string[] = [];
+    if (Array.isArray(output)) {
+        for (const item of output) {
+            if (!item || typeof item !== "object") continue;
+            const message = item as { type?: unknown; content?: unknown };
+            if (message.type !== "message" || !Array.isArray(message.content)) continue;
+            for (const part of message.content) {
+                if (!part || typeof part !== "object") continue;
+                const text = part as { type?: unknown; text?: unknown };
+                if (text.type === "output_text" && typeof text.text === "string")
+                    parts.push(text.text);
+            }
+        }
+    }
+    return { choices: [{ message: { content: parts.join("") } }] };
+}
+
 /** `choices[0].message.content` only; `reasoning_content` never reaches the answer. */
 function outcomeOf(
     json: unknown,
@@ -887,22 +931,32 @@ async function askOnce(args: AskRequest): Promise<StrataAskOutcome> {
     if (!apiKey) return fallback("missing_key");
     if (!/^https?:\/\//.test(args.config.baseUrl)) return fallback("invalid_endpoint");
 
+    const content = renderQueryMessage(args.query, args.transient, args.statusDocument);
+    const responses = args.config.wireApi === "responses";
     const chat = await postWithDeadline({
-        url: `${args.config.baseUrl}/v1/chat/completions`,
-        body: {
-            model: args.config.model,
-            // Splice carries only the new turn: no system role, no replayed prefix.
-            messages: [
-                {
-                    role: "user",
-                    content: renderQueryMessage(args.query, args.transient, args.statusDocument),
-                },
-            ],
-            max_tokens: args.config.maxTokens,
-            stream: false,
-            strata_session: { restore: args.config.slotFile, splice: true },
-            ...strataNoThinking(),
-        },
+        url: `${args.config.baseUrl}${responses ? "/v1/responses" : "/v1/chat/completions"}`,
+        body: responses
+            ? {
+                  model: args.config.model,
+                  // The same one-turn splice, as a single Responses input message.
+                  input: [{ type: "message", role: "user", content }],
+                  max_output_tokens: args.config.maxTokens,
+                  // This server is stateless and keeps its own session file: a
+                  // foreign base_url must never be asked to store the reply.
+                  store: false,
+                  stream: false,
+                  strata_session: { restore: args.config.slotFile, splice: true },
+                  reasoning: { effort: "none" },
+              }
+            : {
+                  model: args.config.model,
+                  // Splice carries only the new turn: no system role, no replayed prefix.
+                  messages: [{ role: "user", content }],
+                  max_tokens: args.config.maxTokens,
+                  stream: false,
+                  strata_session: { restore: args.config.slotFile, splice: true },
+                  ...strataNoThinking(),
+              },
         apiKey,
         caller: args.signal,
         timeoutMs: args.config.timeoutMs,
@@ -925,7 +979,7 @@ async function askOnce(args: AskRequest): Promise<StrataAskOutcome> {
     }
     logSessionObservations(chat.json);
     return outcomeOf(
-        chat.json,
+        responses ? responsesReplyAsChat(chat.json) : chat.json,
         args.config,
         args.allowExternalRefs ?? Boolean(args.transient),
         args.db,

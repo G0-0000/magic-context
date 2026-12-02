@@ -1285,6 +1285,8 @@ export interface MagicContextConfig {
             max_tokens: number;
             transient_budget_tokens: number;
             timeout_ms: number;
+            /** Wire API for the one composite query request; unset means chat. */
+            wire_api?: "chat" | "responses";
         };
     };
     /**
@@ -1823,7 +1825,7 @@ export const MagicContextConfigSchema = z
                             .string()
                             .optional()
                             .describe(
-                                "User-level model id for POST /v1/chat/completions. Project values are ignored.",
+                                "User-level model id for the one composite query request. Project values are ignored.",
                             ),
                         slot_file: z
                             .string()
@@ -1889,6 +1891,12 @@ export const MagicContextConfigSchema = z
                             .describe(
                                 "User-level deadline in milliseconds for the one composite query request and for each write-side HTTP call (min: 1, max: 600000, default: 60000). Also cancelled by the caller abort signal. Project values are ignored.",
                             ),
+                        wire_api: z
+                            .enum(["chat", "responses"])
+                            .optional()
+                            .describe(
+                                'User-level wire API for the one composite query request. "chat" (the default when unset) posts POST /v1/chat/completions; "responses" posts the same single turn to POST /v1/responses. Opt-in: the chat path is unchanged whenever this is unset. Project values are ignored.',
+                            ),
                     })
                     .default({
                         enabled: false,
@@ -1898,7 +1906,7 @@ export const MagicContextConfigSchema = z
                         timeout_ms: 60000,
                     })
                     .describe(
-                        'Bare ctx_search queries may be answered from a Strata session-file cache when enabled, the user-level connection is complete, and the call directory\'s project identity matches the primary project or an additional target; a project may set only enabled. A query is one composite POST /v1/chat/completions that carries only the new user turn plus strata_session restore and splice: the server restores the slot, splices the base from its token sidecar and answers inside one serialized turn, so timeout_ms bounds that single request and the client never replays prefix.json. For bare queries, non-memory classic retrieval runs first and its summaries are fused into the slot query, so a slot miss returns those classic results; for sources:["memory"] queries a slot miss is terminal (记忆库中无, no classic run), while transport errors and identity mismatches fall back to classic retrieval. A splice the sidecar cannot serve (splice_stale, splice_base_seam, splice_render_mismatch) is answered through the older restore-then-replay flow, byte-identically, and leaves a rebuild marker beside prefix_path for the write side. Not sampled by live reload.',
+                        'Bare ctx_search queries may be answered from a Strata session-file cache when enabled, the user-level connection is complete, and the call directory\'s project identity matches the primary project or an additional target; a project may set only enabled. A query is one composite request — POST /v1/chat/completions by default, or POST /v1/responses when wire_api is "responses" — that carries only the new user turn plus strata_session restore and splice: the server restores the slot, splices the base from its token sidecar and answers inside one serialized turn, so timeout_ms bounds that single request and the client never replays prefix.json. For bare queries, non-memory classic retrieval runs first and its summaries are fused into the slot query, so a slot miss returns those classic results; for sources:["memory"] queries a slot miss is terminal (记忆库中无, no classic run), while transport errors and identity mismatches fall back to classic retrieval. A splice the sidecar cannot serve (splice_stale, splice_base_seam, splice_render_mismatch) is answered through the older restore-then-replay flow, byte-identically, and leaves a rebuild marker beside prefix_path for the write side. Not sampled by live reload.',
                     ),
             })
             .default({
