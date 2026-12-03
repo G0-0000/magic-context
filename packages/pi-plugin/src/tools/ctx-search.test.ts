@@ -29,6 +29,7 @@ import * as wikiSearchModule from "@magic-context/core/features/magic-context/wi
 import * as logger from "@magic-context/core/shared/logger";
 import { closeQuietly } from "@magic-context/core/shared/sqlite-helpers";
 import { statusChangesPathFor } from "@magic-context/core/tools/ctx-search/flow-render";
+import { createWikiDisabledMemoryFixture, createWikiTestFixture } from "@magic-context/core/tools/ctx-search/__tests__/wiki-fixture";
 import {
 	STRATA_ASK_FOOTER,
 	STRATA_ASK_T4,
@@ -41,7 +42,8 @@ import {
 	toolResultMessage,
 	userMessage,
 } from "../test-utils.test";
-import { createCtxSearchTool, resolvePiStrataAsk } from "./ctx-search";
+import { loadPiConfigDetailed } from "../config";
+import { createCtxSearchTool, resolvePiStrataAsk, resolvePiWikiStrataConnection } from "./ctx-search";
 
 describe("createCtxSearchTool", () => {
 	it("traces only enabled nonblank calls with original query whitespace", async () => {
@@ -190,27 +192,19 @@ describe("createCtxSearchTool", () => {
 		db.prepare(
 			"INSERT INTO session_meta (session_id, memory_block_ids) VALUES (?, ?)",
 		).run("ses-pi-wiki-id", JSON.stringify([visible.id]));
-		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-			hits: [
-				{
-					path: "guides/wiki.md",
-					line: 7,
-					snippet: "Wiki fixture hit",
-					preview: "Wiki fixture hit",
-					modifiedAtMs: Date.parse("2026-01-15T00:00:00.000Z"),
-				},
-			],
-			partial: false,
-		});
+		const fixture = createWikiTestFixture(db, "git:pi-wiki-id", "Wiki fixture hit", "guides/wiki.md");
+		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
 		try {
 			const tool = createCtxSearchTool({
 				db,
 				memoryEnabled: true,
-				embeddingEnabled: false,
-				wiki: { enabled: true, source_root: "/tmp/global-wiki" },
+				embeddingEnabled: true,
+				wiki: fixture.wiki,
+				resolveStrataAsk: fixture.resolveStrataAsk,
+				resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
 				resolveProjectIdentity: () => "git:pi-wiki-id",
 			});
-			const ctx = fakeContext("ses-pi-wiki-id") as never;
+			const ctx = fakeContext("ses-pi-wiki-id", "/repo/pi-wiki-id") as never;
 
 			for (const memory of [visible, invisible]) {
 				const result = await tool.execute(
@@ -223,6 +217,7 @@ describe("createCtxSearchTool", () => {
 				const text = result.content[0]?.text ?? "";
 				expect(text).toContain("[wiki]");
 				expect(text).toContain("Wiki fixture hit");
+				expect(text).toContain("guides/wiki.md");
 			}
 			expect(wiki).toHaveBeenCalledTimes(2);
 			expect(wiki.mock.calls.map((call) => call[0]?.query)).toEqual([
@@ -238,6 +233,7 @@ describe("createCtxSearchTool", () => {
 			);
 			expect(mixed.content[0]?.text).toContain("[memory]");
 			expect(wiki).toHaveBeenCalledTimes(2);
+			expect(fixture.resolverCalls).toHaveLength(2);
 			const withoutMemory = await tool.execute(
 				"wiki-id-without-memory",
 				{ query: `#${invisible.id}`, sources: ["note", "wiki"] },
@@ -248,8 +244,59 @@ describe("createCtxSearchTool", () => {
 			expect(withoutMemory.content[0]?.text).toContain("[wiki]");
 			expect(withoutMemory.content[0]?.text).not.toContain("[memory]");
 			expect(wiki).toHaveBeenCalledTimes(3);
+			expect(fixture.resolverCalls).toEqual(Array(3).fill("/repo/pi-wiki-id"));
+			expect(fixture.answerRequests).toHaveLength(0);
+			expect(fixture.plannerRequests).toHaveLength(3);
+			for (const call of fixture.plannerRequests) {
+				expect(call.url).toBe("http://127.0.0.1:8080/v1/chat/completions");
+				expect(call.init.redirect).toBe("error");
+				expect(call.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer dummy-key" });
+				expect(call.body.strata_session).toEqual({ restore: fixture.wiki.slot });
+				expect(JSON.stringify(call.body.strata_session)).not.toContain(fixture.connection.slotFile);
+			}
 		} finally {
 			wiki.mockRestore();
+			fixture.cleanup();
+			closeQuietly(db);
+		}
+	});
+
+	it("uses Wiki connection with project-memory ask disabled", async () => {
+		const db = createTestDb();
+		const fixture = createWikiDisabledMemoryFixture(db);
+		try {
+			expect(resolvePiStrataAsk(fixture.cwd)).toBeNull();
+			const tool = createCtxSearchTool({
+				db, embeddingEnabled: true, wiki: fixture.wiki,
+				resolveProjectIdentity: () => fixture.project, resolveStrataAsk: resolvePiStrataAsk,
+				readMessages: () => [],
+			});
+			const ctx = fakeContext("ses-pi-wiki-disabled", fixture.cwd) as never;
+			const result = await tool.execute("wiki", { query: "wiki fixture", sources: ["wiki"] },
+				new AbortController().signal, undefined, ctx);
+			expect(result.content[0]?.text).toContain("[wiki]");
+			expect(fixture.plannerRequests).toHaveLength(1);
+			expect(fixture.plannerRequests[0]!.url).toBe(`${fixture.answerBaseUrl}/v1/chat/completions`);
+			expect(fixture.plannerRequests[0]!.body.strata_session).toEqual({ restore: fixture.wiki.slot });
+			expect(fixture.plannerRequests[0]!.init.redirect).toBe("error");
+			expect(fixture.plannerRequests[0]!.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer dummy-key" });
+			expect(fixture.answerRequests).toHaveLength(0);
+			const memory = await tool.execute("memory", { query: "wiki fixture", sources: ["memory"] },
+				new AbortController().signal, undefined, ctx);
+			expect(memory.content[0]?.text).not.toContain(STRATA_ASK_FOOTER);
+			expect(fixture.plannerRequests).toHaveLength(1);
+			expect(fixture.answerRequests).toHaveLength(0);
+			expect(fixture.unexpectedRequests).toHaveLength(0);
+			expect(resolvePiWikiStrataConnection(fixture.cwd, "git:other", fixture.wiki.slot)).toBeNull();
+			expect(resolvePiWikiStrataConnection(fixture.cwd, fixture.project, fixture.connection.slotFile)).toBeNull();
+			writeFileSync(fixture.configPath, JSON.stringify({
+				compaction: { enabled: "invalid" },
+				memory: { strata_ask: { ...fixture.config.memory.strata_ask, enabled: false } },
+			}));
+			expect(loadPiConfigDetailed({ cwd: fixture.cwd }, false).loadOutcome).toBe("schema-recovery");
+			expect(resolvePiWikiStrataConnection(fixture.cwd, fixture.project, fixture.wiki.slot)).toBeNull();
+		} finally {
+			fixture.cleanup();
 			closeQuietly(db);
 		}
 	});
@@ -262,19 +309,19 @@ describe("createCtxSearchTool", () => {
 			(database, session, project, query, options) =>
 				originalSearch(database, session, project, query, options),
 		);
-		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-			hits: [],
-			partial: false,
-		});
+		const fixture = createWikiTestFixture(db, "git:pi-wiki-id", "Wiki fixture hit", "guides/wiki.md");
+		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
 		try {
 			const tool = createCtxSearchTool({
 				db,
 				memoryEnabled: false,
-				embeddingEnabled: false,
-				wiki: { enabled: true, source_root: "/tmp/global-wiki" },
+				embeddingEnabled: true,
+				wiki: fixture.wiki,
+				resolveStrataAsk: fixture.resolveStrataAsk,
+				resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
 				resolveProjectIdentity: () => "git:pi-wiki-id",
 			});
-			const ctx = fakeContext("ses-pi-wiki-id") as never;
+			const ctx = fakeContext("ses-pi-wiki-id", "/repo/pi-wiki-id") as never;
 			for (const query of queries) {
 				await tool.execute(
 					"wiki-raw-query",
@@ -294,6 +341,7 @@ describe("createCtxSearchTool", () => {
 		} finally {
 			wiki.mockRestore();
 			search.mockRestore();
+			fixture.cleanup();
 			closeQuietly(db);
 		}
 	});
@@ -1143,18 +1191,8 @@ describe("createCtxSearchTool", () => {
 			(database, session, project, query, options) =>
 				originalSearch(database, session, project, query, options),
 		);
-		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-			hits: [
-				{
-					path: "guides/dnsmasq.md",
-					line: 7,
-					snippet: "dnsmasq wiki fixture",
-					preview: "dnsmasq wiki fixture",
-					modifiedAtMs: Date.parse("2026-01-15T00:00:00.000Z"),
-				},
-			],
-			partial: false,
-		});
+		const fixture = createWikiTestFixture(db, "/repo/project", "dnsmasq wiki fixture", "guides/dnsmasq.md");
+		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
 		const ctx = fakeContext(
 			"ses-broken-alignment",
 			"/repo/project",
@@ -1168,8 +1206,10 @@ describe("createCtxSearchTool", () => {
 			db,
 			resolveProjectIdentity: () => "/repo/project",
 			memoryEnabled: false,
-			embeddingEnabled: false,
-			wiki: { enabled: true, source_root: "/tmp/global-wiki" },
+			embeddingEnabled: true,
+			wiki: fixture.wiki,
+			resolveStrataAsk: () => null,
+			resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
 		});
 		try {
 			const result = await tool.execute(
@@ -1188,6 +1228,7 @@ describe("createCtxSearchTool", () => {
 		} finally {
 			search.mockRestore();
 			wiki.mockRestore();
+			fixture.cleanup();
 			closeQuietly(db);
 		}
 	});
@@ -1417,53 +1458,19 @@ describe("createCtxSearchTool", () => {
 			prefixPath,
 			JSON.stringify([{ role: "system", content: "sys" }]),
 		);
-		let requests = 0;
-		let content = "";
-		const server = Bun.serve({
-			port: 0,
-			hostname: "127.0.0.1",
-			async fetch(req) {
-				requests++;
-				content = (
-					(await req.json()) as { messages: Array<{ content: string }> }
-				).messages[0]!.content;
-				return Response.json({
-					choices: [
-						{
-							message: {
-								content: JSON.stringify({
-									answer: "Pi wiki 答案",
-									memoryIds: [],
-								}),
-							},
-						},
-					],
-					session: { splice: { resume_ok: true } },
-				});
-			},
-		});
-		const spy = spyOn(searchModule, "unifiedSearch").mockResolvedValue([
-			{
-				source: "wiki",
-				content: "wiki needle",
-				snippet: "# Setup\nwiki needle Pi section body",
-				score: 1,
-				path: "guide.md",
-				line: 3,
-				modifiedAtMs: 1767225600000,
-				heading: "Setup",
-				sectionStartLine: 1,
-				sectionEndLine: 3,
-			},
-		]);
+		const shard = "# Setup\nwiki needle Pi section body";
+		const fixture = createWikiTestFixture(db, "git:pi-wiki-fallback", shard, "guide.md");
+		const spy = spyOn(searchModule, "unifiedSearch");
+		const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
 		const tool = createCtxSearchTool({
 			db,
 			memoryEnabled: true,
-			embeddingEnabled: false,
-			wiki: { enabled: true, source_root: "/tmp/unused-pi-wiki" },
+			embeddingEnabled: true,
+			wiki: fixture.wiki,
+			resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
 			resolveProjectIdentity: () => "git:pi-wiki-fallback",
 			resolveStrataAsk: () => ({
-				baseUrl: String(server.url).replace(/\/$/, ""),
+				baseUrl: fixture.answerBaseUrl,
 				apiKey: "pi-wiki-key",
 				apiKeyEnv: null,
 				model: "qwen-test",
@@ -1485,18 +1492,33 @@ describe("createCtxSearchTool", () => {
 				fakeContext("ses-pi-wiki-fallback", "/repo/pi-wiki") as never,
 			);
 			const output = result.content[0]?.text ?? "";
-			expect(requests).toBe(1);
+			expect(fixture.answerRequests).toHaveLength(1);
 			expect(spy).toHaveBeenCalledTimes(1);
 			expect(spy.mock.calls[0]?.[4]?.wikiFallback).toBe(true);
 			expect(spy.mock.calls[0]?.[4]?.sources).toContain("memory");
 			expect(spy.mock.calls[0]?.[4]?.sources).toContain("wiki");
-			expect(content).toContain("Pi section body");
-			expect(content).not.toContain("Wiki 小节：");
+			expect(fixture.answerRequests[0]).toContain(shard);
+			expect(fixture.answerRequests[0]).toContain("guide.md");
+			expect(fixture.answerRequests[0]).not.toContain("Wiki 小节：");
 			expect(output).toContain("Pi wiki 答案");
-			expect(output).toContain("Wiki 小节：\n- [wiki] guide.md:1-3 《Setup》");
+			expect(output).toContain(`Wiki 小节：\n- [wiki] guide.md bytes=17-${17 + Buffer.byteLength(shard)}`);
+			expect(wiki).toHaveBeenCalledTimes(1);
+
+			addNote(db, "session", { sessionId: "ses-pi-wiki-fallback", content: "internalneedle is already available" });
+			await tool.execute("internal-hit", { query: "internalneedle" }, new AbortController().signal, undefined,
+				fakeContext("ses-pi-wiki-fallback", "/repo/pi-wiki") as never);
+			expect(wiki).toHaveBeenCalledTimes(1);
+
+			const unavailable = createCtxSearchTool({ db, embeddingEnabled: true,
+				wiki: { ...fixture.wiki, index_path: `${fixture.wiki.index_path}.missing` },
+				resolveProjectIdentity: () => "git:pi-wiki-fallback" });
+			const failed = await unavailable.execute("wiki-unavailable", { query: "unavailable", sources: ["wiki"] },
+				new AbortController().signal, undefined, fakeContext("ses-pi-wiki-fallback") as never);
+			expect(failed.content[0]?.text).toContain("Wiki: source unavailable (search_failed)");
 		} finally {
+			wiki.mockRestore();
 			spy.mockRestore();
-			server.stop(true);
+			fixture.cleanup();
 			rmSync(dir, { recursive: true, force: true });
 			closeQuietly(db);
 		}

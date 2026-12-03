@@ -90,13 +90,12 @@ function sectionWiki(
         source: "wiki",
         content: "sqlite",
         snippet: `section ${id} sqlite ${"body ".repeat(30)}`,
-        score: 1,
+        score: null,
+        rankWeight: 1,
         path: `guide-${id}.md`,
-        line: id + 1,
-        modifiedAtMs: 1767225600000,
-        heading: `Section ${id}`,
-        sectionStartLine: id * 10,
-        sectionEndLine: id * 10 + 4,
+        startByte: id * 10,
+        endByte: id * 10 + 4,
+        fallback: true,
         ...overrides,
     };
 }
@@ -266,19 +265,21 @@ describe("buildTransientMaterial", () => {
             source: "wiki",
             content: "### Historian lease",
             snippet,
-            score: 1,
+            score: null,
+            rankWeight: 1,
             path: "guides/\narchitecture.md",
-            line: 12,
-            modifiedAtMs: 1767225600000,
+            startByte: 12,
+            endByte: 24,
+            fallback: false,
         };
         const result = build([wiki], 5000)!;
-        expect(result.text).toContain('[wiki] path="guides/\\narchitecture.md":12');
+        expect(result.text).toContain('[wiki] path="guides/\\narchitecture.md" bytes=12-24');
         const body = result.text.split("\n")[0]!.split(" :: ")[1]!;
         expect(Array.from(body)).toHaveLength(700);
         expect(body).toContain("sqlite");
         expect(body.endsWith("…")).toBe(true);
         expect(
-            Buffer.byteLength(`[wiki] path="guides/\\narchitecture.md":12 :: ${body}`, "utf8"),
+            Buffer.byteLength(`[wiki] path="guides/\\narchitecture.md" bytes=12-24 :: ${body}`, "utf8"),
         ).toBeLessThanOrEqual(1024);
     });
 
@@ -288,10 +289,12 @@ describe("buildTransientMaterial", () => {
             source: "wiki",
             content: preview,
             snippet: `${preview} sqlite actual wiki match`,
-            score: 1,
+            score: null,
+            rankWeight: 1,
             path: `${"nested/".repeat(35)}file.md`,
-            line: 12,
-            modifiedAtMs: 1767225600000,
+            startByte: 12,
+            endByte: 24,
+            fallback: false,
         };
 
         const result = build([wiki], 100)!;
@@ -305,10 +308,12 @@ describe("buildTransientMaterial", () => {
             source: "wiki",
             content: "sqlite match",
             snippet: "sqlite match",
-            score: 1,
+            score: null,
+            rankWeight: 1,
             path: `${"nested/".repeat(200)}file.md`,
-            line: 12,
-            modifiedAtMs: 1767225600000,
+            startByte: 12,
+            endByte: 24,
+            fallback: false,
         };
 
         const result = build([wiki], 5000)!;
@@ -326,10 +331,12 @@ describe("buildTransientMaterial", () => {
             source: "wiki",
             content: "sqlite",
             snippet,
-            score: 1,
+            score: null,
+            rankWeight: 1,
             path: "guides/unicode.md",
-            line: 1,
-            modifiedAtMs: 1767225600000,
+            startByte: 1,
+            endByte: 24,
+            fallback: false,
         };
 
         const result = build([wiki], 5000)!;
@@ -436,17 +443,16 @@ describe("buildTransientMaterial", () => {
         const tail = "section-tail-marker";
         const wiki = sectionWiki(1, {
             path: "guides/setup.md",
-            heading: "Setup",
-            sectionStartLine: 12,
-            sectionEndLine: 40,
+            startByte: 12,
+            endByte: 40,
             snippet: `${"before ".repeat(180)} sqlite ${"after ".repeat(180)} ${tail}`,
         });
         const result = build([wiki], 10000)!;
-        expect(result.text).toContain("[wiki] path=guides/setup.md:12-40 heading=Setup");
+        expect(result.text).toContain("[wiki] path=guides/setup.md bytes=12-40");
         expect(result.text).toContain(tail);
         expect(result.text.length).toBeGreaterThan(700);
         expect(result.wikiSections).toEqual([
-            { path: "guides/setup.md", startLine: 12, endLine: 40, heading: "Setup" },
+            { path: "guides/setup.md", startByte: 12, endByte: 40 },
         ]);
     });
 
@@ -454,18 +460,18 @@ describe("buildTransientMaterial", () => {
         const path = `${"nested/".repeat(100)}file.md`;
         const wiki = sectionWiki(1, { path });
         const result = build([wiki], 10_000)!;
-        expect(result.text).toContain(`[wiki] path=${path}:10-14 heading=Section 1`);
+        expect(result.text).toContain(`[wiki] path=${path} bytes=10-14`);
         expect(result.wikiSections[0]?.path).toBe(path);
     });
 
     it("cites only section hits that fit the total material budget", () => {
-        const first = sectionWiki(1, { path: "a.md", heading: "One" });
-        const second = sectionWiki(2, { path: "b.md", heading: "Two" });
-        const firstHeader = "[wiki] path=a.md:10-14 heading=One";
+        const first = sectionWiki(1, { path: "a.md" });
+        const second = sectionWiki(2, { path: "b.md" });
+        const firstHeader = "[wiki] path=a.md bytes=10-14";
         const result = build([first, second], priced(firstHeader) + 3)!;
         expect(result.included).toBe(1);
         expect(result.wikiSections).toEqual([
-            { path: "a.md", startLine: 10, endLine: 14, heading: "One" },
+            { path: "a.md", startByte: 10, endByte: 14 },
         ]);
         expect(result.text).not.toContain("b.md");
         expect(priced(result.text)).toBeLessThanOrEqual(priced(firstHeader) + 3);
@@ -474,16 +480,14 @@ describe("buildTransientMaterial", () => {
     it("caps explicit mixed-source wiki material at three snippets without inventing citations", () => {
         const hits = Array.from({ length: 4 }, (_, index) =>
             sectionWiki(index + 1, {
-                heading: undefined,
-                sectionStartLine: undefined,
-                sectionEndLine: undefined,
+                fallback: false,
                 path: `explicit-${index + 1}.md`,
             }),
         );
         const result = build(hits, 10000)!;
         expect(result.included).toBe(3);
-        expect(result.text).toContain("explicit-1.md:2");
-        expect(result.text).toContain("explicit-3.md:4");
+        expect(result.text).toContain("explicit-1.md bytes=10-14");
+        expect(result.text).toContain("explicit-3.md bytes=30-34");
         expect(result.text).not.toContain("explicit-4.md");
         expect(result.wikiSections).toEqual([]);
     });
@@ -492,7 +496,6 @@ describe("buildTransientMaterial", () => {
         const wiki = sectionWiki(1, {
             snippet: `needle ${"before ".repeat(300)} Needle ${"after ".repeat(300)}`,
             content: "needle",
-            matchText: "Needle",
         });
         const result = buildTransientMaterial({
             db,
@@ -527,7 +530,7 @@ describe("buildTransientMaterial", () => {
         expect(result.included).toBe(1);
         expect(priced(result.text)).toBeLessThanOrEqual(onlySectionBudget);
         expect(result.wikiSections).toEqual([
-            { path: "guide-1.md", startLine: 10, endLine: 14, heading: "Section 1" },
+            { path: "guide-1.md", startByte: 10, endByte: 14 },
         ]);
     });
 
@@ -581,23 +584,18 @@ describe("buildTransientMaterial", () => {
     it("keeps ordinary allocation for an explicit non-section wiki hit", () => {
         const tail = "WIKI-SNIPPET-TAIL";
         const wiki = sectionWiki(1, {
-            heading: "explicit heading",
-            sectionStartLine: undefined,
-            sectionEndLine: undefined,
+            fallback: false,
             snippet: `${"before ".repeat(150)} sqlite ${"after ".repeat(150)} ${tail}`,
         });
         const budget =
-            priced("[wiki] path=guide-1.md:2") +
+            priced("[wiki] path=guide-1.md bytes=10-14") +
             priced("[message] ord=3 range=1-6 time=? role=user") +
             4;
         const result = build([message(3), wiki], budget)!;
-        // An explicit hit without sectionStartLine keeps ordinary allocation, even
-        // if it has a heading: its header is
-        // reserved with every other source's first, and the body takes what is
-        // left — unchanged behaviour, no body guarantee.
+        // Explicit hits reserve a header, but not a fallback body.
         expect(result.included).toBe(2);
         expect(result.text).toContain("[message]");
-        expect(result.text).toContain("[wiki] path=guide-1.md:2");
+        expect(result.text).toContain("[wiki] path=guide-1.md bytes=10-14");
         expect(result.text).not.toContain(tail);
         expect(result.wikiSections).toEqual([]);
         expect(priced(result.text)).toBeLessThanOrEqual(budget);
@@ -781,18 +779,18 @@ describe("reserved hits", () => {
         );
         const appendix = renderReservedAppendix(reserved, {
             wikiSections: [
-                { path: "guides/\nsetup.md", startLine: 12, endLine: 40, heading: "Setup\nGuide" },
+                { path: "guides/\nsetup.md", startByte: 12, endByte: 40 },
             ],
         });
         expect(appendix).toContain(
-            'Wiki 小节：\n- [wiki] "guides/\\nsetup.md":12-40 《Setup Guide》',
+            'Wiki 小节：\n- [wiki] "guides/\\nsetup.md" bytes=12-40',
         );
         const spaced = renderReservedAppendix(reserved, {
             wikiSections: [
-                { path: "guides/  setup.md", startLine: 1, endLine: 2, heading: "Setup" },
+                { path: "guides/  setup.md", startByte: 1, endByte: 2 },
             ],
         });
-        expect(spaced).toContain('[wiki] "guides/  setup.md":1-2');
+        expect(spaced).toContain('[wiki] "guides/  setup.md" bytes=1-2');
         expect(appendix.indexOf("- [git_commit]")).toBeLessThan(appendix.indexOf("Wiki 小节："));
         expect(renderReservedAppendix(reserved, { wikiSections: [] })).not.toContain("Wiki 小节：");
     });

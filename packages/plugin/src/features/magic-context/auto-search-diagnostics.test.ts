@@ -72,3 +72,14 @@ test("lane aggregates use threshold relevance and count the inclusive 0.5, exclu
     expect(JSON.stringify(diagnostics)).not.toContain("PRIVATE");
     expect(autoSearchRelevance("anything", { ...result(1), content: "" })).toBe(0);
 });
+
+test("exact wiki hits have no hint relevance or lane score", () => {
+    const wiki: UnifiedSearchResult = {
+        source: "wiki", content: "wiki text", snippet: "wiki text", score: null,
+        rankWeight: 1, path: "wiki.md", startByte: 0, endByte: 9, fallback: true,
+    };
+    const diagnostics = createAutoSearchDiagnostics(0.6);
+    expect(autoSearchRelevance("wiki", wiki)).toBeUndefined();
+    recordAutoSearchLane(diagnostics, "memory", "wiki", [wiki]);
+    expect(diagnostics.lanes.memory).toEqual({ top: null, nearMisses: 0 });
+});

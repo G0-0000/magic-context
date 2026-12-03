@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { isAbsolute, join } from "node:path";
 import { log } from "../../shared/logger";
 import { matchedSearchSnippet } from "../../shared/search-text";
 import type { Database, Statement as PreparedStatement } from "../../shared/sqlite";
@@ -28,7 +30,7 @@ import {
     updateMemoryRetrievalCount,
 } from "./memory";
 import { cosineSimilarity } from "./memory/cosine-similarity";
-import { embedText, getProjectEmbeddingSnapshot, isEmbeddingEnabled } from "./memory/embedding";
+import { embedText, embedTextForProject, getProjectEmbeddingSnapshot, isEmbeddingEnabled } from "./memory/embedding";
 import type { SynapseClientLike } from "./memory/embedding-synapse";
 import { normalizeStoredProjectPath } from "./memory/project-identity";
 import { relaxedFtsQuery, sanitizeFtsQuery } from "./memory/storage-memory-fts";
@@ -54,17 +56,7 @@ import {
 } from "./search-rerank";
 import { getNotes, type Note } from "./storage-notes";
 import { getActivePrimers, type Primer } from "./storage-primers";
-import {
-    searchWikiCorpus,
-    type WikiCorpusHit,
-    type WikiDiagnosticReason,
-    wikiDiagnosticReason,
-} from "./wiki-search";
-import {
-    resolveWikiSectionHits,
-    type WikiSectionRecovery,
-    type WikiSectionRequest,
-} from "./wiki-section";
+import { searchWikiCorpus, WikiSearchError, type WikiDiagnosticReason, wikiDiagnosticReason } from "./wiki-search";
 import {
     expandWorkspaceIdentitySetWithAliases,
     resolveStoredPathWorkspaceIdentity,
@@ -199,13 +191,11 @@ export interface UnifiedSearchOptions {
     to?: number;
     memoryEnabled?: boolean;
     embeddingEnabled?: boolean;
-    /**
-     * User-level global wiki corpus for the `wiki` source. The root is one
-     * process-global directory shared by every project; a project identity
-     * never reaches it. Omitted or disabled means the source is never loaded.
-     */
+    /** User-level global Wiki index; omitted or disabled means it is never loaded. */
     wiki?: import("../../config/schema/magic-context").WikiConfig;
-    /** Raw tool query reserved for wiki's literal CR/LF validation; all other lanes use the trimmed query. */
+    /** Resolve the trusted service connection only if the Wiki lane runs. */
+    wikiConnection?: () => { baseUrl: string; apiKey: string } | null;
+    /** Original tool query for Wiki planning; other lanes use the trimmed query. */
     wikiQuery?: string;
     /** Search wiki only after every selected internal lane misses, including visibility-suppressed hits. */
     wikiFallback?: boolean;
@@ -490,31 +480,20 @@ export interface NoteSearchResult {
     sourceSessionId: string | null;
 }
 
-/**
- * A literal content match in the user's global wiki corpus. Paths are relative
- * to the configured user-level root; no session, ordinal or expand handle exists
- * for this source.
- */
+/** Original indexed shard with its source path and half-open byte interval. */
 export interface WikiSearchResult {
     source: "wiki";
-    /** Short single-line preview for ordinary ctx_search output. */
     content: string;
-    /** Native snippet on direct reads; section text on the internal-miss fallback path. */
     snippet: string;
-    score: number;
-    /** Path relative to the global wiki root. */
+    /** Hybrid relevance when available; exact-only hits have no fabricated score. */
+    score: number | null;
+    /** Ordering weight used only by unified result selection. */
+    rankWeight: number;
     path: string;
-    /** 1-based line number of the match. */
-    line: number;
-    /** File mtime in epoch milliseconds, from the native match time. */
-    modifiedAtMs: number;
-    /** Enclosing Markdown heading, present only on the internal-miss fallback path. */
-    heading?: string | null;
-    /** 1-based inclusive section bounds, omitted when section reading falls back to the native snippet. */
-    sectionStartLine?: number;
-    sectionEndLine?: number;
-    /** Exact native matched text, including its original casing. */
-    matchText?: string;
+    startByte: number;
+    endByte: number;
+    /** Existing internal-miss route, which reserves Wiki evidence and citations. */
+    fallback: boolean;
 }
 
 export type UnifiedSearchResult = (
@@ -3032,8 +3011,8 @@ function getSourceBoost(result: UnifiedSearchResult): number {
 }
 
 function compareUnifiedResults(left: UnifiedSearchResult, right: UnifiedSearchResult): number {
-    const leftEffective = left.score * getSourceBoost(left);
-    const rightEffective = right.score * getSourceBoost(right);
+    const leftEffective = (left.source === "wiki" ? left.rankWeight : left.score) * getSourceBoost(left);
+    const rightEffective = (right.source === "wiki" ? right.rankWeight : right.score) * getSourceBoost(right);
 
     if (rightEffective !== leftEffective) {
         return rightEffective - leftEffective;
@@ -3260,137 +3239,90 @@ function resolveSources(
     }
     return set;
 }
-
-/** One native wiki hit as a section-read request; fallback hits carry their searched terms. */
-function wikiSectionRequest(hit: WikiCorpusHit): WikiSectionRequest {
-    return {
-        path: hit.path,
-        line: hit.line,
-        matchByteColumn: hit.matchByteColumn,
-        matchByteLength: hit.matchByteLength,
-        matchText: hit.matchText,
-        // Fallback hits carry the searched terms so a truncated native fragment
-        // can be re-anchored on the full original line.
-        matchTerms: hit.matchTerms,
-    };
-}
-
-/**
- * Full-line recovery for the explicit lane. Only the limited hits that will
- * actually be returned and still need it are read (`matchTerms` present and no
- * verified `matchText`): their native preview otherwise starts at the
- * truncated fragment. Each such hit is one request, so `maxSections` covers
- * exactly them — the read is reused, no section is injected, and the explicit
- * result count/order stays the caller's limit.
- */
-async function recoverTruncatedFallbackHits(args: {
-    root: string;
-    hits: readonly WikiCorpusHit[];
-    signal?: AbortSignal;
-}): Promise<Array<WikiSectionRecovery | undefined>> {
-    const recoveries: Array<WikiSectionRecovery | undefined> = args.hits.map(() => undefined);
-    const indexes = args.hits.flatMap((hit, index) =>
-        hit.matchTerms !== undefined && hit.matchText === undefined ? [index] : [],
-    );
-    if (indexes.length === 0) return recoveries;
-    const resolutions = await resolveWikiSectionHits({
-        root: args.root,
-        requests: indexes.map((index) => wikiSectionRequest(args.hits[index]!)),
-        maxSections: indexes.length,
-        signal: args.signal,
-    });
-    for (let position = 0; position < indexes.length; position++) {
-        recoveries[indexes[position]!] = resolutions[position]?.recovery;
-    }
-    return recoveries;
-}
+const WIKI_ONTOLOGY_FILES = [
+    "SCHEMA.md", "CATEGORIES.md", "PROJECT-CARDS.md", "PROJECT-RELATIONSHIPS.md",
+    "COVERAGE.md", "ACCEPTANCE.md", "GENERATION-PLAN.md",
+] as const;
 
 async function searchWikiLane(args: {
-    root: string;
+    config: import("../../config/schema/magic-context").WikiConfig;
+    connection?: UnifiedSearchOptions["wikiConnection"];
+    projectPath: string;
     query: string;
     limit: number;
     dateRange: InclusiveDateRange | null;
+    embeddingEnabled: boolean;
+    fallback: boolean;
     signal?: AbortSignal;
     diagnostics?: UnifiedSearchDiagnostics;
-    /** Internal-miss fallback: dedupe and enrich at most three Markdown sections. */
-    sections?: boolean;
 }): Promise<WikiSearchResult[]> {
+    const { index_path, asset_dir, embedding_model_id, slot } = args.config;
+    if (!index_path || !isAbsolute(index_path) || !asset_dir || !isAbsolute(asset_dir) ||
+        !embedding_model_id || !slot) {
+        throw new Error("Wiki index and planner inputs are required");
+    }
+    // The derived index does not contain source timestamps; do not pretend a date-filtered miss.
+    if (args.dateRange) throw new Error("Wiki index has no source timestamps");
+    const snapshot = getProjectEmbeddingSnapshot(args.projectPath);
+    const marker = ":wiki-input:";
+    const at = embedding_model_id.lastIndexOf(marker);
+    if (!args.embeddingEnabled || !snapshot?.historyEnabled || snapshot.provider !== "openai-compatible" ||
+        at < 0 || embedding_model_id.slice(0, at) !== snapshot.modelId ||
+        !/^[a-f0-9]{64}$/.test(embedding_model_id.slice(at + marker.length))) {
+        throw new WikiSearchError("embedding_failed", "Wiki embedding identity does not match the configured provider");
+    }
+    const connection = args.connection?.();
+    if (!connection) throw new Error("Wiki planner connection is unavailable");
+    const promptResource: unknown = JSON.parse(readFileSync(join(asset_dir, "wiki-recall-planner.prompt.json"), "utf8"));
+    if (!promptResource || typeof promptResource !== "object" ||
+        !Array.isArray((promptResource as { instructions?: unknown }).instructions) ||
+        !(promptResource as { instructions: unknown[] }).instructions.every((part) => typeof part === "string")) {
+        throw new Error("Invalid Wiki planner prompt");
+    }
+    const schema: unknown = JSON.parse(readFileSync(join(asset_dir, "wiki-recall-plan.schema.json"), "utf8"));
+    if (!schema || typeof schema !== "object" || Array.isArray(schema)) throw new Error("Invalid Wiki planner schema");
+    const ontologyDir = join(asset_dir, "records/ontology/rebuilt");
+    const context: unknown = JSON.parse(readFileSync(join(ontologyDir, "runtime-context.json"), "utf8"));
+    if (!context || typeof context !== "object" || Array.isArray(context)) throw new Error("Invalid Wiki planner context");
+    const parsedContext = context as { projects?: unknown; categories?: unknown };
+    const hasIds = (value: unknown): value is { id: string }[] =>
+        Array.isArray(value) && value.length > 0 && value.every((item) =>
+            item && typeof item === "object" && typeof item.id === "string" && item.id.length > 0);
+    if (!hasIds(parsedContext.projects) || !hasIds(parsedContext.categories)) throw new Error("Invalid Wiki planner context");
+    const ontology = WIKI_ONTOLOGY_FILES.map((name) => readFileSync(join(ontologyDir, name), "utf8")).join("\n\n");
     const page = await searchWikiCorpus({
-        root: args.root,
         query: args.query,
+        planner: {
+            prompt: (promptResource as { instructions: string[] }).instructions.join("\n\n"),
+            schema: schema as Record<string, unknown>,
+            repairPrompt: readFileSync(join(asset_dir, "wiki-recall-repair.txt"), "utf8"),
+            ontology,
+            context: { ...parsedContext, projects: parsedContext.projects, categories: parsedContext.categories },
+            baseUrl: connection.baseUrl, slot, apiKey: connection.apiKey, fetch: (url, init) => fetch(url, init),
+        },
+        dbPath: index_path,
+        embeddingModelId: embedding_model_id,
+        limit: args.limit,
         signal: args.signal,
+        embed: async (text, signal) => {
+            const embedded = await embedTextForProject(args.projectPath, text, signal, "query");
+            return embedded && embedded.modelId === snapshot.modelId && embedded.generation === snapshot.generation
+                ? embedded.vector : null;
+        },
     });
     if (page.partial && args.diagnostics) args.diagnostics.wikiPartial = true;
-    const inRange = page.hits.filter((hit) => timestampIsInRange(hit.modifiedAtMs, args.dateRange));
-    // Explicit/wiki-only searches keep their original snippets for ordinary
-    // hits and never read a file — except to re-anchor a fallback hit the SDK
-    // truncated, where the native preview still starts at the fragment.
-    if (!args.sections) {
-        const limited = inRange.slice(0, args.limit);
-        const recoveries = await recoverTruncatedFallbackHits({
-            root: args.root,
-            hits: limited,
-            signal: args.signal,
-        });
-        // FFF exposes no comparable fuzzy score; reuse the message lane's linear
-        // decay over the native result order instead of inventing one.
-        return limited.map((hit, rank) => {
-            const recovery = recoveries[rank];
-            const matchText = recovery?.matchText ?? hit.matchText;
-            return {
-                source: "wiki" as const,
-                content: recovery?.matchPreview ?? hit.preview,
-                snippet: recovery?.matchSnippet ?? hit.snippet,
-                score: linearDecayScore(rank, limited.length),
-                path: hit.path,
-                line: hit.line,
-                modifiedAtMs: hit.modifiedAtMs,
-                ...(matchText ? { matchText } : {}),
-            };
-        });
-    }
-
-    const resolutions = await resolveWikiSectionHits({
-        root: args.root,
-        requests: inRange.map(wikiSectionRequest),
-        maxSections: 3,
-        signal: args.signal,
-    });
-    const selected: Array<{
-        hit: (typeof inRange)[number];
-        resolution: (typeof resolutions)[number];
-    }> = [];
-    for (let index = 0; index < resolutions.length; index++) {
-        const resolution = resolutions[index]!;
-        if (resolution.status === "selected") {
-            selected.push({ hit: inRange[index]!, resolution });
-        }
-    }
-    return selected.map(({ hit, resolution }, rank) => {
-        const section = resolution.section;
-        const recovery = resolution.recovery;
-        const matchText = recovery?.matchText ?? hit.matchText;
-        return {
-            source: "wiki" as const,
-            // Classic content anchors on the recovered term when the bounded
-            // full-line read could place it; transient material keeps the
-            // section body as its snippet.
-            content: recovery?.matchPreview ?? hit.preview,
-            snippet: section?.excerpt ?? recovery?.matchSnippet ?? hit.snippet,
-            score: linearDecayScore(rank, selected.length),
-            path: hit.path,
-            line: hit.line,
-            modifiedAtMs: hit.modifiedAtMs,
-            ...(matchText ? { matchText } : {}),
-            ...(section
-                ? {
-                      heading: section.heading,
-                      sectionStartLine: section.startLine,
-                      sectionEndLine: section.endLine,
-                  }
-                : {}),
-        };
-    });
+    const selected = args.fallback ? page.hits.slice(0, 3) : page.hits;
+    return selected.map((hit, rank) => ({
+        source: "wiki" as const,
+        content: hit.text,
+        snippet: hit.text,
+        score: hit.score,
+        rankWeight: linearDecayScore(rank, selected.length),
+        path: hit.path,
+        startByte: hit.startByte,
+        endByte: hit.endByte,
+        fallback: args.fallback,
+    }));
 }
 
 /** Turn memories already filtered through the visibility predicate into
@@ -4044,13 +3976,16 @@ export async function unifiedSearch(
         if (options.signal?.aborted) return [];
         try {
             wikiResults = await searchWikiLane({
-                root: wikiConfig.source_root,
+                config: wikiConfig,
+                connection: options.wikiConnection,
+                projectPath,
                 query: options.wikiQuery ?? trimmedQuery,
                 limit: tierLimit,
                 dateRange,
+                embeddingEnabled,
+                fallback: options.wikiFallback === true,
                 signal: options.signal,
                 diagnostics: options.diagnostics,
-                sections: options.wikiFallback === true,
             });
         } catch (error) {
             if (options.signal?.aborted) return [];
@@ -4266,12 +4201,8 @@ function formatUnifiedSearchResult(
         ].join("\n");
     }
     if (result.source === "wiki") {
-        const location =
-            result.sectionStartLine !== undefined && result.sectionEndLine !== undefined
-                ? `${result.sectionStartLine}-${result.sectionEndLine} heading=${result.heading ?? ""}`
-                : `${result.line}`;
         return [
-            `[${index}] [wiki] score=${result.score.toFixed(2)} path=${result.path}:${location}`,
+            `[${index}] [wiki]${result.score === null ? "" : ` score=${result.score.toFixed(2)}`} path=${result.path} bytes=${result.startByte}-${result.endByte}`,
             result.content,
         ].join("\n");
     }

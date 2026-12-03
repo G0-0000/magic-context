@@ -53,6 +53,7 @@ import {
 	type StrataAskConnection,
 	strataAskConnectionForProject,
 	strataRouteFor,
+	strataWikiConnectionForProject,
 	tryStrataAskDetailed,
 } from "@magic-context/core/tools/ctx-search/strata-ask";
 import {
@@ -82,6 +83,24 @@ export function resolvePiStrataAsk(cwd: string): StrataAskConnection | null {
 			loaded.config.allow_home_project,
 		);
 		return strataAskConnectionForProject(loaded.config, project);
+	} catch {
+		return null;
+	}
+}
+
+/** Pi's own trust-filtered config; caller identity must match the resolved project. */
+export function resolvePiWikiStrataConnection(
+	cwd: string,
+	projectIdentity: string,
+	wikiSlot: string | undefined,
+): { baseUrl: string; apiKey: string } | null {
+	if (!cwd || !projectIdentity) return null;
+	try {
+		const loaded = loadPiConfigDetailed({ cwd }, false);
+		if (isStrataConfigResolutionFailure(loaded.loadOutcome)) return null;
+		const project = resolveProjectIdentityForSession(cwd, loaded.config.allow_home_project);
+		if (project !== projectIdentity) return null;
+		return strataWikiConnectionForProject(loaded.config, project, wikiSlot);
 	} catch {
 		return null;
 	}
@@ -168,6 +187,12 @@ export interface CtxSearchToolDeps {
 	) =>
 		| import("@magic-context/core/tools/ctx-search/strata-ask").StrataAskConnection
 		| null;
+	/** Override the lazy Wiki connection resolver for tests. */
+	resolveWikiStrataConnection?: (
+		directory: string,
+		projectIdentity: string,
+		wikiSlot: string | undefined,
+	) => { baseUrl: string; apiKey: string } | null;
 	/** Raw host rows, including user prompts too large or image-only for FTS. */
 	readMessages?: (sessionId: string) => Array<{
 		ordinal: number;
@@ -378,6 +403,11 @@ export function createCtxSearchTool(
 						gitCommitsEnabled,
 						// One process-global user-level corpus; project identity never enters it.
 						wiki: deps.wiki,
+						wikiConnection: () => ctx.cwd
+							? (deps.resolveWikiStrataConnection ?? resolvePiWikiStrataConnection)(
+								ctx.cwd, projectIdentity, deps.wiki?.slot,
+							)
+							: null,
 						wikiQuery: rawQuery,
 						sources: overrides?.sources ?? normalizedSources,
 						wikiFallback,

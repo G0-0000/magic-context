@@ -45,6 +45,12 @@ export interface CtxSearchToolDeps {
      * Omitted means the cache path is off (tests and hosts that have not wired it).
      */
     resolveStrataAsk?: (directory: string) => import("./strata-ask").StrataAskConnection | null;
+    /** Override the lazy Wiki connection resolver for tests. */
+    resolveWikiStrataConnection?: (
+        directory: string,
+        projectIdentity: string,
+        wikiSlot: string | undefined,
+    ) => { baseUrl: string; apiKey: string } | null;
     /** Override message reader for testing (avoids opening OpenCode DB in CI). */
     readMessages?: (sessionId: string) => Array<{
         ordinal: number;

@@ -32,6 +32,7 @@ import {
     hasUnsafeStrataCache,
     mixedSourcesAnswer,
     readStrataStatusDocument,
+    resolveOpenCodeWikiStrataConnection,
     STRATA_ASK_FOOTER,
     STRATA_ASK_MISS,
     strataRouteFor,
@@ -277,6 +278,11 @@ function createCtxSearchTool(deps: CtxSearchToolDeps): ToolDefinition {
                         memoryEnabled,
                         embeddingEnabled,
                         wiki: deps.wiki,
+                        wikiConnection: () => typeof toolContext.directory === "string"
+                            ? (deps.resolveWikiStrataConnection ?? resolveOpenCodeWikiStrataConnection)(
+                                toolContext.directory, projectPath, deps.wiki?.slot,
+                            )
+                            : null,
                         wikiQuery: rawQuery,
                         embedQuery: (text, signal) =>
                             withQueryEmbeddingDeadline(
