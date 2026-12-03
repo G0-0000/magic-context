@@ -190,6 +190,10 @@ export function selectAutoSearchResults(
 ): UnifiedSearchResult[] {
     const relevance = (result: UnifiedSearchResult) => result.relevanceScore ?? result.score;
     return results
-        .filter((result) => relevance(result) >= threshold)
-        .sort((left, right) => relevance(right) - relevance(left));
+        .map((result) => ({ result, score: relevance(result) }))
+        .filter((entry): entry is { result: UnifiedSearchResult; score: number } =>
+            entry.score !== null && entry.score >= threshold,
+        )
+        .sort((left, right) => right.score - left.score)
+        .map((entry) => entry.result);
 }

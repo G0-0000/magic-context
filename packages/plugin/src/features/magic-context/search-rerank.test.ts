@@ -667,27 +667,29 @@ test("candidateTexts validates the fts row's session against a stale rowid map",
     expect(text).not.toContain("alpha body");
 });
 
-function wikiHit(path: string, line: number, snippet = "matched line"): UnifiedSearchResult {
+function wikiHit(path: string, startByte: number, snippet = "matched line"): UnifiedSearchResult {
     return {
         source: "wiki",
-        content: snippet.split("\n")[0] ?? snippet,
+        content: snippet,
         snippet,
         score: 0.9,
+        rankWeight: 1,
         path,
-        line,
-        modifiedAtMs: 1_700_000_000_000,
+        startByte,
+        endByte: startByte + 10,
+        fallback: false,
     };
 }
 
-test("wiki hits key by relative path and line, never by session", () => {
+test("wiki hits key by relative path and byte range, never by session", () => {
     const first = wikiHit("guides/architecture.md", 12);
-    const sameFileOtherLine = wikiHit("guides/architecture.md", 44);
-    expect(searchResultKey(first)).toBe("wiki:guides/architecture.md:12");
-    expect(searchResultKey(first)).not.toBe(searchResultKey(sameFileOtherLine));
-    // Two lanes reporting the same match fuse into one hit; distinct lines stay apart.
+    const sameFileOtherShard = wikiHit("guides/architecture.md", 44);
+    expect(searchResultKey(first)).toBe("wiki:guides/architecture.md:12:22");
+    expect(searchResultKey(first)).not.toBe(searchResultKey(sameFileOtherShard));
+    // Duplicate identities fuse; distinct shards in one file stay apart.
     const lanes = emptySearchLanes();
-    lanes.wiki = [first, sameFileOtherLine, { ...first, score: 0.4 }];
-    expect(fuseSearchLanes(lanes)).toEqual([first, sameFileOtherLine]);
+    lanes.wiki = [first, sameFileOtherShard, { ...first, score: 0.4 }];
+    expect(fuseSearchLanes(lanes)).toEqual([first, sameFileOtherShard]);
 });
 
 test("the wiki lane votes in the equal-weight RRF like every other source", () => {
@@ -717,7 +719,7 @@ test("wiki rerank candidates preserve the hit and adjacent snippet context", () 
             ],
             "pointer",
         );
-        expect(text).toContain("wiki guides/architecture.md:44");
+        expect(text).toContain("wiki guides/architecture.md bytes=44-54");
         expect(text).toContain("matched line with the pointer");
         expect(text).toContain("before context");
         expect(text).toContain("after context");

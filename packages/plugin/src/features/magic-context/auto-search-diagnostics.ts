@@ -43,7 +43,7 @@ export function createAutoSearchDiagnostics(threshold: number): AutoSearchDiagno
 }
 
 /** The unboosted relevance used by the automatic-hint threshold. */
-export function autoSearchRelevance(query: string, result: UnifiedSearchResult): number {
+export function autoSearchRelevance(query: string, result: UnifiedSearchResult): number | undefined {
     const content =
         result.source === "memory"
             ? (memoryHintContent.get(result) ?? result.content)
@@ -56,7 +56,7 @@ export function autoSearchRelevance(query: string, result: UnifiedSearchResult):
             result.source !== "compartment" &&
             result.matchType !== "semantic")
         ? hintKeywordRelevance(query, content)
-        : result.score;
+        : (result.score ?? undefined);
 }
 
 /** Sample each retrieval lane before cross-lane merging and the final result limit. */
@@ -67,9 +67,9 @@ export function recordAutoSearchLane(
     results: UnifiedSearchResult[],
 ): void {
     if (!diagnostics) return;
-    const scores = results.map(
-        (result) => result.relevanceScore ?? autoSearchRelevance(query, result),
-    );
+    const scores = results
+        .map((result) => result.relevanceScore ?? autoSearchRelevance(query, result))
+        .filter((score): score is number => score !== undefined);
     diagnostics.lanes[lane] = {
         top: scores.length ? Math.max(...scores) : null,
         nearMisses: scores.filter((score) => score >= 0.5 && score < diagnostics.threshold).length,

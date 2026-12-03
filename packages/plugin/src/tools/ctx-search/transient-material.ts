@@ -3,7 +3,6 @@ import type {
     UnifiedSearchResult,
 } from "../../features/magic-context/search";
 import { truncateUtf8 } from "../../features/magic-context/search-rerank";
-import { WIKI_SECTION_MAX_CHARS } from "../../features/magic-context/wiki-section";
 import { estimateTokens } from "../../hooks/magic-context/read-session-formatting";
 import { matchedSearchSnippet } from "../../shared/search-text";
 import type { Database } from "../../shared/sqlite";
@@ -38,9 +37,8 @@ export interface ReservedHits {
 
 export interface WikiSectionCitation {
     path: string;
-    startLine: number;
-    endLine: number;
-    heading: string | null;
+    startByte: number;
+    endByte: number;
 }
 
 export interface TransientMaterial {
@@ -69,6 +67,7 @@ type MaterialLine = {
     anchors?: readonly MaterialAnchor[];
     anchorRange?: AnchorRange | null;
     byteCap?: number;
+    preserveLineBreaks?: boolean;
     omit?: boolean;
 };
 
@@ -76,6 +75,7 @@ const MAX_ITEMS = 8;
 const MAX_WIKI_LINES = 3;
 const FULL_TEXT_CHARS = 700;
 const FULL_TEXT_BYTES = 1024;
+const WIKI_SECTION_MAX_CHARS = 16_000;
 const WIKI_SECTION_BYTES = 64 * 1024;
 const WIKI_HEADER_BYTES = 512;
 const MESSAGE_CHARS = 300;
@@ -114,8 +114,12 @@ function wikiPath(text: string): string {
     return text;
 }
 
-function capped(text: string, chars: number, bytes?: number): { text: string; clipped: boolean } {
-    const points = Array.from(singleLine(text));
+function normalizeMaterialText(text: string, preserveLineBreaks: boolean): string {
+    return preserveLineBreaks ? text.replace(/\r\n?/g, "\n").replace(/[^\S\n]+/g, " ").trim() : singleLine(text);
+}
+
+function capped(text: string, chars: number, bytes?: number, preserveLineBreaks = false): { text: string; clipped: boolean } {
+    const points = Array.from(normalizeMaterialText(text, preserveLineBreaks));
     let clipped = points.length > chars;
     let result = clipped ? `${points.slice(0, Math.max(0, chars - 1)).join("")}…` : points.join("");
     if (bytes !== undefined && Buffer.byteLength(result, "utf8") > bytes) {
@@ -165,21 +169,36 @@ function cappedAroundAnchor(
     bytes: number,
     anchors: readonly MaterialAnchor[],
     cachedRange?: AnchorRange | null,
+    preserveLineBreaks = false,
 ): { text: string; clipped: boolean; anchorRange: AnchorRange | null } {
-    const normalized = singleLine(text);
+    const normalized = normalizeMaterialText(text, preserveLineBreaks);
     const points = Array.from(normalized);
+    const searchPoints: string[] = [];
+    const searchRanges: AnchorRange[] = [];
+    points.forEach((point, index) => {
+        if (preserveLineBreaks && /\s/u.test(point)) {
+            if (searchPoints.at(-1) === " ") searchRanges[searchRanges.length - 1]!.end = index + 1;
+            else {
+                searchPoints.push(" ");
+                searchRanges.push({ start: index, end: index + 1 });
+            }
+        } else {
+            searchPoints.push(point);
+            searchRanges.push({ start: index, end: index + 1 });
+        }
+    });
     const locate = (anchor: MaterialAnchor): AnchorRange | null => {
         const normalizedAnchor = singleLine(anchor.text);
         const anchorPoints = Array.from(normalizedAnchor);
         if (anchorPoints.length === 0) return null;
-        for (let start = 0; start <= points.length - anchorPoints.length; start++) {
-            const candidate = points.slice(start, start + anchorPoints.length).join("");
+        for (let start = 0; start <= searchPoints.length - anchorPoints.length; start++) {
+            const candidate = searchPoints.slice(start, start + anchorPoints.length).join("");
             if (
                 anchor.caseSensitive
                     ? candidate === normalizedAnchor
                     : candidate.toLowerCase() === normalizedAnchor.toLowerCase()
             ) {
-                return { start, end: start + anchorPoints.length };
+                return { start: searchRanges[start]!.start, end: searchRanges[start + anchorPoints.length - 1]!.end };
             }
         }
         return null;
@@ -221,7 +240,7 @@ function cappedAroundAnchor(
             }
         }
     }
-    return { ...capped(text, chars, bytes), anchorRange: null };
+    return { ...capped(text, chars, bytes, preserveLineBreaks), anchorRange: null };
 }
 
 function fullTextLine(
@@ -232,6 +251,7 @@ function fullTextLine(
         chars: FULL_TEXT_CHARS,
         bytes: FULL_TEXT_BYTES,
     },
+    preserveLineBreaks = false,
 ): MaterialLine {
     // Ordinary sources retain their 700-character/1-KiB document cap. A
     // section-enriched wiki hit raises only this per-line safety ceiling; the
@@ -239,14 +259,15 @@ function fullTextLine(
     const bodyBytes = Math.max(3, caps.bytes - Buffer.byteLength(header) - 4);
     const body: { text: string; clipped: boolean; anchorRange?: AnchorRange | null } =
         anchors?.length
-            ? cappedAroundAnchor(text, caps.chars, bodyBytes, anchors)
-            : capped(text, caps.chars, bodyBytes);
+            ? cappedAroundAnchor(text, caps.chars, bodyBytes, anchors, undefined, preserveLineBreaks)
+            : capped(text, caps.chars, bodyBytes, preserveLineBreaks);
     return {
         header,
         body: body.text,
         clipped: body.clipped,
         ...(anchors?.length ? { anchors, anchorRange: body.anchorRange } : {}),
         byteCap: caps.bytes,
+        ...(preserveLineBreaks ? { preserveLineBreaks } : {}),
     };
 }
 
@@ -346,29 +367,16 @@ function materialLine(
                 clipped: false,
             };
         case "wiki": {
-            const hasSection =
-                hit.sectionStartLine !== undefined && hit.sectionEndLine !== undefined;
-            const location = hasSection
-                ? `${hit.sectionStartLine}-${hit.sectionEndLine} heading=${singleLine(hit.heading ?? "")}`
-                : `${hit.line}`;
-            const header = `[wiki] path=${wikiPath(hit.path)}:${location}`;
-            // Only section citations require a complete locator. Explicit
-            // non-section snippets retain their original bounded-header shape.
-            if (hasSection && Buffer.byteLength(header, "utf8") + 4 > WIKI_SECTION_BYTES) {
+            const header = `[wiki] path=${wikiPath(hit.path)} bytes=${hit.startByte}-${hit.endByte}`;
+            if (hit.fallback && Buffer.byteLength(header, "utf8") + 4 > WIKI_SECTION_BYTES) {
                 return { header, body: "", clipped: true, omit: true };
             }
-            const caseSensitive = query !== query.toLowerCase();
             return fullTextLine(
-                hasSection ? header : boundedWikiHeader(header),
+                hit.fallback ? header : boundedWikiHeader(header),
                 hit.snippet || hit.content,
-                [
-                    ...(hit.matchText ? [{ text: hit.matchText, caseSensitive: true }] : []),
-                    { text: hit.content, caseSensitive },
-                    { text: query, caseSensitive },
-                ],
-                hasSection
-                    ? { chars: WIKI_SECTION_MAX_CHARS, bytes: WIKI_SECTION_BYTES }
-                    : undefined,
+                [{ text: query, caseSensitive: query !== query.toLowerCase() }],
+                hit.fallback ? { chars: WIKI_SECTION_MAX_CHARS, bytes: WIKI_SECTION_BYTES } : undefined,
+                true,
             );
         }
     }
@@ -459,7 +467,7 @@ export function renderReservedAppendix(
         .slice(0, MAX_WIKI_LINES)
         .map(
             (section) =>
-                `- [wiki] ${wikiPath(section.path)}:${section.startLine}-${section.endLine} 《${singleLine(section.heading ?? "")}》`,
+                `- [wiki] ${wikiPath(section.path)} bytes=${section.startByte}-${section.endByte}`,
         );
     if (lines.length === 0 && wikiLines.length === 0) return "";
     return [
@@ -507,6 +515,7 @@ function render(line: MaterialLine, chars: number): string {
                       ),
                       line.anchors,
                       line.anchorRange,
+                      line.preserveLineBreaks,
                   ).text
                 : `${points.slice(0, Math.max(0, chars - 1)).join("")}…`
             : line.body;
@@ -596,7 +605,7 @@ export function buildTransientMaterial(args: {
     for (let i = 0; i < hits.length; i++) {
         const hit = hits[i]!;
         if (hit.source !== "wiki") continue;
-        if (hit.sectionStartLine === undefined && args.prioritizeWikiFallback !== true) continue;
+        if (!hit.fallback && args.prioritizeWikiFallback !== true) continue;
         priorityWikiIndices.push(i);
     }
     for (const index of priorityWikiIndices) {
@@ -679,21 +688,8 @@ export function buildTransientMaterial(args: {
     if (notice) output.push(notice);
     const wikiSections = ordered.flatMap(([index]): WikiSectionCitation[] => {
         const hit = hits[index]!;
-        if (
-            hit.source !== "wiki" ||
-            hit.sectionStartLine === undefined ||
-            hit.sectionEndLine === undefined
-        ) {
-            return [];
-        }
-        return [
-            {
-                path: hit.path,
-                startLine: hit.sectionStartLine,
-                endLine: hit.sectionEndLine,
-                heading: hit.heading ?? null,
-            },
-        ];
+        if (hit.source !== "wiki" || !hit.fallback) return [];
+        return [{ path: hit.path, startByte: hit.startByte, endByte: hit.endByte }];
     });
     return {
         text: output.join("\n"),

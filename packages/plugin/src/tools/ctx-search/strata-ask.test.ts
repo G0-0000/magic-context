@@ -47,6 +47,7 @@ import {
     strataAskConnectionFromConfig,
     strataNoThinking,
     strataRouteFor,
+    strataWikiConnectionForProject,
     tryStrataAsk,
     tryStrataAskDetailed,
 } from "./strata-ask";
@@ -312,6 +313,26 @@ describe("strata ask config", () => {
                 memory: { strata_ask: { ...raw, project: undefined } },
             }),
         ).toBeNull();
+    });
+
+    it("keeps Wiki origin, project, slot and credentials bounded with memory ask disabled", () => {
+        const raw = {
+            enabled: false, base_url: "http://127.0.0.1:8080/", api_key: "key",
+            project: "git:main", slot_file: "main.bin",
+            targets: [{ project: "git:other", slot_file: "other.bin", prefix_path: "/tmp/other.json" }],
+        };
+        const config = { memory: { strata_ask: raw } };
+        expect(strataAskConnectionForProject(config, "git:main")).toBeNull();
+        expect(strataWikiConnectionForProject(config, "git:main", "wiki.bin")).toEqual({ baseUrl: "http://127.0.0.1:8080", apiKey: "key" });
+        expect(strataWikiConnectionForProject(config, "git:other", "wiki.bin")).not.toBeNull();
+        expect(strataWikiConnectionForProject(config, "git:missing", "wiki.bin")).toBeNull();
+        for (const slot of ["main.bin", "other.bin", "../wiki.bin", " wiki.bin", ""]) {
+            expect(strataWikiConnectionForProject(config, "git:main", slot)).toBeNull();
+        }
+        for (const base_url of ["http://example.com:8080", "http://127.0.0.1:65536", "http://127.0.0.1:0", "http://127.0.0.1:8080/path", "http://user@127.0.0.1:8080", "http://127.0.0.1:8080?x=1"]) {
+            expect(strataWikiConnectionForProject({ memory: { strata_ask: { ...raw, base_url } } }, "git:main", "wiki.bin")).toBeNull();
+        }
+        expect(strataWikiConnectionForProject({ memory: { strata_ask: { ...raw, api_key: "bad\r\nkey" } } }, "git:main", "wiki.bin")).toBeNull();
     });
 
     it("keeps a project enabled opt-in and strips project connection fields", () => {

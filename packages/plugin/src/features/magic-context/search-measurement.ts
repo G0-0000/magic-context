@@ -24,7 +24,7 @@ function resultId(result: UnifiedSearchResult): string {
         case "note":
             return `note:${result.noteId}`;
         case "wiki":
-            return `wiki:${result.path}:${result.line}`;
+            return `wiki:${result.path}:${result.startByte}:${result.endByte}`;
     }
 }
 

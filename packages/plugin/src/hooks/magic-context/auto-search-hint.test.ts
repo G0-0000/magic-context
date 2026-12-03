@@ -112,6 +112,15 @@ describe("buildAutoSearchHint", () => {
 });
 
 describe("selectAutoSearchResults", () => {
+    it("does not treat an unscored exact wiki hit as a threshold match", () => {
+        const wiki: UnifiedSearchResult = {
+            source: "wiki", content: "wiki text", snippet: "wiki text", score: null,
+            rankWeight: 1, path: "wiki.md", startByte: 0, endByte: 9, fallback: true,
+        };
+        expect(selectAutoSearchResults([wiki], 0)).toEqual([]);
+        expect(selectAutoSearchResults([{ ...wiki, relevanceScore: 0.7 }], 0.6)).toHaveLength(1);
+    });
+
     it("keeps fragments at or above the threshold and orders them by relevance", () => {
         const fragment = (id: string, score: number, relevanceScore: number) =>
             ({

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { loadPluginConfigDetailed } from "../../config";
 import { replaceAllCompartments } from "../../features/magic-context/compartment-storage";
 import { computeNormalizedHash, insertMemory } from "../../features/magic-context/memory";
 import * as storageMemory from "../../features/magic-context/memory/storage-memory";
@@ -38,8 +39,9 @@ import { Database } from "../../shared/sqlite";
 import { closeQuietly } from "../../shared/sqlite-helpers";
 import { createTestTempDirFromPath } from "../../shared/test-temp-dir";
 import { statusChangesPathFor } from "./flow-render";
-import { resolveOpenCodeStrataAsk, STRATA_ASK_FOOTER, STRATA_ASK_T4 } from "./strata-ask";
+import { resolveOpenCodeStrataAsk, resolveOpenCodeWikiStrataConnection, STRATA_ASK_FOOTER, STRATA_ASK_T4, strataWikiConnectionForProject } from "./strata-ask";
 import { createCtxSearchTools } from "./tools";
+import { createWikiDisabledMemoryFixture, createWikiTestFixture } from "./__tests__/wiki-fixture";
 
 const toolContext = (sessionID = "ses-search", directory?: string, messageID?: string) =>
     ({ sessionID, directory, messageID }) as never;
@@ -946,35 +948,28 @@ describe("createCtxSearchTools", () => {
             "ses-wiki-id",
             JSON.stringify([visible.id]),
         );
-        const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-            hits: [
-                {
-                    path: "guides/wiki.md",
-                    line: 7,
-                    snippet: "Wiki fixture hit",
-                    preview: "Wiki fixture hit",
-                    modifiedAtMs: Date.parse("2026-01-15T00:00:00.000Z"),
-                },
-            ],
-            partial: false,
-        });
+        const fixture = createWikiTestFixture(db, "/repo/wiki-id", "Wiki fixture hit", "guides/wiki.md");
+        const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
         try {
             const tools = createCtxSearchTools({
                 db,
                 resolveProjectPath: () => "/repo/wiki-id",
                 memoryEnabled: true,
-                embeddingEnabled: false,
-                wiki: { enabled: true, source_root: "/tmp/global-wiki" },
+                embeddingEnabled: true,
+                wiki: fixture.wiki,
+                resolveStrataAsk: fixture.resolveStrataAsk,
+                resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
                 readMessages: () => [],
             });
 
             for (const memory of [visible, invisible]) {
                 const result = await tools.ctx_search.execute(
                     { query: `#${memory.id}`, sources: ["wiki", "wiki"] },
-                    toolContext("ses-wiki-id"),
+                    toolContext("ses-wiki-id", "/repo/wiki-id"),
                 );
                 expect(result).toContain("[wiki]");
                 expect(result).toContain("Wiki fixture hit");
+                expect(result).toContain("guides/wiki.md");
             }
             expect(wiki).toHaveBeenCalledTimes(2);
             expect(wiki.mock.calls.map((call) => call[0]?.query)).toEqual([
@@ -983,19 +978,106 @@ describe("createCtxSearchTools", () => {
             ]);
             const mixed = await tools.ctx_search.execute(
                 { query: `#${invisible.id}`, sources: ["wiki", "memory"] },
-                toolContext("ses-wiki-id"),
+                toolContext("ses-wiki-id", "/repo/wiki-id"),
             );
             expect(mixed).toContain(`[memory]`);
             expect(wiki).toHaveBeenCalledTimes(2);
+            expect(fixture.resolverCalls).toHaveLength(2);
             const withoutMemory = await tools.ctx_search.execute(
                 { query: `#${invisible.id}`, sources: ["note", "wiki"] },
-                toolContext("ses-wiki-id"),
+                toolContext("ses-wiki-id", "/repo/wiki-id"),
             );
             expect(withoutMemory).toContain("[wiki]");
             expect(withoutMemory).not.toContain("[memory]");
             expect(wiki).toHaveBeenCalledTimes(3);
+            expect(fixture.resolverCalls).toEqual(Array(3).fill("/repo/wiki-id"));
+            expect(fixture.answerRequests).toHaveLength(0);
+            expect(fixture.plannerRequests).toHaveLength(3);
+            for (const call of fixture.plannerRequests) {
+                expect(call.url).toBe("http://127.0.0.1:8080/v1/chat/completions");
+                expect(call.init.redirect).toBe("error");
+                expect(call.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer dummy-key" });
+                expect(call.body.strata_session).toEqual({ restore: fixture.wiki.slot });
+                expect(call.body.response_format.json_schema.strict).toBe(true);
+                expect(call.body.messages.map((message: { role: string }) => message.role)).toEqual(["system", "user", "user"]);
+                expect(JSON.stringify(call.body.strata_session)).not.toContain(fixture.connection.slotFile);
+                expect(JSON.stringify(call.body.strata_session)).not.toContain("splice");
+                expect(JSON.stringify(call.body.strata_session)).not.toContain("save");
+            }
+            const collision = createCtxSearchTools({
+                db, resolveProjectPath: () => "/repo/wiki-id", memoryEnabled: false, embeddingEnabled: true,
+                wiki: { ...fixture.wiki, slot: fixture.connection.slotFile }, resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
+            });
+            const blocked = await collision.ctx_search.execute({ query: "wiki fixture", sources: ["wiki"] }, toolContext("ses-wiki-id", "/repo/wiki-id"));
+            expect(blocked).toContain("Wiki: source unavailable");
+            expect(fixture.plannerRequests).toHaveLength(3);
+            expect(fixture.answerRequests).toHaveLength(0);
         } finally {
             wiki.mockRestore();
+            fixture.cleanup();
+        }
+    });
+
+    it("uses Wiki connection with project-memory ask disabled", async () => {
+        const fixture = createWikiDisabledMemoryFixture(db);
+        try {
+            expect(resolveOpenCodeStrataAsk(fixture.cwd)).toBeNull();
+            const tools = createCtxSearchTools({
+                db, resolveProjectPath: () => fixture.project, embeddingEnabled: true,
+                wiki: fixture.wiki, resolveStrataAsk: resolveOpenCodeStrataAsk, readMessages: () => [],
+            });
+            const result = await tools.ctx_search.execute(
+                { query: "wiki fixture", sources: ["wiki"] }, toolContext("ses-wiki-disabled", fixture.cwd),
+            );
+            expect(result).toContain("[wiki]");
+            expect(fixture.plannerRequests).toHaveLength(1);
+            expect(fixture.plannerRequests[0]!.url).toBe(`${fixture.answerBaseUrl}/v1/chat/completions`);
+            expect(fixture.plannerRequests[0]!.body.strata_session).toEqual({ restore: fixture.wiki.slot });
+            expect(fixture.plannerRequests[0]!.init.redirect).toBe("error");
+            expect(fixture.plannerRequests[0]!.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer dummy-key" });
+            expect(fixture.answerRequests).toHaveLength(0);
+            const memory = await tools.ctx_search.execute({ query: "wiki fixture", sources: ["memory"] }, toolContext("ses-wiki-disabled", fixture.cwd));
+            expect(memory).not.toContain(STRATA_ASK_FOOTER);
+            expect(fixture.plannerRequests).toHaveLength(1);
+            expect(fixture.answerRequests).toHaveLength(0);
+            expect(fixture.unexpectedRequests).toHaveLength(0);
+            expect(resolveOpenCodeWikiStrataConnection(fixture.cwd, "git:other", fixture.wiki.slot)).toBeNull();
+            expect(resolveOpenCodeWikiStrataConnection(fixture.cwd, fixture.project, fixture.connection.slotFile)).toBeNull();
+            writeFileSync(fixture.configPath, JSON.stringify({
+                compaction: { enabled: "invalid" },
+                memory: { strata_ask: { ...fixture.config.memory.strata_ask, enabled: false } },
+            }));
+            expect(loadPluginConfigDetailed(fixture.cwd, false).loadOutcome).toBe("schema-recovery");
+            expect(resolveOpenCodeWikiStrataConnection(fixture.cwd, fixture.project, fixture.wiki.slot)).toBeNull();
+        } finally {
+            fixture.cleanup();
+        }
+    });
+
+    it("resolves Wiki credentials from the existing environment-key setting", async () => {
+        const envName = "MC_TEST_WIKI_STRATA_KEY";
+        const previous = process.env[envName];
+        const fixture = createWikiTestFixture(db, "/repo/wiki-env", "Wiki fixture hit", "guides/wiki.md");
+        try {
+            process.env[envName] = "  wiki-env-key  ";
+            const tools = createCtxSearchTools({
+                db, resolveProjectPath: () => "/repo/wiki-env", embeddingEnabled: true, wiki: fixture.wiki,
+                resolveWikiStrataConnection: (_, project, slot) => strataWikiConnectionForProject(
+                    { memory: { strata_ask: { ...fixture.config.memory.strata_ask, api_key: null, api_key_env: envName } } }, project, slot,
+                ),
+            });
+            const result = await tools.ctx_search.execute({ query: "wiki fixture", sources: ["wiki"] }, toolContext("ses-wiki-env", "/repo/wiki-env"));
+            expect(result).toContain("[wiki]");
+            expect(fixture.plannerRequests).toHaveLength(1);
+            expect(fixture.plannerRequests[0]!.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer wiki-env-key" });
+            expect(fixture.plannerRequests[0]!.body.strata_session).toEqual({ restore: fixture.wiki.slot });
+            process.env[envName] = "bad\r\nkey";
+            const blocked = await tools.ctx_search.execute({ query: "wiki fixture", sources: ["wiki"] }, toolContext("ses-wiki-env", "/repo/wiki-env"));
+            expect(blocked).toContain("Wiki: source unavailable");
+            expect(fixture.plannerRequests).toHaveLength(1);
+        } finally {
+            if (previous === undefined) delete process.env[envName]; else process.env[envName] = previous;
+            fixture.cleanup();
         }
     });
 
@@ -1006,23 +1088,23 @@ describe("createCtxSearchTools", () => {
             (database, session, project, query, options) =>
                 originalSearch(database, session, project, query, options),
         );
-        const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-            hits: [],
-            partial: false,
-        });
+        const fixture = createWikiTestFixture(db, "/repo/wiki-id", "Wiki fixture hit", "guides/wiki.md");
+        const wiki = spyOn(wikiSearchModule, "searchWikiCorpus");
         try {
             const tools = createCtxSearchTools({
                 db,
                 resolveProjectPath: () => "/repo/wiki-id",
                 memoryEnabled: false,
-                embeddingEnabled: false,
-                wiki: { enabled: true, source_root: "/tmp/global-wiki" },
+                embeddingEnabled: true,
+                wiki: fixture.wiki,
+                resolveStrataAsk: fixture.resolveStrataAsk,
+                resolveWikiStrataConnection: fixture.resolveWikiStrataConnection,
                 readMessages: () => [],
             });
             for (const query of queries) {
                 await tools.ctx_search.execute(
                     { query, sources: ["wiki"] },
-                    toolContext("ses-wiki-id"),
+                    toolContext("ses-wiki-id", "/repo/wiki-id"),
                 );
             }
             expect(wiki.mock.calls.map((call) => call[0]?.query)).toEqual(queries);
@@ -1035,6 +1117,7 @@ describe("createCtxSearchTools", () => {
         } finally {
             wiki.mockRestore();
             search.mockRestore();
+            fixture.cleanup();
         }
     });
 
@@ -1750,110 +1833,60 @@ describe("createCtxSearchTools", () => {
             }
         });
 
-        it("feeds fallback sections to one answer call and appends only their citations", async () => {
+        it("passes fallback shard body and path to one answer call and keeps existing citations", async () => {
             const fallbackQuery = "wiki fallback needle";
-            const dir = createTestTempDirFromPath(join(tmpdir(), "mc-wiki-fallback-fusion-"));
-            const root = join(dir, "corpus");
-            mkdirSync(root, { recursive: true });
-            writeFileSync(
-                join(root, "guide.md"),
-                [
-                    "# Setup",
-                    "before ".repeat(100),
-                    `${fallbackQuery} section-tail ${"after ".repeat(100)}`,
-                    "## Next",
-                    "outside the matched section",
-                ].join("\n"),
-            );
-            const prefixPath = join(dir, "prefix.json");
-            writeFileSync(prefixPath, prefix);
-            const originalSearch = searchModule.unifiedSearch;
-            const search = spyOn(searchModule, "unifiedSearch").mockImplementation(
-                (database, session, project, searchQuery, options) =>
-                    originalSearch(database, session, project, searchQuery, options),
-            );
-            const wiki = spyOn(wikiSearchModule, "searchWikiCorpus").mockResolvedValue({
-                hits: [
-                    {
-                        path: "guide.md",
-                        line: 3,
-                        snippet: "native snippet",
-                        preview: fallbackQuery,
-                        modifiedAtMs: Date.parse("2026-01-15T00:00:00.000Z"),
-                    },
-                ],
-                partial: false,
-            });
+            const shardText = `first line ${fallbackQuery}\noriginal shard body marker`;
+            const search = spyOn(searchModule, "unifiedSearch").mockResolvedValue([{
+                source: "wiki", content: shardText, snippet: shardText, score: null, rankWeight: 1,
+                path: "guide.md", startByte: 17, endByte: 85, fallback: true,
+            }]);
             let requests = 0;
             let content = "";
-            let mode: "answered" | "conflict" = "answered";
             const server = Bun.serve({
                 port: 0,
                 hostname: "127.0.0.1",
                 async fetch(req) {
                     requests++;
-                    if (mode === "conflict") return new Response(null, { status: 409 });
-                    content = ((await req.json()) as { messages: Array<{ content: string }> })
-                        .messages[0]!.content;
+                    content = ((await req.json()) as { messages: Array<{ content: string }> }).messages[0]!.content;
                     return Response.json({
-                        choices: [
-                            {
-                                message: {
-                                    content: JSON.stringify({
-                                        answer: "wiki 融合答案",
-                                        memoryIds: [],
-                                    }),
-                                },
-                            },
-                        ],
+                        choices: [{ message: { content: JSON.stringify({ answer: "wiki 融合答案", memoryIds: [] }) } }],
                         session: { splice: { resume_ok: true } },
                     });
                 },
             });
+            const dir = createTestTempDirFromPath(join(tmpdir(), "mc-wiki-fallback-fusion-"));
+            const prefixPath = join(dir, "prefix.json");
+            writeFileSync(prefixPath, prefix);
             const tools = createCtxSearchTools({
                 db,
                 resolveProjectPath: () => "/repo/project",
                 memoryEnabled: true,
                 embeddingEnabled: false,
                 readMessages: () => [],
-                wiki: { enabled: true, source_root: root },
-                resolveStrataAsk: () => ({
-                    ...connection,
-                    baseUrl: String(server.url).replace(/\/$/, ""),
-                    prefixPath,
-                }),
+                wiki: { enabled: true },
+                resolveStrataAsk: () => ({ ...connection, baseUrl: String(server.url).replace(/\/$/, ""), prefixPath }),
             });
             try {
                 const output = await tools.ctx_search.execute(
-                    { query: fallbackQuery },
-                    toolContext("ses-search", "/repo/project"),
+                    { query: fallbackQuery }, toolContext("ses-search", "/repo/project"),
                 );
-                expect(requests).toBe(1);
-                expect(wiki).toHaveBeenCalledTimes(1);
                 expect(search).toHaveBeenCalledTimes(1);
                 expect(search.mock.calls[0]?.[4]?.wikiFallback).toBe(true);
-                expect(search.mock.calls[0]?.[4]?.sources).toContain("memory");
-                expect(content).toContain("section-tail");
-                expect(content).toContain("after after");
-                expect(content).not.toContain("Wiki 小节：");
+                expect(requests).toBe(1);
+                expect(content).toContain("guide.md");
+                expect(content).toContain("original shard body marker");
                 expect(output).toContain("wiki 融合答案");
-                expect(output).toContain("Wiki 小节：\n- [wiki] guide.md:1-3 《Setup》");
+                expect(output).toContain("Wiki 小节：\n- [wiki] guide.md bytes=17-85");
+                expect(output).not.toContain("original shard body marker");
 
-                mode = "conflict";
-                const classicFallback = await tools.ctx_search.execute(
-                    { query: fallbackQuery },
-                    toolContext("ses-search", "/repo/project"),
+                const raw = await tools.ctx_search.execute(
+                    { query: fallbackQuery, sources: ["wiki"] }, toolContext("ses-search", "/repo/project"),
                 );
-                expect(requests).toBe(2);
-                // The conflict query does its fusion pre-run plus full classic
-                // fallback; that is one extra search, not another answer call.
-                expect(search).toHaveBeenCalledTimes(3);
-                expect(wiki).toHaveBeenCalledTimes(3);
-                expect(classicFallback).toContain("[wiki]");
-                expect(classicFallback).not.toContain("Wiki 小节：");
+                expect(requests).toBe(1);
+                expect(raw).toContain("guide.md");
+                expect(raw).toContain(shardText);
             } finally {
                 search.mockRestore();
-                wiki.mockRestore();
                 server.stop(true);
                 rmSync(dir, { recursive: true, force: true });
             }
