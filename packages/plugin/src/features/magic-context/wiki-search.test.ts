@@ -1,748 +1,329 @@
-/// <reference types="bun-types" />
-
-import { afterEach, describe, expect, it } from "bun:test";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { describe, expect, it, spyOn } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-    __resetWikiFinderForTests,
-    __setWikiFffModuleForTests,
-    ensureWikiFinder,
-    searchWikiCorpus,
-    type WikiCorpusHit,
-    type WikiFffFinder,
-    type WikiFffGrepResult,
-    type WikiFffModule,
-    type WikiFffMultiGrepOptions,
-    type WikiFffResult,
-    WikiSearchError,
-} from "./wiki-search";
-import { resolveWikiSectionHits } from "./wiki-section";
+import * as logger from "../../shared/logger";
+import { OpenAICompatibleEmbeddingProvider } from "./memory/embedding-openai";
+import { QWEN3_QUERY_INSTRUCTION } from "./memory/embedding-model-match";
+import { _resetProjectEmbeddingRegistryForTests, _setTestProviderFactoryForProject, registerProjectEmbedding } from "./project-embedding-registry";
+import { initializeDatabase } from "./storage-db";
+import { runMigrations } from "./migrations";
+import { addNote } from "./storage-notes";
+import { createUnifiedSearchDiagnostics, formatSearchResults, unifiedSearch } from "./search";
+import { searchResultKey } from "./search-rerank";
+import { Database } from "../../shared/sqlite";
+import { createTestTempDir } from "../../shared/test-temp-dir";
+import { PLANNER_MODEL, planWikiHybrid, type WikiHybridPlannerOptions } from "./wiki-hybrid-planner";
+import { byteOffsetToCodePointIndex, searchWikiCorpus, wikiDiagnosticReason, WikiSearchError, type WikiCorpusSearchOptions } from "./wiki-search";
 
-interface FakeOptions {
-    createError?: string;
-    scan?: WikiFffResult<boolean>;
-    /**
-     * One result replayed for every call, one per call (later calls get an empty
-     * page), or a builder that sees the call's own options — the only way a fake
-     * can fabricate a match for a pattern the caller really searched.
-     */
-    grep?:
-        | WikiFffResult<WikiFffGrepResult>
-        | Array<WikiFffResult<WikiFffGrepResult>>
-        | ((options: WikiFffMultiGrepOptions, call: number) => WikiFffResult<WikiFffGrepResult>);
-}
-
-function emptyGrep(): WikiFffResult<WikiFffGrepResult> {
-    return { ok: true, value: { items: [], totalMatched: 0, nextCursor: null } };
-}
-
-interface FakeHarness {
-    module: WikiFffModule;
-    creates: number;
-    destroys: number;
-    greps: unknown[];
-    createsOptions: unknown[];
-}
-
-/** Builds an FFF-shaped fake so the adapter can be tested without the native SDK. */
-function fakeFff(options: FakeOptions = {}): FakeHarness {
-    const harness: FakeHarness = {
-        creates: 0,
-        destroys: 0,
-        greps: [],
-        createsOptions: [],
-        module: undefined as unknown as WikiFffModule,
-    };
-    const finder: WikiFffFinder = {
-        multiGrep(callOptions) {
-            const call = harness.greps.length;
-            harness.greps.push(callOptions);
-            if (typeof options.grep === "function") return options.grep(callOptions, call);
-            if (Array.isArray(options.grep)) return options.grep[call] ?? emptyGrep();
-            return options.grep ?? emptyGrep();
-        },
-        async waitForScan() {
-            return options.scan ?? { ok: true, value: true };
-        },
-        destroy() {
-            harness.destroys++;
-        },
-    };
-    harness.module = {
-        FileFinder: {
-            create(createOptions) {
-                harness.creates++;
-                harness.createsOptions.push(createOptions);
-                if (options.createError !== undefined) {
-                    return { ok: false, error: options.createError };
-                }
-                return { ok: true, value: finder };
-            },
-        },
-    };
-    return harness;
-}
-
-const MATCH = {
-    relativePath: "guides/architecture.md",
-    lineNumber: 12,
-    lineContent: "###   The historian  lease   ",
-    contextBefore: ["lead line"],
-    contextAfter: ["body line"],
-    modified: 1_767_225_600,
+const resources = join(import.meta.dir, "../../../scripts/experiments/pi-wiki-recall");
+const ontologyDir = join(resources, "records/ontology/rebuilt");
+const ontologyFiles = ["SCHEMA.md", "CATEGORIES.md", "PROJECT-CARDS.md", "PROJECT-RELATIONSHIPS.md", "COVERAGE.md", "ACCEPTANCE.md", "GENERATION-PLAN.md"];
+const ontology = ontologyFiles.map((name) => readFileSync(join(ontologyDir, name), "utf8")).join("\n\n");
+const context = JSON.parse(readFileSync(join(ontologyDir, "runtime-context.json"), "utf8"));
+const schema = JSON.parse(readFileSync(join(resources, "wiki-recall-plan.schema.json"), "utf8"));
+const prompt = (JSON.parse(readFileSync(join(resources, "wiki-recall-planner.prompt.json"), "utf8")) as { instructions: string[] }).instructions.join("\n\n");
+const repairPrompt = readFileSync(join(resources, "wiki-recall-repair.txt"), "utf8");
+const baseUrl = "http://127.0.0.1:8080";
+const endpoint = `${baseUrl}/v1/chat/completions`;
+const apiKey = "provider-secret";
+const slot = "isolated-test-slot";
+const modelId = "embedding-provider:fixture:wiki-input:fixture";
+const query = "原始问题\n保留换行？";
+const embeddingQueries = ["first evidence?", "second evidence?"];
+const group = {
+    mode: "multiGrep_literal", projects: ["pi"], categories: ["agents"],
+    keywords: ["C++"], core_keywords: ["C++"], must_keywords: [],
 };
+const valid = JSON.stringify({ queries: [group], embedding_queries: embeddingQueries });
+const exactText = "C++ guide：原文\n完整分片";
+const semanticText = "other semantic source\nfull evidence";
 
-afterEach(() => {
-    __resetWikiFinderForTests();
+function fixture(path: string, fixtureModelId = modelId, samePath = false): void {
+    const db = new Database(path);
+    try {
+        db.exec(`
+          CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+          CREATE TABLE wiki_shards (
+            id INTEGER PRIMARY KEY, shard_key TEXT NOT NULL UNIQUE, source_path TEXT NOT NULL,
+            byte_start INTEGER NOT NULL, byte_end INTEGER NOT NULL, project TEXT NOT NULL, category TEXT,
+            text TEXT NOT NULL, content_sha256 TEXT NOT NULL, source_sha256 TEXT NOT NULL,
+            source_hash_kind TEXT NOT NULL DEFAULT 'jsonl_reassembled', jsonl_sha256 TEXT NOT NULL,
+            lexical_terms TEXT NOT NULL, cjk_terms TEXT NOT NULL,
+            CHECK(byte_start>=0 AND byte_end>byte_start), UNIQUE(source_path,byte_start,byte_end)
+          );
+          CREATE VIRTUAL TABLE wiki_fts USING fts5(lexical_terms,cjk_terms,content='wiki_shards',content_rowid='id',tokenize='unicode61');
+          CREATE TABLE wiki_models (model_id TEXT PRIMARY KEY, dimensions INTEGER NOT NULL CHECK(dimensions>0));
+          CREATE TABLE wiki_embeddings (
+            shard_id INTEGER NOT NULL REFERENCES wiki_shards(id), model_id TEXT NOT NULL REFERENCES wiki_models(model_id),
+            content_sha256 TEXT NOT NULL, dimensions INTEGER NOT NULL CHECK(dimensions>0), embedding BLOB NOT NULL,
+            input_metadata TEXT NOT NULL, PRIMARY KEY(shard_id,model_id), CHECK(length(embedding)=dimensions*4)
+          );
+          INSERT INTO metadata VALUES ('snapshot','fixture'),('schema_version','1'),('lexical_version','unicode61-cjk-bigram-v1');
+        `);
+        db.prepare("INSERT INTO wiki_models VALUES (?,?)").run(fixtureModelId, 2);
+        const shards = [
+            { key: "exact", text: exactText, lexical: "C guide", vector: [0, 0] },
+            { key: "semantic", text: semanticText, lexical: "other semantic source", vector: [1, 0] },
+        ];
+        const insert = db.prepare(`INSERT INTO wiki_shards
+          (id,shard_key,source_path,byte_start,byte_end,project,category,text,content_sha256,source_sha256,jsonl_sha256,lexical_terms,cjk_terms)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+        for (const [index, shard] of shards.entries()) {
+            const id = index + 1;
+            const hash = `hash-${shard.key}`;
+            const start = samePath ? 17 + index * 200 : 17;
+            insert.run(id, shard.key, samePath ? "same.md" : `${shard.key}.md`, start, start + Buffer.byteLength(shard.text), "pi", "agents", shard.text, hash, "source", "jsonl", shard.lexical, "");
+            db.prepare("INSERT INTO wiki_fts(rowid,lexical_terms,cjk_terms) VALUES (?,?,?)").run(id, shard.lexical, "");
+            db.prepare("INSERT INTO wiki_embeddings VALUES (?,?,?,?,?,?)").run(id, fixtureModelId, hash, 2, Buffer.from(new Float32Array(shard.vector).buffer), "{}");
+        }
+    } finally { db.close(); }
+}
+function reply(content: string, session: unknown = { restored: { tokens: 120 } }, options: { model?: string; finish?: string } = {}): Response {
+    return Response.json({
+        model: options.model ?? PLANNER_MODEL,
+        choices: [{ message: { role: "assistant", content }, finish_reason: options.finish ?? "stop" }],
+        session,
+        usage: { prompt_tokens: 31, completion_tokens: 7, total_tokens: 38, prompt_tokens_details: { cached_tokens: 19 } },
+    });
+}
+function planner(fetch: WikiHybridPlannerOptions["fetch"]): Omit<WikiHybridPlannerOptions, "query"> {
+    return { prompt, schema, repairPrompt, ontology, context, baseUrl, slot, apiKey, fetch };
+}
+function options(dbPath: string, fetch: WikiHybridPlannerOptions["fetch"]): WikiCorpusSearchOptions {
+    return {
+        query, planner: planner(fetch), dbPath, embeddingModelId: modelId, limit: 30,
+        embed: async (text) => text === embeddingQueries[0] ? new Float32Array([1, 0]) : new Float32Array([0, 1]),
+    };
+}
+
+describe("Wiki index replacement", () => {
+    it("restores the exact resources, repairs twice, embeds only ordered planner queries and returns original shards", async () => {
+        const { dir, cleanup } = createTestTempDir("wiki-search-");
+        const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        try {
+            process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+            const dbPath = join(dir, "wiki.db");
+            fixture(dbPath);
+            const before = readFileSync(dbPath);
+            const sent: { url: string; init: RequestInit; body: any }[] = [];
+            const invalidScope = JSON.stringify({ queries: [{ ...group, projects: ["invented"] }], embedding_queries: embeddingQueries });
+            const outputs = ["not JSON Bearer another-secret", invalidScope, valid];
+            const input = options(dbPath, async (url, init) => {
+                sent.push({ url, init: init!, body: JSON.parse(String(init!.body)) });
+                return reply(outputs[sent.length - 1]!);
+            });
+            const embedded: Array<[string, string | undefined]> = [];
+            input.embed = async (text, _signal, purpose) => {
+                embedded.push([text, purpose]);
+                return new Float32Array(text === embeddingQueries[0] ? [1, 0] : [0, 1]);
+            };
+            const result = await searchWikiCorpus(input);
+            expect(sent).toHaveLength(3);
+            expect(sent.map((call) => call.url)).toEqual([endpoint, endpoint, endpoint]);
+            for (const call of sent) {
+                expect(call.init.method).toBe("POST");
+                expect(call.init.redirect).toBe("error");
+                expect(call.init.headers).toEqual({ "content-type": "application/json", authorization: `Bearer ${apiKey}` });
+                expect(call.body.strata_session).toEqual({ restore: slot });
+                expect(call.body.strata_prefix).toEqual({ messages: 2 });
+                expect(call.body.model).toBe(PLANNER_MODEL);
+                expect(call.body.response_format).toEqual({ type: "json_schema", json_schema: { name: "wiki_recall_plan", schema, strict: true } });
+                expect(call.body.messages.slice(0, 3)).toEqual([
+                    { role: "system", content: prompt }, { role: "user", content: ontology }, { role: "user", content: query },
+                ]);
+                expect(JSON.stringify(call.body)).not.toContain('"save"');
+                expect(JSON.stringify(call.body)).not.toContain('"splice"');
+            }
+            expect(sent[1]!.body.messages[3]).toEqual({ role: "user", content: repairPrompt.replace("{error}", "planner output is not strict JSON") });
+            expect(sent[2]!.body.messages[3]).toEqual({ role: "user", content: repairPrompt.replace("{error}", "planner group 1.projects contains an unknown id") });
+            expect(embedded).toEqual(embeddingQueries.map((text) => [text, "query"]));
+            expect(result.hits).toEqual([
+                { path: "exact.md", startByte: 17, endByte: 17 + Buffer.byteLength(exactText), text: exactText, score: null },
+                { path: "semantic.md", startByte: 17, endByte: 17 + Buffer.byteLength(semanticText), text: semanticText, score: 0.8 },
+            ]);
+            expect(result.planner).toMatchObject({ valid: true, firstPassValid: false, retryCount: 2, totalAttempts: 3, usage: { prompt_tokens: 31, completion_tokens: 7, total_tokens: 38, cached_tokens: 19 } });
+            expect(result.planner.attempts.map((attempt) => attempt.plannerValid)).toEqual([false, false, true]);
+            expect(result.planner.attempts[0]!.output).toBe("not JSON Bearer [redacted]");
+            expect(logged.mock.calls[0]).toEqual(["wiki_recall.output", { output: "not JSON Bearer [redacted]", attempt: 1 }]);
+            expect(JSON.stringify(result)).not.toContain(apiKey);
+            expect(readFileSync(dbPath)).toEqual(before);
+        } finally {
+            logged.mockRestore();
+            if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
+            cleanup();
+        }
+    });
+
+    it("rejects unsafe inputs before a request and never retries transport or unconfirmed restore", async () => {
+        let calls = 0;
+        const fetch: WikiHybridPlannerOptions["fetch"] = async () => { calls++; return reply(valid); };
+        const base = { ...planner(fetch), query };
+        for (const bad of [
+            { query: " \n " }, { slot: " " }, { slot: "../memory.bin" }, { slot: "dir\\memory.bin" },
+            { baseUrl: "http://localhost:8080" }, { baseUrl: "http://192.0.2.1:8080" },
+            { baseUrl: "http://user@127.0.0.1:8080" }, { baseUrl: "http://@127.0.0.1:8080" },
+            { baseUrl: "http://127.0.0.1:8080/v1" }, { baseUrl: "http://127.0.0.1:8080?x=1" },
+            { baseUrl: "http://127.0.0.1:8080#fragment" }, { baseUrl: "http://127.0.0.1:65536" },
+            { baseUrl: "http://127.0.0.1:0" }, { apiKey: "bad\r\nkey" },
+        ]) await expect(planWikiHybrid({ ...base, ...bad })).rejects.toThrow();
+        expect(calls).toBe(0);
+        for (const response of [() => new Response("unavailable", { status: 503 }), () => reply(valid, {}), () => reply(valid, undefined, { model: "wrong" })]) {
+            calls = 0;
+            const result = await planWikiHybrid({ ...base, fetch: async () => { calls++; return response(); } });
+            expect(result.valid).toBe(false);
+            expect(result.plan).toBeNull();
+            expect(result.validation.totalAttempts).toBe(1);
+            expect(calls).toBe(1);
+        }
+    });
+
+    it("rejects unsupported literal plans and never sends an invalid plan to embeddings", async () => {
+        for (const body of [
+            JSON.stringify({ queries: [{ mode: "grep_fuzzy", projects: [], categories: [], query: "name" }], embedding_queries: ["q"] }),
+            JSON.stringify({ queries: [{ ...group, must_keywords: ["C++"] }], embedding_queries: ["q"] }),
+            JSON.stringify({ queries: [group], embedding_queries: [] }),
+        ]) {
+            let calls = 0;
+            let embeds = 0;
+            const input = options("unused.db", async () => { calls++; return reply(body); });
+            input.embed = async () => { embeds++; return new Float32Array([1, 0]); };
+            try {
+                await searchWikiCorpus(input);
+                throw new Error("expected planner failure");
+            } catch (error) {
+                expect(error).toBeInstanceOf(WikiSearchError);
+                expect((error as WikiSearchError).reason).toBe("planner_failed");
+                expect((error as WikiSearchError).validation?.totalAttempts).toBe(3);
+            }
+            expect(calls).toBe(3);
+            expect(embeds).toBe(0);
+        }
+    });
+
+    it("limits the chosen order and permits a genuine empty page", async () => {
+        const { dir, cleanup } = createTestTempDir("wiki-search-limit-");
+        try {
+            const path = join(dir, "wiki.db");
+            fixture(path);
+            const limited = options(path, async () => reply(valid));
+            limited.limit = 1;
+            const page = await searchWikiCorpus(limited);
+            expect(page.hits).toHaveLength(1);
+            expect(page.hits[0]!.path).toBe("exact.md");
+            expect(page.partial).toBe(true);
+            const noMatch = JSON.stringify({ queries: [{ ...group, keywords: ["missing"], core_keywords: [] }], embedding_queries: ["q"] });
+            const empty = options(path, async () => reply(noMatch));
+            empty.embed = async () => new Float32Array([0, 0]);
+            expect((await searchWikiCorpus(empty)).hits).toEqual([]);
+            expect(byteOffsetToCodePointIndex("a中😀b", 4)).toBe(2);
+            expect(byteOffsetToCodePointIndex("a中😀b", 5)).toBe(2);
+        } finally { cleanup(); }
+    });
+
+    it("withholds a reflected API key and preserves explicit index and embedding failures", async () => {
+        const reflected = await planWikiHybrid({ ...planner(async () => reply(JSON.stringify({ queries: [{ ...group, keywords: [apiKey] }], embedding_queries: ["q"] }))), query });
+        expect(reflected).toMatchObject({ valid: false, plan: null, validation: { error: "planner reply reflected the current API key", totalAttempts: 1 } });
+        expect(JSON.stringify(reflected)).not.toContain(apiKey);
+        const { dir, cleanup } = createTestTempDir("wiki-search-errors-");
+        try {
+            const missing = join(dir, "missing.db");
+            await expect(searchWikiCorpus(options(missing, async () => reply(valid)))).rejects.toThrow();
+            expect(existsSync(missing)).toBe(false);
+            const path = join(dir, "wiki.db");
+            fixture(path);
+            const wrongModel = options(path, async () => reply(valid));
+            wrongModel.embeddingModelId = "wrong";
+            await expect(searchWikiCorpus(wrongModel)).rejects.toThrow("identity");
+            const wrongDimensions = options(path, async () => reply(valid));
+            wrongDimensions.embed = async () => new Float32Array([1, 2, 3]);
+            await expect(searchWikiCorpus(wrongDimensions)).rejects.toThrow("dimensions");
+            const failedEmbedding = options(path, async () => reply(valid));
+            failedEmbedding.embed = async () => null;
+            await expect(searchWikiCorpus(failedEmbedding)).rejects.toMatchObject({ reason: "embedding_failed" });
+            expect(wikiDiagnosticReason(new WikiSearchError("aborted", "stopped"))).toBeNull();
+            const controller = new AbortController();
+            controller.abort();
+            let calls = 0;
+            await expect(searchWikiCorpus({ ...options(path, async () => { calls++; return reply(valid); }), signal: controller.signal })).rejects.toMatchObject({ reason: "aborted" });
+            expect(calls).toBe(0);
+        } finally { cleanup(); }
+    });
 });
 
-describe("wiki corpus adapter", () => {
-    it("searches one literal pattern constrained to Markdown with a bounded native budget", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: { items: [MATCH], totalMatched: 1, nextCursor: null },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
 
-        const { hits }: { hits: WikiCorpusHit[] } = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "historian lease",
-        });
-
-        expect(harness.creates).toBe(1);
-        expect(harness.createsOptions[0]).toEqual({ basePath: "/tmp/global-wiki", aiMode: true });
-        expect(harness.greps[0]).toEqual({
-            // The raw query is ONE literal pattern: natural language is never
-            // parsed as grep constraint syntax.
-            patterns: ["historian lease"],
-            constraints: "*.{md,markdown}",
-            maxMatchesPerFile: 20,
-            pageSize: 50,
-            smartCase: true,
-            cursor: null,
-            beforeContext: 1,
-            afterContext: 1,
-            timeBudgetMs: 2_000,
-            enforceTimeBudget: true,
-        });
-        expect(hits).toHaveLength(1);
-        const first = hits[0];
-        expect(first).toBeDefined();
-        expect(first?.path).toBe("guides/architecture.md");
-        expect(first?.line).toBe(12);
-        expect(first?.modifiedAtMs).toBe(1_767_225_600_000);
-        expect(first?.snippet).toBe("lead line\n###   The historian  lease   \nbody line");
-        expect(first?.preview).toBe("### The historian lease");
-    });
-
-    it("caps the page at 50 native matches and the preview at 220 characters", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: {
-                    items: [
-                        { ...MATCH, lineContent: "x".repeat(400) },
-                        ...Array.from({ length: 60 }, (_value, index) => ({
-                            ...MATCH,
-                            relativePath: `f${index}.md`,
-                            lineNumber: index + 1,
-                        })),
-                    ],
-                    totalMatched: 61,
-                    nextCursor: null,
-                },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const { hits } = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "x",
-        });
-
-        expect((harness.greps[0] as { pageSize: number }).pageSize).toBe(50);
-        expect(hits).toHaveLength(50);
-        const points = Array.from(hits[0]?.preview ?? "");
-        expect(points).toHaveLength(220);
-        expect(hits[0]?.preview.endsWith("…")).toBe(true);
-    });
-
-    it("keeps the matched line ahead of an oversized context line", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: {
-                    items: [
-                        {
-                            ...MATCH,
-                            lineContent: "The actual matched line",
-                            contextBefore: ["before ".repeat(150)],
-                            contextAfter: ["after context"],
-                        },
-                    ],
-                    totalMatched: 1,
-                    nextCursor: null,
-                },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const { hits } = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "matched line",
-        });
-
-        const snippet = hits[0]?.snippet ?? "";
-        expect(snippet).toContain("The actual matched line");
-        expect(snippet).toContain("before ".repeat(80));
-        expect(snippet.endsWith("\nafter context")).toBe(true);
-        expect(Array.from(snippet).length).toBe(700);
-    });
-
-    it("centers long matched lines around FFF byte match ranges", async () => {
-        const query = "MATCH-RANGE-HIT";
-        const prefix = "before ".repeat(180);
-        const lineContent = `${prefix}${query}${" after".repeat(100)}`;
-        const startByte = Buffer.byteLength(prefix, "utf8");
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: {
-                    items: [
-                        {
-                            ...MATCH,
-                            lineContent,
-                            col: startByte,
-                            matchRanges: [
-                                [startByte, startByte + Buffer.byteLength(query, "utf8")],
-                            ],
-                        },
-                    ],
-                    totalMatched: 1,
-                    nextCursor: null,
-                },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const { hits } = await searchWikiCorpus({ root: "/tmp/global-wiki", query });
-
-        expect(Array.from(hits[0]?.snippet ?? "").length).toBeLessThanOrEqual(700);
-        expect(hits[0]?.snippet).toContain(query);
-        expect(hits[0]?.preview).toContain(query);
-        expect(hits[0]?.matchRange).toEqual({
-            start: Array.from(prefix).length,
-            end: Array.from(prefix).length + Array.from(query).length,
-        });
-        expect(hits[0]?.matchText).toBe(query);
-        expect(hits[0]?.matchByteColumn).toBe(startByte);
-        expect(hits[0]?.matchByteLength).toBe(Buffer.byteLength(query, "utf8"));
-    });
-
-    it("centers multibyte snippets without splitting Unicode or losing the hit", async () => {
-        const query = "命中🚀";
-        const prefix = "前文🙂".repeat(180);
-        const lineContent = `${prefix}${query}${"后文🙂".repeat(100)}`;
-        const startByte = Buffer.byteLength(prefix, "utf8");
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: {
-                    items: [
-                        {
-                            ...MATCH,
-                            lineContent,
-                            col: startByte,
-                            matchRanges: [
-                                [startByte, startByte + Buffer.byteLength(query, "utf8")],
-                            ],
-                        },
-                    ],
-                    totalMatched: 1,
-                    nextCursor: null,
-                },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const { hits } = await searchWikiCorpus({ root: "/tmp/global-wiki", query });
-        const snippet = hits[0]?.snippet ?? "";
-
-        expect(snippet).toContain(query);
-        expect(hits[0]?.preview).toContain(query);
-        expect(snippet).not.toContain("�");
-        expect(Array.from(snippet).length).toBeLessThanOrEqual(700);
-    });
-
-    it("returns a bounded partial page instead of failing when the native budget stops the scan", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: { items: [MATCH], totalMatched: 1, nextCursor: "cursor-1" },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "historian",
-        });
-        expect(page.hits).toHaveLength(1);
-        expect(page.partial).toBe(true);
-    });
-
-    it("preserves partial-page status when the native cursor accompanies an empty page", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: { items: [], totalMatched: 0, nextCursor: "cursor-1" },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query: "missing" });
-
-        expect(page.hits).toEqual([]);
-        expect(page.partial).toBe(true);
-    });
-
-    it("does not treat a multiline query as OR patterns in a real temporary corpus", async () => {
-        const root = mkdtempSync(join(tmpdir(), "mc-fff-wiki-multiline-"));
-        writeFileSync(join(root, "alpha-only.md"), "alpha appears on this page\n", "utf8");
-        writeFileSync(join(root, "beta-only.md"), "beta appears on this page\n", "utf8");
-        const originalFiles = readdirSync(root).sort();
+describe("Wiki unified-search hookup", () => {
+    it("uses trusted assets and provider query bytes, returns raw shards, and skips Wiki on an internal hit", async () => {
+        const temp = createTestTempDir("wiki-unified-");
+        const db = new Database(":memory:");
+        initializeDatabase(db);
+        runMigrations(db);
+        const project = "git:wiki-unified-fixture";
+        const embeddingEndpoint = "http://127.0.0.1:43211/v1";
+        const embeddingModel = "Qwen/Qwen3-Embedding-4B";
+        _setTestProviderFactoryForProject(() => new OpenAICompatibleEmbeddingProvider({ endpoint: embeddingEndpoint, model: embeddingModel }));
+        const registration = registerProjectEmbedding(db, project,
+            { provider: "openai-compatible", endpoint: embeddingEndpoint, model: embeddingModel },
+            { memoryEnabled: true, gitCommitEnabled: false }, "/repo/wiki-fixture");
+        const indexPath = join(temp.dir, "wiki.db");
+        const compoundId = `${registration.providerIdentity}:wiki-input:${"a".repeat(64)}`;
+        fixture(indexPath, compoundId, true);
+        const wiki = { enabled: true, index_path: indexPath, asset_dir: resources, embedding_model_id: compoundId, slot };
+        const embeddingInputs: string[] = [];
+        let plannerCalls = 0;
+        let connectionCalls = 0;
+        const wikiConnection = () => { connectionCalls++; return { baseUrl, apiKey }; };
+        const request = spyOn(globalThis, "fetch").mockImplementation((async (url: string | URL | Request, init?: RequestInit) => {
+            const body = JSON.parse(String(init?.body));
+            if (String(url).endsWith("/embeddings")) {
+                embeddingInputs.push(...body.input);
+                return Response.json({ model: embeddingModel, data: [{ index: 0, embedding: [1, 0] }] });
+            }
+            expect(String(url)).toBe(endpoint);
+            expect(init?.redirect).toBe("error");
+            expect(init?.headers).toEqual({ "content-type": "application/json", authorization: `Bearer ${apiKey}` });
+            expect(body.strata_session).toEqual({ restore: slot });
+            expect(body.messages.at(-1).content).toBe(query);
+            plannerCalls++;
+            return reply(valid);
+        }) as typeof fetch);
         try {
-            const alpha = await searchWikiCorpus({ root, query: "alpha" });
-            const beta = await searchWikiCorpus({ root, query: "beta" });
-            const multiline = await searchWikiCorpus({ root, query: "alpha\nbeta" });
-
-            expect(alpha.hits.map((hit) => hit.path)).toEqual(["alpha-only.md"]);
-            expect(beta.hits.map((hit) => hit.path)).toEqual(["beta-only.md"]);
-            expect(multiline.hits).toEqual([]);
-            expect(multiline.partial).toBe(false);
-            expect(readdirSync(root).sort()).toEqual(originalFiles);
-            expect(readFileSync(join(root, "alpha-only.md"), "utf8")).toBe(
-                "alpha appears on this page\n",
-            );
-            expect(readFileSync(join(root, "beta-only.md"), "utf8")).toBe(
-                "beta appears on this page\n",
-            );
-        } finally {
-            __resetWikiFinderForTests();
-            rmSync(root, { recursive: true, force: true });
-        }
-    });
-
-    it("marks a real file at the per-file match cap as potentially incomplete", async () => {
-        const root = mkdtempSync(join(tmpdir(), "mc-fff-wiki-file-cap-"));
-        const path = join(root, "many-matches.md");
-        writeFileSync(
-            path,
-            Array.from({ length: 25 }, (_, index) => `needle match ${index}`).join("\n"),
-            "utf8",
-        );
-        try {
-            const page = await searchWikiCorpus({ root, query: "needle" });
-            expect(page.hits.filter((hit) => hit.path === "many-matches.md")).toHaveLength(20);
-            expect(page.partial).toBe(true);
-        } finally {
-            __resetWikiFinderForTests();
-            rmSync(root, { recursive: true, force: true });
-        }
-    });
-
-    it("shares one create-and-scan across concurrent callers", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        const [first, second] = await Promise.all([
-            ensureWikiFinder("/tmp/global-wiki"),
-            ensureWikiFinder("/tmp/global-wiki"),
-        ]);
-
-        expect(harness.creates).toBe(1);
-        expect(first).toBe(second);
-    });
-
-    it("retries creation after a failed attempt instead of caching the rejection", async () => {
-        const failing = fakeFff({ createError: "no native binary for this platform" });
-        __setWikiFffModuleForTests(failing.module);
-
-        await expect(ensureWikiFinder("/tmp/global-wiki")).rejects.toMatchObject({
-            name: "WikiSearchError",
-            reason: "create_failed",
-        });
-
-        const healthy = fakeFff();
-        __setWikiFffModuleForTests(healthy.module);
-        await expect(ensureWikiFinder("/tmp/global-wiki")).resolves.toBeDefined();
-        expect(healthy.creates).toBe(1);
-    });
-
-    it("destroys the instance and reports a fixed reason when the initial scan does not finish", async () => {
-        const harness = fakeFff({ scan: { ok: true, value: false } });
-        __setWikiFffModuleForTests(harness.module);
-
-        const error = await ensureWikiFinder("/tmp/global-wiki").catch((cause) => cause);
-        expect(error).toBeInstanceOf(WikiSearchError);
-        expect(error).toMatchObject({ reason: "scan_timeout" });
-        expect(harness.destroys).toBe(1);
-    });
-
-    it("refuses a second root while a finder is live (one process-global corpus)", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-        await ensureWikiFinder("/tmp/global-wiki");
-
-        await expect(ensureWikiFinder("/tmp/other-corpus")).rejects.toMatchObject({
-            reason: "root_conflict",
-        });
-        expect(harness.creates).toBe(1);
-    });
-
-    it("rejects a non-absolute root before touching the native SDK", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        await expect(ensureWikiFinder("relative/wiki")).rejects.toMatchObject({
-            reason: "root_invalid",
-        });
-        expect(harness.creates).toBe(0);
-    });
-
-    it("surfaces a native grep failure as grep_failed", async () => {
-        const harness = fakeFff({ grep: { ok: false, error: "pattern is invalid" } });
-        __setWikiFffModuleForTests(harness.module);
-
-        const error = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "historian",
-        }).catch((cause) => cause);
-        expect(error).toBeInstanceOf(WikiSearchError);
-        expect(error).toMatchObject({ reason: "grep_failed" });
-    });
-
-    it("never touches the SDK for a blank query or an already-aborted caller", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        expect(await searchWikiCorpus({ root: "/tmp/global-wiki", query: "   " })).toEqual({
-            hits: [],
-            partial: false,
-        });
-        expect(harness.creates).toBe(0);
-        for (const query of ["alpha\nbeta", "alpha\r", "\nalpha"]) {
-            expect(await searchWikiCorpus({ root: "/tmp/global-wiki", query })).toEqual({
-                hits: [],
-                partial: false,
+            const diagnostics = createUnifiedSearchDiagnostics();
+            const results = await unifiedSearch(db, "ses-wiki", project, query, {
+                sources: ["wiki"], wiki, wikiConnection, embeddingEnabled: true, diagnostics, measurementDisabled: true,
             });
-        }
-        expect(harness.creates).toBe(0);
-
-        const controller = new AbortController();
-        controller.abort();
-        const aborted = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "historian",
-            signal: controller.signal,
-        }).catch((cause) => cause);
-        expect(aborted).toBeInstanceOf(WikiSearchError);
-        expect(aborted).toMatchObject({ reason: "aborted" });
-        expect(harness.creates).toBe(0);
-    });
-
-    it("keeps the exact query pass authoritative and never re-ranks its hits", async () => {
-        const harness = fakeFff({
-            grep: {
-                ok: true,
-                value: {
-                    items: [
-                        { ...MATCH, relativePath: "first.md", lineNumber: 1 },
-                        { ...MATCH, relativePath: "second.md", lineNumber: 2 },
-                        { ...MATCH, relativePath: "third.md", lineNumber: 3 },
-                    ],
-                    totalMatched: 3,
-                    nextCursor: null,
-                },
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query: "historian lease" });
-
-        expect(harness.greps).toHaveLength(1);
-        const exactCall = harness.greps[0] as WikiFffMultiGrepOptions;
-        expect(exactCall.patterns).toEqual(["historian lease"]);
-        expect(page.hits.map((hit) => hit.path)).toEqual(["first.md", "second.md", "third.md"]);
-        expect(page.partial).toBe(false);
-    });
-
-    it("retries a zero-result question once with bounded literal terms anchored on the matched term", async () => {
-        const question = "为什么评估远程访问方案时，要先按真实工作负载估算带宽，再谈免费与否？";
-        const prefix = "前文".repeat(220);
-        const startByte = Buffer.byteLength(prefix, "utf8");
-        // The native fragment must anchor one pattern THIS call was given: FFF
-        // cannot report a match for a term it never searched, so the fake
-        // derives the term from the fallback call's own pattern set.
-        let term = "";
-        const harness = fakeFff({
-            grep: (callOptions, call) => {
-                if (call === 0) return emptyGrep();
-                term = callOptions.patterns[0] ?? "";
-                const lineContent = `${prefix}${term}${"后文".repeat(120)}`;
-                return {
-                    ok: true,
-                    value: {
-                        items: [
-                            {
-                                ...MATCH,
-                                relativePath: "remote-access.md",
-                                lineNumber: 4,
-                                lineContent,
-                                col: startByte,
-                                matchRanges: [
-                                    [startByte, startByte + Buffer.byteLength(term, "utf8")],
-                                ],
-                            },
-                        ],
-                        totalMatched: 1,
-                        nextCursor: "cursor-1",
-                    },
-                };
-            },
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query: question });
-
-        expect(harness.greps).toHaveLength(2);
-        const exactCall = harness.greps[0] as WikiFffMultiGrepOptions;
-        const fallbackCall = harness.greps[1] as WikiFffMultiGrepOptions;
-        expect(exactCall.patterns).toEqual([question]);
-        expect(fallbackCall.patterns.length).toBeGreaterThan(0);
-        expect(fallbackCall.patterns.length).toBeLessThanOrEqual(6);
-        expect(fallbackCall.patterns).not.toContain(question);
-        for (const fallbackTerm of fallbackCall.patterns) {
-            expect(question.includes(fallbackTerm)).toBe(true);
-        }
-        // Same Markdown constraint and native bounds as the exact pass.
-        expect({ ...fallbackCall, patterns: [] }).toEqual({ ...exactCall, patterns: [] });
-        expect(page.partial).toBe(true);
-
-        const hit = page.hits[0];
-        expect(hit?.preview.startsWith("…")).toBe(true);
-        expect(hit?.preview).toContain(term);
-        expect(hit?.preview).not.toContain("为什么");
-        expect(hit?.snippet).toContain(term);
-        expect(hit?.matchText).toBe(term);
-        expect(hit?.matchByteColumn).toBe(startByte);
-        expect(hit?.matchByteLength).toBe(Buffer.byteLength(term, "utf8"));
-        expect(hit?.matchRange).toEqual({
-            start: Array.from(prefix).length,
-            end: Array.from(prefix).length + Array.from(term).length,
-        });
-    });
-
-    it("ranks fallback hits by how many question terms they carry and keeps native order among equals", async () => {
-        const question = "为什么评估远程访问方案时，要先按真实工作负载估算带宽，再谈免费与否？";
-        const targetLine = "评估远程访问方案时，先按真实工作负载估算带宽，再谈免费与否。";
-        const noiseLine = "带宽是常见指标。";
-        const harness = fakeFff({
-            grep: [
-                emptyGrep(),
-                {
-                    ok: true,
-                    value: {
-                        items: [
-                            {
-                                ...MATCH,
-                                relativePath: "noise-a.md",
-                                lineNumber: 2,
-                                lineContent: noiseLine,
-                            },
-                            {
-                                ...MATCH,
-                                relativePath: "noise-b.md",
-                                lineNumber: 2,
-                                lineContent: noiseLine,
-                            },
-                            {
-                                ...MATCH,
-                                relativePath: "target.md",
-                                lineNumber: 3,
-                                lineContent: targetLine,
-                            },
-                        ],
-                        totalMatched: 3,
-                        nextCursor: null,
-                    },
-                },
-            ],
-        });
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query: question });
-
-        expect(page.hits.map((hit) => hit.path)).toEqual(["target.md", "noise-a.md", "noise-b.md"]);
-    });
-
-    it("returns nothing when only generic question words remain", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({
-            root: "/tmp/global-wiki",
-            query: "why how 什么 为什么 如何 怎么",
-        });
-
-        expect(harness.greps).toHaveLength(1);
-        expect(page.hits).toEqual([]);
-        expect(page.partial).toBe(false);
-    });
-
-    it("never splits a one-term query into characters or n-grams", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query: "花生壳" });
-
-        expect(harness.greps).toHaveLength(1);
-        const exactCall = harness.greps[0] as WikiFffMultiGrepOptions;
-        expect(exactCall.patterns).toEqual(["花生壳"]);
-        expect(page.hits).toEqual([]);
-    });
-
-    it("keeps the term retry for a hyphenated identifier after an exact miss", async () => {
-        const harness = fakeFff();
-        __setWikiFffModuleForTests(harness.module);
-
-        const query = "ctx-search";
-        const page = await searchWikiCorpus({ root: "/tmp/global-wiki", query });
-
-        expect(harness.greps).toHaveLength(2);
-        const fallbackCall = harness.greps[1] as WikiFffMultiGrepOptions;
-        expect(fallbackCall.patterns.length).toBeGreaterThan(0);
-        expect(fallbackCall.patterns.length).toBeLessThanOrEqual(6);
-        for (const fallbackTerm of fallbackCall.patterns) {
-            expect(query.includes(fallbackTerm)).toBe(true);
-        }
-        expect(page.hits).toEqual([]);
-    });
-
-    it("re-anchors a truncated long-line fallback hit on the real term", async () => {
-        const root = mkdtempSync(join(tmpdir(), "mc-fff-wiki-long-line-"));
-        const question = "why is bandwidth estimated before the free-tier question?";
-        const term = "bandwidth";
-        const marker = "line-start-marker";
-        const line = `${marker} ${"a ".repeat(9000)}${term}`;
-        writeFileSync(join(root, "long-line.md"), ["# Long line", line].join("\n"), "utf8");
-        try {
-            const finder = await ensureWikiFinder(root);
-            const exact = finder.multiGrep({
-                patterns: [question],
-                constraints: "*.{md,markdown}",
+            const output = formatSearchResults(query, results, "ses-wiki", diagnostics);
+            expect(output).toContain("same.md");
+            expect(output).toContain(exactText);
+            expect(output).toContain(semanticText);
+            expect(embeddingInputs).toEqual(embeddingQueries.map((text) => QWEN3_QUERY_INSTRUCTION + text));
+            const hits = results.filter((hit) => hit.source === "wiki");
+            expect(hits).toHaveLength(2);
+            expect(hits.find((hit) => hit.content === exactText)?.score).toBeNull();
+            expect(output).toContain("[wiki] path=same.md bytes=17-");
+            expect(searchResultKey(hits[0]!)).not.toBe(searchResultKey(hits[1]!));
+            expect(plannerCalls).toBe(1);
+            addNote(db, "session", { sessionId: "ses-wiki", content: "internalneedle is already available" });
+            const internal = await unifiedSearch(db, "ses-wiki", project, "internalneedle", {
+                sources: ["note", "wiki"], wiki, wikiConnection, wikiFallback: true, embeddingEnabled: true, measurementDisabled: true,
             });
-            expect(exact.ok).toBe(true);
-            expect(exact.ok ? exact.value.items : []).toEqual([]);
-
-            const page = await searchWikiCorpus({ root, query: question });
-            expect(page.hits.length).toBeGreaterThan(0);
-            const hit = page.hits[0]!;
-            expect(hit.path).toBe("long-line.md");
-            expect(hit.line).toBe(2);
-            expect(hit.matchTerms).toContain(term);
-            // Raw FFF mapping never reads a file: the displayed line is possibly
-            // truncated, so no verified anchor is fabricated here.
-
-            const [resolution] = await resolveWikiSectionHits({
-                root,
-                requests: [
-                    {
-                        path: hit.path,
-                        line: hit.line,
-                        matchByteColumn: hit.matchByteColumn,
-                        matchByteLength: hit.matchByteLength,
-                        matchText: hit.matchText,
-                        matchTerms: hit.matchTerms,
-                    },
-                ],
-                maxSections: 1,
+            expect(internal.some((hit) => hit.source === "note")).toBe(true);
+            expect(plannerCalls).toBe(1);
+            expect(connectionCalls).toBe(1);
+            const incompatible = createUnifiedSearchDiagnostics();
+            const missing = await unifiedSearch(db, "ses-wiki", project, query, {
+                sources: ["wiki"], wiki: { ...wiki, embedding_model_id: `embedding-provider:other:wiki-input:${"a".repeat(64)}` },
+                wikiConnection, embeddingEnabled: true, diagnostics: incompatible, measurementDisabled: true,
             });
-            expect(resolution?.status).toBe("selected");
-            // The bounded full-line read in the resolver is what recovers the term.
-            expect(resolution?.recovery?.matchText).toBe(term);
-            const excerpt = resolution?.section?.excerpt ?? "";
-            expect(excerpt).toContain(term);
-            expect(excerpt).not.toContain(marker);
-            expect(Array.from(excerpt).length).toBeLessThanOrEqual(16_000);
+            expect(missing).toEqual([]);
+            expect(incompatible.wikiUnavailable).toBe("embedding_failed");
+            expect(plannerCalls).toBe(1);
         } finally {
-            __resetWikiFinderForTests();
-            rmSync(root, { recursive: true, force: true });
-        }
-    });
-
-    it("recalls the intended section for a natural Chinese question the exact query misses", async () => {
-        const root = mkdtempSync(join(tmpdir(), "mc-fff-wiki-recall-zh-"));
-        const question = "为什么评估远程访问方案时，要先按真实工作负载估算带宽，再谈免费与否？";
-        const targetLine = "评估远程访问方案时，先按真实工作负载估算带宽，再谈免费与否。";
-        const path = "remote-access.md";
-        writeFileSync(
-            join(root, path),
-            ["# 远景记录", "", "这里只是背景说明。", "", targetLine, "", "其他内容。"].join("\n"),
-            "utf8",
-        );
-        try {
-            const finder = await ensureWikiFinder(root);
-            const exact = finder.multiGrep({
-                patterns: [question],
-                constraints: "*.{md,markdown}",
-            });
-            expect(exact.ok).toBe(true);
-            expect(exact.ok ? exact.value.items : []).toEqual([]);
-
-            const page = await searchWikiCorpus({ root, query: question });
-            expect(page.hits.length).toBeGreaterThan(0);
-            expect(page.hits[0]?.path).toBe(path);
-            expect(page.hits[0]?.line).toBe(5);
-            expect(page.hits[0]?.snippet).toContain(targetLine);
-            expect(page.hits[0]?.preview).toContain("估算带宽");
-        } finally {
-            __resetWikiFinderForTests();
-            rmSync(root, { recursive: true, force: true });
-        }
-    });
-
-    it("recalls the intended section for a natural English question the exact query misses", async () => {
-        const root = mkdtempSync(join(tmpdir(), "mc-fff-wiki-recall-en-"));
-        const question = "why does the symlink resolver cache targets only once per scan?";
-        const targetLine =
-            "The resolver caches symlink targets once per scan, so a later lookup reuses the first result.";
-        const path = "symlink-cache.md";
-        writeFileSync(
-            join(root, path),
-            ["# Notes", "", targetLine, "", "Unrelated notes."].join("\n"),
-            "utf8",
-        );
-        try {
-            const finder = await ensureWikiFinder(root);
-            const exact = finder.multiGrep({
-                patterns: [question],
-                constraints: "*.{md,markdown}",
-            });
-            expect(exact.ok).toBe(true);
-            expect(exact.ok ? exact.value.items : []).toEqual([]);
-
-            const page = await searchWikiCorpus({ root, query: question });
-            expect(page.hits.length).toBeGreaterThan(0);
-            expect(page.hits[0]?.path).toBe(path);
-            expect(page.hits[0]?.line).toBe(3);
-            expect(page.hits[0]?.preview).toContain("resolver caches symlink targets");
-        } finally {
-            __resetWikiFinderForTests();
-            rmSync(root, { recursive: true, force: true });
+            request.mockRestore();
+            _resetProjectEmbeddingRegistryForTests();
+            db.close();
+            temp.cleanup();
         }
     });
 });

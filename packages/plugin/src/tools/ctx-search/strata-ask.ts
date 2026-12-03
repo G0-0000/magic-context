@@ -248,6 +248,19 @@ function isSlotBasename(value: string): boolean {
     return value !== "." && value !== ".." && !value.includes("/") && !value.includes("\\");
 }
 
+function strataConnectionFromConfig(config: StrataAskConfigSource): {
+    baseUrl: string;
+    apiKey: string | null;
+    apiKeyEnv: string | null;
+} | null {
+    const raw = config.memory?.strata_ask;
+    const baseUrl = nonEmpty(raw?.base_url)?.replace(/\/+$/, "") ?? "";
+    if (!/^https?:\/\//.test(baseUrl)) return null;
+    const apiKey = safeBearer(nonEmpty(raw?.api_key));
+    const apiKeyEnv = nonEmpty(raw?.api_key_env);
+    return apiKey || apiKeyEnv ? { baseUrl, apiKey, apiKeyEnv } : null;
+}
+
 /**
  * Pure. Null means the cache path is disabled: flag off, or the user-level
  * connection is incomplete. Does not read the environment or the network.
@@ -257,14 +270,13 @@ export function strataAskConnectionFromConfig(
 ): StrataAskConnection | null {
     const raw = config.memory?.strata_ask;
     if (raw?.enabled !== true) return null;
-    const baseUrl = nonEmpty(raw.base_url)?.replace(/\/+$/, "") ?? "";
-    if (!/^https?:\/\//.test(baseUrl)) return null;
+    const connection = strataConnectionFromConfig(config);
+    if (!connection) return null;
+    const { baseUrl, apiKey, apiKeyEnv } = connection;
     const model = nonEmpty(raw.model);
     const slotFile = nonEmpty(raw.slot_file);
     const prefixPath = nonEmpty(raw.prefix_path);
     const project = nonEmpty(raw.project);
-    const apiKey = safeBearer(nonEmpty(raw.api_key));
-    const apiKeyEnv = nonEmpty(raw.api_key_env);
     if (
         !model ||
         !slotFile ||
@@ -275,7 +287,6 @@ export function strataAskConnectionFromConfig(
     ) {
         return null;
     }
-    if (!apiKey && !apiKeyEnv) return null;
     const maxTokens = raw.max_tokens;
     const timeoutMs = raw.timeout_ms;
     const contextDocsBudgetTokens = raw.context_docs_budget_tokens;
@@ -344,6 +355,31 @@ export function strataAskConnectionForProject(
     });
 }
 
+/** Wiki shares the trusted connection, not project-memory activation or its slot. */
+export function strataWikiConnectionForProject(
+    config: StrataAskConfigSource,
+    projectIdentity: string | null | undefined,
+    wikiSlot: string | null | undefined,
+): { baseUrl: string; apiKey: string } | null {
+    const raw = config.memory?.strata_ask;
+    if (!raw || !projectIdentity || !wikiSlot || wikiSlot.trim() !== wikiSlot || !isSlotBasename(wikiSlot)) return null;
+    const target = nonEmpty(raw.project) === projectIdentity
+        ? raw
+        : raw.targets?.find((entry) => nonEmpty(entry.project) === projectIdentity);
+    const memorySlot = nonEmpty(target?.slot_file);
+    if (!memorySlot || !isSlotBasename(memorySlot)) return null;
+    if ([raw.slot_file, ...(raw.targets ?? []).map((entry) => entry.slot_file)]
+        .some((slot) => nonEmpty(slot) === wikiSlot)) return null;
+    const connection = strataConnectionFromConfig(config);
+    if (!connection) return null;
+    // Match the planner's loopback-only origin boundary, including for future writers.
+    const origin = /^https?:\/\/(?:127\.0\.0\.1|\[::1\])(?::([1-9]\d{0,4}))?$/.exec(connection.baseUrl);
+    if (!origin || (origin[1] && Number(origin[1]) > 65535)) return null;
+    try { new URL(connection.baseUrl); } catch { return null; }
+    const apiKey = connection.apiKey ?? safeBearer(nonEmpty(process.env[connection.apiKeyEnv ?? ""]));
+    return apiKey ? { baseUrl: connection.baseUrl, apiKey } : null;
+}
+
 /** Trust-filtered effective config for the call directory. Failure ⇒ disabled. */
 export function resolveOpenCodeStrataAsk(directory: string): StrataAskConnection | null {
     if (!directory) return null;
@@ -357,6 +393,24 @@ export function resolveOpenCodeStrataAsk(directory: string): StrataAskConnection
         return strataAskConnectionForProject(loaded.config, project);
     } catch {
         log("strata-ask disabled: resolution_failure");
+        return null;
+    }
+}
+
+/** OpenCode's own trust-filtered config; caller identity must match the resolved project. */
+export function resolveOpenCodeWikiStrataConnection(
+    directory: string,
+    projectIdentity: string,
+    wikiSlot: string | undefined,
+): { baseUrl: string; apiKey: string } | null {
+    if (!directory || !projectIdentity) return null;
+    try {
+        const loaded = loadPluginConfigDetailed(directory, false);
+        if (isStrataConfigResolutionFailure(loaded.loadOutcome)) return null;
+        const project = resolveProjectIdentityForSession(directory, loaded.config.allow_home_project);
+        if (project !== projectIdentity) return null;
+        return strataWikiConnectionForProject(loaded.config, project, wikiSlot);
+    } catch {
         return null;
     }
 }

@@ -1018,43 +1018,21 @@ export function isValidWikiSourceRoot(value: unknown): value is string {
     return typeof value === "string" && value.trim().length > 0 && isAbsolute(value.trim());
 }
 
-/**
- * The process-global, user-level Markdown corpus behind ctx_search's `wiki`
- * source. Every project on this machine searches the same root; only user
- * config may set `enabled` or redirect `source_root`. The block never stats,
- * creates, or indexes the directory: errors surface on the first real search.
- */
+/** The process-global Wiki index and planner inputs are user-level only. */
 export const WikiConfigSchema = z
     .object({
         enabled: z
             .boolean()
             .default(false)
             .describe(
-                "Enable ctx_search's `wiki` source over one user-level global Markdown corpus (default: false). Literal content matches with a relative path and 1-based line; no embeddings, no index writes. Project config cannot enable, disable, or redirect it. Hosts register tools once, so a change needs a restart.",
+                "Enable ctx_search's user-level Wiki source (default: false). Searches a read-only derived index; project config cannot change this block.",
             ),
-        source_root: z
-            .string()
-            .trim()
-            .min(1, "source_root must be a non-empty absolute directory path")
-            .default(DEFAULT_WIKI_SOURCE_ROOT)
-            .describe(
-                "Absolute directory of the global Markdown corpus (`*.md` / `*.markdown`). USER-LEVEL ONLY: all projects share this root. The directory is read-only to Magic Context and is only touched on the first enabled wiki search.",
-            ),
+        index_path: z.string().optional().describe("Absolute path of the read-only derived Wiki index."),
+        asset_dir: z.string().optional().describe("Absolute directory containing the verified planner and ontology resources."),
+        embedding_model_id: z.string().optional().describe("Expected compound embedding identity of the derived Wiki index."),
+        slot: z.string().optional().describe("Wiki planner restore filename, distinct from the project memory slot."),
     })
-    .strict()
-    .superRefine((data, ctx) => {
-        if (!isValidWikiSourceRoot(data.source_root)) {
-            // Block-level issue: the loaders' field recovery then drops the whole
-            // `wiki` block back to its disabled default instead of keeping
-            // `enabled: true` with a silently substituted root.
-            ctx.addIssue({
-                code: "custom",
-                path: [],
-                message:
-                    "wiki.source_root must be an absolute directory path; the whole wiki block was reset",
-            });
-        }
-    });
+    .strict();
 
 export type WikiConfig = z.infer<typeof WikiConfigSchema>;
 
@@ -1289,15 +1267,8 @@ export interface MagicContextConfig {
             wire_api?: "chat" | "responses";
         };
     };
-    /**
-     * User-level global Markdown corpus for ctx_search's `wiki` source. Every
-     * project shares one root; project config cannot change this block.
-     */
-    wiki: {
-        enabled: boolean;
-        /** Absolute directory; the corpus itself is read-only to Magic Context. */
-        source_root: string;
-    };
+    /** User-level global derived Wiki index; project config cannot change this block. */
+    wiki: WikiConfig;
 }
 
 export const MagicContextConfigSchema = z
@@ -1928,11 +1899,8 @@ export const MagicContextConfigSchema = z
             .describe(
                 "Cross-session memory configuration. auto_search and git_commit_indexing sit here for history but work with memory.enabled false.",
             ),
-        wiki: WikiConfigSchema.default({
-            enabled: false,
-            source_root: DEFAULT_WIKI_SOURCE_ROOT,
-        }).describe(
-            "User-level global Markdown corpus for ctx_search's `wiki` source. Every project shares this root; project config cannot enable, disable, or redirect it. Default disabled. Hosts register tools once, so a change needs a restart.",
+        wiki: WikiConfigSchema.default({ enabled: false }).describe(
+            "User-level global Wiki index for ctx_search. Project config cannot change it; disabled by default.",
         ),
     })
     .transform((data): MagicContextConfig => {

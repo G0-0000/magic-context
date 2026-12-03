@@ -86,9 +86,7 @@ export function searchResultKey(hit: UnifiedSearchResult): string {
         case "note":
             return `note:${hit.noteId}`;
         case "wiki":
-            // Corpus paths are relative to the global root; the line makes two
-            // matches in one file two distinct hits.
-            return `wiki:${hit.path}:${hit.line}`;
+            return `wiki:${hit.path}:${hit.startByte}:${hit.endByte}`;
     }
 }
 
@@ -661,7 +659,7 @@ export function candidateTexts(
             case "wiki": {
                 // Anchor the native matched query in the full snippet, then use
                 // the remaining byte budget for adjacent context.
-                location = `wiki ${hit.path}:${hit.line}`;
+                location = `wiki ${hit.path} bytes=${hit.startByte}-${hit.endByte}`;
                 const wikiLocation = truncateUtf8(location.replaceAll("\n", " "), 200);
                 const wikiTitle = "wiki match";
                 const header = `${wikiLocation}\n${wikiTitle}\n`;
