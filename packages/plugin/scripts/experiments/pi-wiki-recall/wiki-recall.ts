@@ -9,8 +9,10 @@
  * strict JSON-schema response format loaded from the adjacent
  * `wiki-recall-plan.schema.json` resource, reasoning off, and
  * `strata_prefix.messages = 2` so the instructions and ontology stay cached
- * while the question varies. Only assistant output text is parsed; reasoning
- * items are ignored, and an incomplete response is never accepted. The
+ * while the question varies. An explicit Strata session operation instead uses
+ * Chat Completions with the same complete prompt, ontology and question. Only
+ * assistant output text is parsed; reasoning items are ignored, and an
+ * incomplete response is never accepted. The
  * ontology input is the compact runtime context by default, or
  * `--ontology=full` (B-arm): the seven
  * hand-authored rebuilt ontology records, concatenated verbatim in a fixed
@@ -42,7 +44,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { performance } from "node:perf_hooks";
-import { log } from "../../../src/shared/logger";
+import {
+    callPlannerTransport,
+    callRestorePlanner,
+    callPlannerWithRepair as sharedCallPlannerWithRepair,
+    plannerRequest as sharedPlannerRequest,
+    validateStrataEndpoint,
+} from "../../../src/features/magic-context/wiki-hybrid-planner";
+export { parsePlan, parsePlannerPlan, validateStrataEndpoint } from "../../../src/features/magic-context/wiki-hybrid-planner";
 import type {
     GrepCursor,
     GrepOptions,
@@ -76,12 +85,11 @@ export type { GrepCursor } from "@ff-labs/fff-bun";
 const HERE = import.meta.dir;
 export const PLANNER_MODEL = "qwen3.8-flash-next-nvfp4";
 export const PLANNER_URL = "http://127.0.0.1:8080/v1/responses";
-const TIMEOUT_MS = 180_000;
+export const PLANNER_CHAT_URL = "http://127.0.0.1:8080/v1/chat/completions";
 export const PLANNER_MAX_OUTPUT_TOKENS = 2048;
 /** Sampling values of the verified local Strata Responses contract. */
 const PLANNER_TEMPERATURE = 0.1;
 const PLANNER_TOP_P = 0.8;
-const PLANNER_SCHEMA_NAME = "wiki_recall_plan" as const;
 /** Instructions (with the server-added schema instruction) plus the ontology. */
 const PLANNER_PREFIX_MESSAGES = 2;
 /** Fixed scope of the planner-validity check: the frozen 20-question set exactly once. */
@@ -116,7 +124,6 @@ const ONTOLOGY_SEPARATOR = Buffer.from("\n\n", "utf8");
 /** SHA-256 of `JSON.stringify(developmentQuestions)` for the approved projection: manifest-v2, 6 development questions, zero holdout. */
 export const APPROVED_DEVELOPMENT_SHA256 =
     "a9bf06b64db48c6df6a9b7d426e16ab2978f2cc3d93df2c4b532d4aaa4ed4341";
-const KEY_REFLECTION_ERROR = "planner reply reflected the current API key";
 const FUZZY_PROBE_PAGES = 40;
 const FUZZY_PROBE_PAGE_SIZE = 50;
 const PATH_PROBE_PAGE_SIZE = 50;
@@ -215,8 +222,12 @@ export interface PlannerReply {
     responseStatus?: string | null;
 }
 
+export type StrataSession = { save: string; restore?: never } | { restore: string; save?: never };
 export type PlannerCall = (request: PlannerRequest) => Promise<PlannerReply>;
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+/** Pass to validatePlan: a save gets one validated attempt; a restore may repair. */
+export type StrataPlanner = { fetch: FetchLike; strataSession: StrataSession; strataEndpoint?: string };
+type RestorePlanner = { fetch: FetchLike; strataSession: { restore: string; save?: never }; strataEndpoint?: string };
 
 export interface PlannerAttempt {
     attempt: number;
@@ -318,12 +329,6 @@ function fail(message: string): never {
     throw new Error(message);
 }
 
-/** A failure whose text is program-defined and safe to persist in run diagnostics. */
-class PlanError extends Error {}
-
-function failPlan(message: string): never {
-    throw new PlanError(message);
-}
 
 function isObject(value: unknown): value is Json {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -334,10 +339,6 @@ function asArray(value: unknown, label: string): unknown[] {
     return value;
 }
 
-function planArray(value: unknown, label: string): unknown[] {
-    if (!Array.isArray(value)) failPlan(`${label} must be an array`);
-    return value;
-}
 
 function checkKeys(
     value: Json,
@@ -364,15 +365,6 @@ function cleanString(value: unknown, label: string, max: number): string {
     return value;
 }
 
-function planString(value: unknown, label: string, max: number): string {
-    if (typeof value !== "string") failPlan(`${label} must be a string`);
-    if (!value.length || value.trim() !== value) {
-        failPlan(`${label} must be a non-empty trimmed string`);
-    }
-    if (value.length > max) failPlan(`${label} exceeds ${max} characters`);
-    if (/[\r\n\0]/.test(value)) failPlan(`${label} must stay on one line`);
-    return value;
-}
 
 function cleanBlock(value: unknown, label: string, max: number): string {
     if (typeof value !== "string" || !value.trim() || value.trim() !== value) {
@@ -489,139 +481,6 @@ export function loadFullOntology(root: string = ONTOLOGY_DIR): FullOntology {
 // Planner output parsing.
 // ---------------------------------------------------------------------------
 
-function idList(value: unknown, allowed: Set<string>, label: string): string[] {
-    const items = planArray(value, label).map((item, index) => planString(item, `${label}[${index}]`, 64));
-    if (new Set(items).size !== items.length) failPlan(`${label} contains duplicate ids`);
-    for (const item of items) {
-        if (!allowed.has(item)) failPlan(`${label} contains an unknown id`);
-    }
-    return items;
-}
-
-function literalList(value: unknown, label: string, min: number, caseInsensitive = false): string[] {
-    const items = planArray(value, label).map((item, index) =>
-        planString(item, `${label}[${index}]`, MAX_PLANNER_STRING),
-    );
-    if (items.length < min) failPlan(`${label} must contain at least ${min} items`);
-    if (new Set(caseInsensitive ? items.map((item) => item.toLowerCase()) : items).size !== items.length) failPlan(`${label} contains duplicate items`);
-    return items;
-}
-
-function parseGroup(
-    raw: unknown,
-    index: number,
-    projectIds: Set<string>,
-    categoryIds: Set<string>,
-): QueryGroup {
-    const label = `planner group ${index + 1}`;
-    if (!isObject(raw)) failPlan(`${label} must be an object`);
-    const mode = raw.mode;
-    if (mode === "multiGrep_literal") {
-        checkKeys(
-            raw,
-            ["mode", "projects", "categories", "keywords", "must_keywords"],
-            ["core_keywords"],
-            label,
-            failPlan,
-        );
-        const projects = idList(raw.projects, projectIds, `${label}.projects`);
-        const categories = idList(raw.categories, categoryIds, `${label}.categories`);
-        const keywords = literalList(raw.keywords, `${label}.keywords`, 1, Object.hasOwn(raw, "core_keywords"));
-        const must_keywords = literalList(raw.must_keywords, `${label}.must_keywords`, 0);
-        const core_keywords = Object.hasOwn(raw, "core_keywords")
-            ? literalList(raw.core_keywords, `${label}.core_keywords`, 0, true)
-            : undefined;
-        if (core_keywords && core_keywords.length > MAX_LITERAL_PATTERNS) {
-            failPlan(`${label}.core_keywords exceeds ${MAX_LITERAL_PATTERNS} literal patterns`);
-        }
-        if (keywords.length > MAX_LITERAL_PATTERNS) {
-            failPlan(`${label} exceeds ${MAX_LITERAL_PATTERNS} literal patterns`);
-        }
-        if (must_keywords.some((term) => !keywords.includes(term))) {
-            failPlan(`${label}.must_keywords must be a subset of keywords`);
-        }
-        return { mode, projects, categories, keywords, ...(core_keywords === undefined ? {} : { core_keywords }), must_keywords };
-    }
-    if (mode === "grep_fuzzy") {
-        checkKeys(raw, ["mode", "projects", "categories", "query"], [], label, failPlan);
-        return {
-            mode,
-            projects: idList(raw.projects, projectIds, `${label}.projects`),
-            categories: idList(raw.categories, categoryIds, `${label}.categories`),
-            query: planString(raw.query, `${label}.query`, MAX_PLANNER_STRING),
-        };
-    }
-    if (mode === "fileSearch_path") {
-        checkKeys(raw, ["mode", "projects", "categories", "query"], [], label, failPlan);
-        return {
-            mode,
-            projects: idList(raw.projects, projectIds, `${label}.projects`),
-            categories: idList(raw.categories, categoryIds, `${label}.categories`),
-            query: planString(raw.query, `${label}.query`, MAX_PLANNER_STRING),
-        };
-    }
-    return failPlan(`${label} has an unknown mode`);
-}
-
-function groupSignature(group: QueryGroup): string {
-    const sorted = (values: string[]): string[] => [...values].sort(compare);
-    if (group.mode === "multiGrep_literal") {
-        return JSON.stringify([
-            group.mode,
-            sorted(group.projects),
-            sorted(group.categories),
-            sorted(group.keywords),
-            sorted(group.must_keywords),
-            sorted(group.core_keywords ?? []),
-        ]);
-    }
-    return JSON.stringify([group.mode, sorted(group.projects), sorted(group.categories), group.query]);
-}
-
-export function parsePlannerPlan(raw: string, context: RuntimeContext): { groups: QueryGroup[]; embedding_queries?: string[] } {
-    let value: unknown;
-    try {
-        value = JSON.parse(raw);
-    } catch {
-        return failPlan("planner output is not strict JSON");
-    }
-    if (!isObject(value)) failPlan("planner output must be one JSON object");
-    checkKeys(value, ["queries"], ["embedding_queries"], "planner output", failPlan);
-    let embedding_queries: string[] | undefined;
-    if (Object.hasOwn(value, "embedding_queries")) {
-        const entries = planArray(value.embedding_queries, "planner output.embedding_queries");
-        if (entries.length < 1 || entries.length > 2) failPlan("planner output.embedding_queries must contain 1-2 strings");
-        embedding_queries = entries.map((entry, index) => {
-            if (typeof entry !== "string" || !entry.length || entry.trim() !== entry) {
-                failPlan(`planner output.embedding_queries[${index}] must be a non-empty trimmed string`);
-            }
-            return entry;
-        });
-    }
-    const queries = planArray(value.queries, "planner output.queries");
-    if (queries.length < 1 || queries.length > MAX_GROUPS) {
-        failPlan(`planner output must contain 1-${MAX_GROUPS} query groups`);
-    }
-    const projectIds = new Set(context.projects.map((project) => project.id));
-    const categoryIds = new Set(context.categories.map((category) => category.id));
-    const groups = queries.map((item, index) => parseGroup(item, index, projectIds, categoryIds));
-    const signatures = new Set<string>();
-    for (const group of groups) {
-        const signature = groupSignature(group);
-        if (signatures.has(signature)) {
-            failPlan("planner output repeats a query group; groups must differ");
-        }
-        signatures.add(signature);
-    }
-    if (!groups.some((group) => group.mode !== "fileSearch_path")) {
-        failPlan("planner output must include at least one content group (multiGrep_literal or grep_fuzzy)");
-    }
-    return embedding_queries === undefined ? { groups } : { groups, embedding_queries };
-}
-
-export function parsePlan(raw: string, context: RuntimeContext): QueryGroup[] {
-    return parsePlannerPlan(raw, context).groups;
-}
 
 export function fallbackPlan(question: string): LiteralGroup | null {
     const seen = new Set<string>();
@@ -733,413 +592,73 @@ export function plannerRequest(
     ontology: RuntimeContext | string,
     prompt: string,
 ): PlannerRequest {
-    return {
-        model: PLANNER_MODEL,
-        instructions: prompt,
-        input: [
-            {
-                type: "message",
-                role: "user",
-                content: typeof ontology === "string" ? ontology : JSON.stringify(ontology),
-            },
-            { type: "message", role: "user", content: question },
-        ],
-        max_output_tokens: PLANNER_MAX_OUTPUT_TOKENS,
-        temperature: PLANNER_TEMPERATURE,
-        top_p: PLANNER_TOP_P,
-        reasoning: { effort: "none" },
-        text: {
-            format: {
-                type: "json_schema",
-                name: PLANNER_SCHEMA_NAME,
-                schema: PLANNER_SCHEMA,
-                strict: true,
-            },
-        },
-        strata_prefix: { messages: PLANNER_PREFIX_MESSAGES },
-        stream: false,
-    };
+    return sharedPlannerRequest(question, ontology, prompt, PLANNER_SCHEMA);
 }
 
-/**
- * Collects the assistant text of a Responses `output` array. Only `message`
- * items with role `assistant` are scanned; reasoning items and non-`output_text`
- * content parts are ignored; kept parts are concatenated in response order.
- * Missing or empty text yields null.
- */
-function outputText(output: unknown): string | null {
-    if (!Array.isArray(output)) return null;
-    const parts: string[] = [];
-    for (const item of output) {
-        if (!isObject(item) || item.type !== "message" || item.role !== "assistant") continue;
-        if (!Array.isArray(item.content)) continue;
-        for (const part of item.content) {
-            if (!isObject(part) || part.type !== "output_text") continue;
-            if (typeof part.text !== "string") continue;
-            parts.push(part.text);
-        }
-    }
-    const text = parts.join("");
-    return text.length ? text : null;
+export async function callPlanner(fetch: FetchLike, apiKey: string, request: PlannerRequest): Promise<PlannerReply> {
+    return callPlannerTransport({
+        fetch, apiKey, request, endpoint: PLANNER_URL, body: request, rejectRedirect: false,
+        decode: (value) => ({ payload: isObject(value) ? value : {}, sessionConfirmed: true }),
+    });
 }
 
-/** Known top-level Responses statuses that may be persisted verbatim; anything else is withheld. */
-const KNOWN_RESPONSES_STATUSES = new Set(["completed", "incomplete", "failed", "cancelled"]);
-
-function knownResponseStatus(value: unknown): string | null {
-    return typeof value === "string" && KNOWN_RESPONSES_STATUSES.has(value) ? value : null;
-}
-
-function safeTransportField(value: unknown, secret: string | null, limit: number): string | null {
-    if (typeof value !== "string") return null;
-    const redacted = secret ? value.split(secret).join("[redacted]") : value;
-    return redactForLog(redacted.replace(/\bBearer\s+[^\s,;"']+/gi, "Bearer [redacted]"), secret).slice(0, limit);
-}
-
-const incompleteTraceOutput = new WeakMap<PlannerReply, string>();
-
-export async function callPlanner(
-    fetchImpl: FetchLike,
-    apiKey: string,
-    request: PlannerRequest,
+/** Experiment-only seed operation; production only builds restore requests. */
+async function callSeedPlanner(
+    fetch: FetchLike, apiKey: string, request: PlannerRequest, slot: string, endpoint?: string,
 ): Promise<PlannerReply> {
-    const started = performance.now();
-    let usage: unknown = null;
-    let httpStatus: number | null = null;
-    let responseStatus: string | null = null;
-    try {
-        let response: Response;
-        try {
-            response = await fetchImpl(PLANNER_URL, {
-                method: "POST",
-                redirect: "error",
-                headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-                body: JSON.stringify(request),
-                signal: AbortSignal.timeout(TIMEOUT_MS),
-            });
-            httpStatus = response.status;
-        } catch {
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner transport failed",
-                httpStatus,
-                responseStatus,
-            };
-        }
-        if (!response.ok) {
-            let errorType: string | null = null;
-            let errorMessage: string | null = null;
-            try {
-                const body: unknown = JSON.parse(await response.text());
-                const detail = isObject(body) && isObject(body.error) ? body.error : null;
-                errorType = safeTransportField(detail?.type, apiKey, 160);
-                errorMessage = safeTransportField(detail?.message, apiKey, 1000);
-            } catch {
-                // A non-JSON or unreadable body contributes no diagnostic text.
-            }
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner transport failed",
-                httpStatus,
-                errorType,
-                errorMessage,
-                responseStatus,
-            };
-        }
-        let body: string;
-        try {
-            body = await response.text();
-        } catch {
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner transport failed",
-                httpStatus,
-                responseStatus,
-            };
-        }
-        let parsed: unknown = null;
-        try {
-            parsed = JSON.parse(body);
-        } catch {
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner reply envelope is not JSON",
-                httpStatus,
-                responseStatus,
-            };
-        }
-        const parsedObject: Json = isObject(parsed) ? parsed : {};
-        const payload = parsedObject as {
-            model?: unknown;
-            status?: unknown;
-            output?: unknown;
-            usage?: unknown;
-        };
-        usage = isObject(parsed) ? (payload.usage ?? null) : null;
-        responseStatus = knownResponseStatus(payload.status);
-        if (typeof payload.model !== "string" || payload.model !== request.model) {
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner reply came from an unexpected model",
-                httpStatus,
-                responseStatus,
-            };
-        }
-        if (payload.status !== "completed") {
-            const reply: PlannerReply = {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner reply did not finish normally",
-                httpStatus,
-                responseStatus,
-            };
-            if (payload.status === "incomplete" && process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
-                const partial = outputText(payload.output);
-                if (partial !== null) {
-                    try {
-                        assertNoSecret(partial, apiKey);
-                        incompleteTraceOutput.set(reply, partial);
-                    } catch {
-                        // A reflected key must never reach the trace.
-                    }
-                }
-            }
-            return reply;
-        }
-        const content = outputText(payload.output);
-        if (content === null) {
-            return {
-                content: null,
-                usage,
-                latencyMs: performance.now() - started,
-                error: "planner reply has no message content",
-                httpStatus,
-                responseStatus,
-            };
-        }
-        return {
-            content,
-            usage,
-            latencyMs: performance.now() - started,
-            error: null,
-            httpStatus,
-            responseStatus,
-        };
-    } catch {
-        // Only program-defined text leaves this function; raw error text can
-        // carry the request URL or other reply-derived material.
-        return {
-            content: null,
-            usage,
-            latencyMs: performance.now() - started,
-            error: "planner transport failed",
-            httpStatus,
-            responseStatus,
-        };
-    }
-}
-
-/** True when any string leaf of a parsed JSON value carries the secret. */
-function reflectsSecret(value: unknown, secret: string): boolean {
-    if (typeof value === "string") return value.includes(secret);
-    if (Array.isArray(value)) return value.some((item) => reflectsSecret(item, secret));
-    if (isObject(value)) {
-        return Object.entries(value).some(
-            ([key, item]) => key.includes(secret) || reflectsSecret(item, secret),
-        );
-    }
-    return false;
-}
-
-function redactPlannerOutput(content: string, secret: string | null): string {
-    return redactForLog(content, secret).replace(/\bBearer\s+[^\s,;"']+/gi, "Bearer [redacted]");
-}
-
-function assertNoSecret(content: string, secret: string | null): void {
-    if (secret === null || secret === "") return;
-    if (content.includes(secret)) fail(KEY_REFLECTION_ERROR);
-    let parsed: unknown;
-    try {
-        parsed = JSON.parse(content);
-    } catch {
-        return;
-    }
-    if (reflectsSecret(parsed, secret)) fail(KEY_REFLECTION_ERROR);
-}
-
-/** Reply-level failure codes this module defines; nothing else may be persisted. */
-const PLANNER_ERROR_CODES = new Set([
-    "planner transport failed",
-    "planner reply envelope is not JSON",
-    "planner reply came from an unexpected model",
-    "planner reply did not finish normally",
-    "planner reply has no message content",
-]);
-
-function fixedPlannerError(error: string | null): string {
-    if (error !== null && PLANNER_ERROR_CODES.has(error)) return error;
-    return "planner reply is unusable";
-}
-
-/**
- * Maps the Responses usage block onto the experiment's existing usage
- * metadata: input/output totals become prompt/completion totals, and
- * `input_tokens_details.cached_tokens` stays available as `cached_tokens`.
- * Every persisted count is a nonnegative safe integer; anything else uses the
- * existing unavailable convention and is omitted. Zero stays a real count.
- */
-function normalizeTokenCount(value: unknown): number | null {
-    return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
-}
-
-function normalizePlannerUsage(usage: unknown): Record<string, number> | null {
-    if (!isObject(usage)) return null;
-    const picked: Record<string, number> = {};
-    const take = (key: string, value: unknown): void => {
-        const count = normalizeTokenCount(value);
-        if (count !== null) picked[key] = count;
+    const body = {
+        model: request.model,
+        messages: [{ role: "system", content: request.instructions }, ...request.input.map(({ role, content }) => ({ role, content }))],
+        max_tokens: request.max_output_tokens, temperature: request.temperature, top_p: request.top_p,
+        chat_template_kwargs: { enable_thinking: false },
+        response_format: { type: "json_schema", json_schema: {
+            name: request.text.format.name, schema: request.text.format.schema, strict: request.text.format.strict,
+        } },
+        strata_prefix: request.strata_prefix, strata_session: { save: slot }, stream: false,
     };
-    take("prompt_tokens", usage.input_tokens);
-    take("completion_tokens", usage.output_tokens);
-    take("total_tokens", usage.total_tokens);
-    if (isObject(usage.input_tokens_details)) {
-        take("cached_tokens", usage.input_tokens_details.cached_tokens);
-    }
-    return Object.keys(picked).length ? picked : null;
+    return callPlannerTransport({ fetch, apiKey, request, endpoint: endpoint ?? PLANNER_CHAT_URL, body,
+        rejectRedirect: endpoint !== undefined,
+        decode: (value) => {
+            const parsed = isObject(value) ? value : {};
+            const choice = Array.isArray(parsed.choices) && isObject(parsed.choices[0]) ? parsed.choices[0] : {};
+            const message = isObject(choice.message) ? choice.message : {};
+            const session = isObject(parsed.session) ? parsed.session : {};
+            const saved = isObject(session.saved) ? session.saved : {};
+            const count = (n: unknown) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+            return {
+                payload: {
+                    model: parsed.model,
+                    status: choice.finish_reason === "stop" ? "completed" : choice.finish_reason === "length" ? "incomplete" : null,
+                    output: [{ type: "message", role: message.role, content: [{ type: "output_text", text: message.content }] }],
+                    usage: parsed.usage,
+                },
+                sessionConfirmed: count(saved.tokens) && count(saved.bytes) && !Object.hasOwn(session, "save_error"),
+            };
+        },
+    });
 }
 
-function plannerErrorCode(error: unknown): string {
-    // Only the program-defined diagnostics of this module (or the fixed key
-    // reflection error) may reach run artifacts; anything else is reply-derived
-    // text that must not be persisted.
-    return error instanceof PlanError || messageOf(error) === KEY_REFLECTION_ERROR
-        ? messageOf(error)
-        : "planner output failed the plan contract";
-}
-
-/** Validate each request before deciding whether a bounded correction is safe. */
 export async function callPlannerWithRepair(
     request: PlannerRequest,
     context: RuntimeContext,
-    planner: PlannerCall,
+    planner: PlannerCall | StrataPlanner,
     secret: string | null = null,
     repairPrompt: string = readFileSync(PLANNER_REPAIR_PATH, "utf8"),
 ): Promise<PlanValidation> {
-    const attempts: PlannerAttempt[] = [];
-    let repairError: string | null = null;
-    for (let attempt = 1; attempt <= 3; attempt += 1) {
-        const current = repairError === null ? request : {
-            ...request,
-            input: [...request.input, {
-                type: "message" as const,
-                role: "user" as const,
-                content: repairPrompt.replace("{error}", () => repairError!),
-            }],
-        };
-        let reply: PlannerReply | null = null;
-        let groups: QueryGroup[] | null = null;
-        let embedding_queries: string[] | null = null;
-        let error: string | null = null;
-        let correctable: string | null = null;
-        try {
-            reply = await planner(current);
-            if (reply.content !== null) assertNoSecret(reply.content, secret);
-            if (process.env.MAGIC_CONTEXT_SEARCH_TRACE === "1") {
-                const output = reply.error === null ? reply.content ?? undefined : incompleteTraceOutput.get(reply);
-                if (output !== undefined) {
-                    try {
-                        assertNoSecret(output, secret);
-                        log("wiki_recall.output", { output: redactPlannerOutput(output, secret), attempt });
-                    } catch {
-                        // Keep incomplete-response repair unchanged if its text reflects a key.
-                    }
-                }
-            }
-            if (reply.content === null || reply.error !== null) failPlan(fixedPlannerError(reply.error));
-            const parsed = parsePlannerPlan(reply.content, context);
-            groups = parsed.groups;
-            if (parsed.embedding_queries === undefined) failPlan("planner output is missing field: embedding_queries");
-            embedding_queries = parsed.embedding_queries;
-            if (groups.some((group) => group.mode === "multiGrep_literal" && group.core_keywords === undefined)) {
-                failPlan("planner literal group is missing field: core_keywords");
-            }
-        } catch (caught) {
-            groups = null;
-            embedding_queries = null;
-            error = plannerErrorCode(caught);
-            const status = reply?.httpStatus ?? null;
-            const successfulHttp = status !== null && status >= 200 && status < 300;
-            const message = safeTransportField(reply?.errorMessage, secret, 1000);
-            if (error === KEY_REFLECTION_ERROR) {
-                correctable = null;
-            } else if (reply?.error === "planner transport failed" && status === 502 &&
-                message?.startsWith("model output failed the JSON Schema")) {
-                // Keep the known diagnostic, but not any appended model output.
-                const objectError = "model output failed the JSON Schema at /: the answer is not a JSON object";
-                correctable = message.startsWith(objectError) ? objectError : "model output failed the JSON Schema";
-            } else if (successfulHttp && reply?.error === "planner reply envelope is not JSON") {
-                correctable = error;
-            } else if (successfulHttp && reply?.content === null &&
-                (reply.error === "planner reply has no message content" || reply.error === null) &&
-                reply.responseStatus === "completed") {
-                correctable = "planner reply has no message content";
-            } else if (successfulHttp && reply?.error === "planner reply did not finish normally" &&
-                reply.responseStatus === "incomplete") {
-                correctable = error;
-            } else if ((status === null || successfulHttp) && reply?.error === null && reply.content !== null &&
-                (reply.responseStatus == null || reply.responseStatus === "completed") && caught instanceof PlanError) {
-                correctable = error;
-            }
-        }
-        const content = error === KEY_REFLECTION_ERROR || reply?.content == null
-            ? null
-            : redactPlannerOutput(reply.content, secret);
-        const row: PlannerAttempt = {
-            attempt,
-            plannerValid: groups !== null,
-            error,
-            output: content,
-            usage: reply === null ? null : normalizePlannerUsage(reply.usage),
-            latencyMs: reply?.latencyMs ?? null,
-            httpStatus: reply?.httpStatus ?? null,
-            errorType: safeTransportField(reply?.errorType, secret, 160),
-            errorMessage: safeTransportField(reply?.errorMessage, secret, 1000),
-            responseStatus: knownResponseStatus(reply?.responseStatus),
-        };
-        attempts.push(row);
-        if (groups !== null || correctable === null || attempt === 3) {
-            return {
-                valid: row.plannerValid,
-                groups,
-                embedding_queries,
-                error: row.error,
-                content: row.output,
-                usage: row.usage,
-                latencyMs: row.latencyMs,
-                httpStatus: row.httpStatus,
-                errorType: row.errorType,
-                errorMessage: row.errorMessage,
-                responseStatus: row.responseStatus,
-                firstPassValid: attempts[0]!.plannerValid,
-                retryCount: attempts.length - 1,
-                totalAttempts: attempts.length,
-                attempts,
-            };
-        }
-        repairError = correctable;
+    if (typeof planner === "function") return sharedCallPlannerWithRepair(request, context, planner, secret, repairPrompt);
+    const session: unknown = planner.strataSession;
+    if (!isObject(session) || Object.keys(session).length !== 1 ||
+        !((typeof session.save === "string" && session.save.length > 0) ||
+          (typeof session.restore === "string" && session.restore.length > 0))) {
+        fail("strataSession must contain exactly one non-empty save or restore slot");
     }
-    throw new Error("unreachable planner attempt limit");
+    if (typeof planner.fetch !== "function" || !secret) fail("Strata planner requires fetch and API key");
+    if (planner.strataEndpoint !== undefined) validateStrataEndpoint(planner.strataEndpoint);
+    const apiKey = secret;
+    const call: PlannerCall = "save" in planner.strataSession
+        ? (current) => callSeedPlanner(planner.fetch, apiKey, current, planner.strataSession.save!, planner.strataEndpoint)
+        : (current) => callRestorePlanner(planner.fetch, apiKey, current, planner.strataSession.restore!, planner.strataEndpoint ?? PLANNER_CHAT_URL, planner.strataEndpoint !== undefined);
+    return sharedCallPlannerWithRepair(request, context, call, secret, repairPrompt, false, !("save" in planner.strataSession));
 }
 
 /** Pure validation never substitutes a fallback plan. */
@@ -1147,7 +666,7 @@ export async function validatePlan(
     prompt: string,
     question: string,
     context: RuntimeContext,
-    planner: PlannerCall,
+    planner: PlannerCall | StrataPlanner,
     secret: string | null = null,
     ontology: RuntimeContext | string = context,
     repairPrompt: string = readFileSync(PLANNER_REPAIR_PATH, "utf8"),
@@ -1159,11 +678,14 @@ export async function resolvePlan(
     prompt: string,
     question: string,
     context: RuntimeContext,
-    planner: PlannerCall,
+    planner: PlannerCall | RestorePlanner,
     secret: string | null = null,
     ontology: RuntimeContext | string = context,
     repairPrompt: string = readFileSync(PLANNER_REPAIR_PATH, "utf8"),
 ): Promise<PlanResolution> {
+    if (typeof planner !== "function" && (!isObject(planner.strataSession) || !("restore" in planner.strataSession))) {
+        fail("a resolved plan can only restore a strataSession");
+    }
     const validation = await validatePlan(prompt, question, context, planner, secret, ontology, repairPrompt);
     if (validation.valid && validation.groups !== null) {
         return {
@@ -1180,7 +702,7 @@ export async function resolvePlan(
             attempts: validation.attempts,
         };
     }
-    const fallback = fallbackPlan(question);
+    const fallback = typeof planner === "function" ? fallbackPlan(question) : null;
     return {
         groups: fallback === null ? [] : [fallback],
         embedding_queries: null,
@@ -1243,12 +765,15 @@ export async function validatePlannerQuestions(
     prompt: string,
     questions: Question[],
     context: RuntimeContext,
-    planner: PlannerCall,
+    planner: PlannerCall | RestorePlanner,
     secret: string | null = null,
     ontology: RuntimeContext | string = context,
     questionNumbers: number[] = questions.map((_, index) => index + 1),
     repairPrompt: string = readFileSync(PLANNER_REPAIR_PATH, "utf8"),
 ): Promise<PlannerValidationReport> {
+    if (typeof planner !== "function" && (!isObject(planner.strataSession) || !("restore" in planner.strataSession))) {
+        fail("question validation can only restore a strataSession");
+    }
     const rows: PlannerValidationRow[] = [];
     for (let pass = 1; pass <= PLANNER_VALIDATION_PASSES; pass += 1) {
         for (const [index, question] of questions.entries()) {
@@ -1828,6 +1353,10 @@ export interface RunOptions {
     ontology?: OntologyMode;
     /** Temporary ontology record directory for tests; the real CLI reads records/ontology/rebuilt. */
     ontologyDir?: string;
+    /** A run only restores; seed once through validatePlan. */
+    strataSession?: { restore: string; save?: never };
+    /** Isolated Chat Completions endpoint for an explicit Strata session. */
+    strataEndpoint?: string;
 }
 
 async function openRealFinder(root: string): Promise<Finder> {
@@ -1926,6 +1455,15 @@ export async function run(
 ): Promise<{ runDir: string; rows: RunRow[] }> {
     const apiKey = process.env.STRATA_API_KEY;
     if (!apiKey) fail("STRATA_API_KEY is required");
+    const { strataSession, strataEndpoint } = options;
+    if (strataSession !== undefined && (!isObject(strataSession) || !("restore" in strataSession))) {
+        fail("a run can only restore a strataSession");
+    }
+    if (strataEndpoint !== undefined) {
+        if (strataSession === undefined) fail("Strata endpoint requires a strataSession");
+        validateStrataEndpoint(strataEndpoint);
+    }
+    const endpoint = strataSession === undefined ? PLANNER_URL : strataEndpoint ?? PLANNER_CHAT_URL;
     const ontologyMode = options.ontology ?? DEFAULT_ONTOLOGY;
     if (!existsSync(paths.context)) fail(`runtime context not found: ${paths.context}`);
     if (!existsSync(paths.prompt)) fail(`planner prompt not found: ${paths.prompt}`);
@@ -1977,7 +1515,9 @@ export async function run(
                 promptText,
                 question.query,
                 context,
-                (request) => callPlanner(deps.fetch, apiKey, request),
+                strataSession === undefined
+                    ? (request: PlannerRequest) => callPlanner(deps.fetch, apiKey, request)
+                    : { fetch: deps.fetch, strataSession, strataEndpoint },
                 apiKey,
                 ontologyPayload,
                 repairBytes.toString("utf8"),
@@ -2026,11 +1566,13 @@ export async function run(
             });
         }
         const sourceHeads = unique(corpus.files.map((file) => file.commit)).sort(compare);
+        const strataProvenance = strataEndpoint === undefined ? {} : { strataOperation: "restore" };
         const metadata = {
             schemaVersion: 1,
             startedAt,
             model: PLANNER_MODEL,
-            endpoint: PLANNER_URL,
+            endpoint,
+            ...strataProvenance,
             temperature: PLANNER_TEMPERATURE,
             topP: PLANNER_TOP_P,
             maxOutputTokens: PLANNER_MAX_OUTPUT_TOKENS,
@@ -2084,7 +1626,8 @@ export async function run(
             schemaVersion: 1,
             startedAt,
             model: PLANNER_MODEL,
-            endpoint: PLANNER_URL,
+            endpoint,
+            ...strataProvenance,
             rows,
             totals: {
                 prompt_tokens: usageTotal(rows, "prompt_tokens"),
