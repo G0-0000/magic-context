@@ -4,6 +4,8 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readF
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { performance } from "node:perf_hooks";
 import { checkStrataHealth, countTokens, COUNT_TOKENS_URL } from "./slice-select.ts";
+import { parseJson, redactDecodedValue, redactForLog } from "../../../src/features/magic-context/wiki-hybrid-planner";
+export { redactForLog } from "../../../src/features/magic-context/wiki-hybrid-planner";
 
 const HERE = import.meta.dir;
 const RUNS = "/home/g0/wiki-segmentation-tmp/runs";
@@ -407,49 +409,7 @@ export function sanitizeUsage(usage: unknown): Record<string, number> | null {
     }
     return Object.keys(picked).length ? picked : null;
 }
-const CREDENTIAL_KEY = String.raw`[A-Za-z0-9_.-]*(?:api[_-]?key|access[_-]?key|secret|token|authorization|password|credential)[A-Za-z0-9_.-]*`;
-const CREDENTIAL_KEY_NAME = new RegExp(`^(?:${CREDENTIAL_KEY})$`, "i");
-const PRESERVED_USAGE_KEY = /^(?:prompt|completion|total)_tokens$/;
-const CREDENTIAL_RUN = new RegExp(String.raw`\\?"?${CREDENTIAL_KEY}\\?"?\s*[:=]\s*(?:\\?"(?:[^"\\]|\\.)*\\?"|(?:Bearer\s+)?[^\s",}]+)`, "gi");
-function redactSecret(text: string, secret: string | null): string {
-    if (!secret) return text;
-    const forms = [secret];
-    let escaped = secret;
-    for (let level = 0; level < 2; level++) {
-        escaped = JSON.stringify(escaped).slice(1, -1);
-        if (!forms.includes(escaped)) forms.push(escaped);
-    }
-    let out = text;
-    for (const form of forms.sort((a, b) => b.length - a.length)) out = out.split(form).join("[REDACTED]");
-    return out;
-}
-function redactPlainText(text: string, secret: string | null): string {
-    return redactSecret(text, secret).replace(CREDENTIAL_RUN, "[REDACTED]");
-}
-function redactDecodedValue(value: unknown, secret: string | null): unknown {
-    if (typeof value === "string") return redactText(value, secret);
-    if (Array.isArray(value)) return value.map((item) => redactDecodedValue(item, secret));
-    if (value && typeof value === "object") {
-        const out: Record<string, unknown> = {};
-        for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-            if (typeof item === "string" && CREDENTIAL_KEY_NAME.test(key) && !PRESERVED_USAGE_KEY.test(key)) { out["[REDACTED]"] = "[REDACTED]"; continue; }
-            out[redactPlainText(key, secret)] = redactDecodedValue(item, secret);
-        }
-        return out;
-    }
-    return value;
-}
 const NON_JSON_DIAGNOSTIC = "[REDACTED_NON_JSON]";
-function parseJson(text: string): { ok: true; value: unknown } | { ok: false } {
-    try { return { ok: true, value: JSON.parse(text) as unknown }; } catch { return { ok: false }; }
-}
-function redactJson(text: string, secret: string | null, fallback: (text: string) => string): string {
-    const parsed = parseJson(text);
-    return parsed.ok ? JSON.stringify(redactDecodedValue(parsed.value, secret)) : fallback(text);
-}
-function redactText(text: string, secret: string | null): string {
-    return redactJson(text, secret, (value) => redactPlainText(value, secret));
-}
 function redactMessageContents(original: unknown, redacted: unknown, secret: string | null): unknown {
     if (!original || typeof original !== "object" || Array.isArray(original)) return redacted;
     if (!redacted || typeof redacted !== "object" || Array.isArray(redacted)) return redacted;
@@ -468,9 +428,6 @@ function redactMessageContents(original: unknown, redacted: unknown, secret: str
 function redactDiagnostic(text: string, secret: string | null): string {
     const parsed = parseJson(text);
     return parsed.ok ? JSON.stringify(redactMessageContents(parsed.value, redactDecodedValue(parsed.value, secret), secret)) : NON_JSON_DIAGNOSTIC;
-}
-export function redactForLog(text: string, secret: string | null): string {
-    return redactText(text, secret);
 }
 export interface PlannerRequest { model: string; messages: { role: string; content: string }[]; temperature: number; max_tokens: number; stream: boolean }
 export interface PlannerReply { content: string | null; rawResponse: string | null; usage: unknown; latencyMs: number | null; error: string | null }

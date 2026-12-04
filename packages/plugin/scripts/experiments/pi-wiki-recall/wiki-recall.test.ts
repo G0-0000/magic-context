@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { createHash } from "node:crypto";
+import * as fs from "node:fs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -20,6 +21,7 @@ import {
     parseContext,
     parsePlan,
     parsePlannerPlan,
+    PLANNER_CHAT_URL,
     PLANNER_MODEL,
     PLANNER_REPAIR_PATH,
     PLANNER_SCHEMA_PATH,
@@ -46,6 +48,7 @@ import {
     type RunDeps,
     type RuntimeContext,
     type Shard,
+    type StrataPlanner,
 } from "./wiki-recall.ts";
 import {
     extractQuestion,
@@ -116,6 +119,49 @@ function responsesEnvelope(
         }),
         { status: 200 },
     );
+}
+
+const CHAT_USAGE = {
+    prompt_tokens: 31,
+    completion_tokens: 7,
+    total_tokens: 38,
+    prompt_tokens_details: { cached_tokens: 19, secret: "SHOULD-NOT-LEAK" },
+    secret: "SHOULD-NOT-LEAK",
+};
+
+function chatEnvelope(
+    content: string | null,
+    session: unknown,
+    options: { model?: string; role?: string; finishReason?: string; usage?: unknown } = {},
+): Response {
+    return Response.json({
+        model: options.model ?? PLANNER_MODEL,
+        choices: [{ message: { role: options.role ?? "assistant", content }, finish_reason: options.finishReason ?? "stop" }],
+        session,
+        usage: options.usage ?? CHAT_USAGE,
+    });
+}
+
+function expectedChatBody(ontology: string, question: string, session: object): Record<string, unknown> {
+    return {
+        model: PLANNER_MODEL,
+        messages: [
+            { role: "system", content: "SYSTEM PROMPT" },
+            { role: "user", content: ontology },
+            { role: "user", content: question },
+        ],
+        max_tokens: 2048,
+        temperature: 0.1,
+        top_p: 0.8,
+        chat_template_kwargs: { enable_thinking: false },
+        response_format: {
+            type: "json_schema",
+            json_schema: { name: "wiki_recall_plan", schema: loadPlannerSchema(), strict: true },
+        },
+        strata_prefix: { messages: 2 },
+        strata_session: session,
+        stream: false,
+    };
 }
 
 /** The full approved Responses body for the fixture prompt, minus the question. */
@@ -711,7 +757,7 @@ describe("planner request payload", () => {
             async (url, init) => {
                 seen.push(String(url));
                 expect(init?.method).toBe("POST");
-                expect(init?.redirect).toBe("error");
+                expect(init).not.toHaveProperty("redirect");
                 sent = JSON.parse(String(init?.body));
                 return responsesEnvelope(PLANNER_MODEL, planWith([literalGroup()]));
             },
@@ -746,6 +792,336 @@ describe("planner request payload", () => {
         expect(body).not.toHaveProperty("messages");
         expect(body).not.toHaveProperty("max_tokens");
         expect(body).not.toHaveProperty("chat_template_kwargs");
+    });
+});
+
+describe("Strata direct-session planner", () => {
+    it("validates one explicit save with the full strict Chat body and saved-session acknowledgement", async () => {
+        const sent: { url: string; init: RequestInit; body: unknown }[] = [];
+        const ontology = "# Full ontology\n\nverbatim 中文\n";
+        const groups = [literalGroup({ keywords: ["alpha"], core_keywords: ["alpha"] })];
+        const planner: StrataPlanner = {
+            strataSession: { save: "wiki-disposable.bin" },
+            fetch: async (url, init) => {
+                sent.push({ url, init: init!, body: JSON.parse(String(init?.body)) });
+                return chatEnvelope(planWith(groups), { saved: { tokens: 120, bytes: 4000 } });
+            },
+        };
+        const result = await validatePlan("SYSTEM PROMPT", "question 1", context, planner, "provider-secret", ontology);
+        expect(sent).toHaveLength(1);
+        expect(sent[0]!.url).toBe(PLANNER_CHAT_URL);
+        expect(sent[0]!.init.method).toBe("POST");
+        expect(sent[0]!.init).not.toHaveProperty("redirect");
+        expect(sent[0]!.init.headers).toEqual({ "content-type": "application/json", authorization: "Bearer provider-secret" });
+        expect(sent[0]!.init.signal).toBeInstanceOf(AbortSignal);
+        expect(sent[0]!.body).toEqual(expectedChatBody(ontology, "question 1", { save: "wiki-disposable.bin" }));
+        expect(result).toMatchObject({
+            valid: true, groups, embedding_queries: ["Find the relevant documentation"],
+            firstPassValid: true, totalAttempts: 1, retryCount: 0,
+            usage: { prompt_tokens: 31, completion_tokens: 7, total_tokens: 38, cached_tokens: 19 },
+        });
+        expect(JSON.stringify(sent[0]!.body)).not.toContain("splice");
+        expect(JSON.stringify(result)).not.toContain("SHOULD-NOT-LEAK");
+    });
+
+    it("restores two fresh full requests without saving and retains actual cached-token usage", async () => {
+        const sent: { url: string; init: RequestInit; body: Record<string, unknown> }[] = [];
+        const ontology = "# Full ontology\n\nverbatim\n";
+        const planner = {
+            strataSession: { restore: "wiki-disposable.bin" },
+            fetch: async (url: string, init?: RequestInit) => {
+                sent.push({ url, init: init!, body: JSON.parse(String(init?.body)) });
+                return chatEnvelope(planWith([literalGroup()]), { restored: { tokens: 120 } }, {
+                    usage: { ...CHAT_USAGE, prompt_tokens_details: { cached_tokens: sent.length * 10 } },
+                });
+            },
+        };
+        const report = await validatePlannerQuestions("SYSTEM PROMPT", validationQuestions(2), context, planner,
+            "provider-secret", ontology);
+        expect(sent.map((call) => call.url)).toEqual([PLANNER_CHAT_URL, PLANNER_CHAT_URL]);
+        for (const call of sent) expect(call.init).not.toHaveProperty("redirect");
+        expect(sent[0]!.body).toEqual(expectedChatBody(ontology, "question 1", { restore: "wiki-disposable.bin" }));
+        expect(sent[1]!.body).toEqual(expectedChatBody(ontology, "question 2", { restore: "wiki-disposable.bin" }));
+        expect(JSON.stringify(sent)).not.toContain("splice");
+        expect(JSON.stringify(sent)).not.toContain('"save"');
+        expect(report).toMatchObject({ attempted: 2, totalRequests: 2, valid: 2, retryCount: 0 });
+        expect(report.rows.map((row) => row.usage?.cached_tokens)).toEqual([10, 20]);
+        expect(report.rows.map((row) => row.output)).toEqual([planWith([literalGroup()]), planWith([literalGroup()])]);
+    });
+
+    it("repairs invalid restore output at most twice without changing the prefix or saving", async () => {
+        const sent: Record<string, unknown>[] = [];
+        const badEmbedding = JSON.stringify({ queries: [literalGroup()], embedding_queries: [] });
+        const valid = planWith([literalGroup()]);
+        const outputs = [badEmbedding, "not JSON", valid];
+        const result = await validatePlan("SYSTEM PROMPT", "original question", context, {
+            strataSession: { restore: "wiki-disposable.bin" },
+            fetch: async (_url, init) => {
+                sent.push(JSON.parse(String(init?.body)));
+                return chatEnvelope(outputs[sent.length - 1]!, { restored: { tokens: 120 } }, {
+                    usage: { ...CHAT_USAGE, prompt_tokens_details: { cached_tokens: sent.length } },
+                });
+            },
+        }, "provider-secret", "FULL ONTOLOGY");
+        expect(result).toMatchObject({ valid: true, firstPassValid: false, retryCount: 2, totalAttempts: 3,
+            embedding_queries: ["Find the relevant documentation"] });
+        expect(result.attempts.map((attempt) => attempt.usage?.cached_tokens)).toEqual([1, 2, 3]);
+        expect(result.attempts[0]!.error).toContain("embedding_queries");
+        expect(result.attempts[1]!.error).toBe("planner output is not strict JSON");
+        expect(sent).toHaveLength(3);
+        expect(sent[0]).toEqual(expectedChatBody("FULL ONTOLOGY", "original question", { restore: "wiki-disposable.bin" }));
+        const initial = sent[0]!.messages as { role: string; content: string }[];
+        const repair = readFileSync(PLANNER_REPAIR_PATH, "utf8");
+        for (const index of [1, 2]) {
+            const messages = sent[index]!.messages as { role: string; content: string }[];
+            expect(messages.slice(0, 3)).toEqual(initial);
+            expect(messages[3]).toEqual({ role: "user", content: repair.replace("{error}", result.attempts[index - 1]!.error!) });
+            expect({ ...sent[index], messages: initial }).toEqual(sent[0]);
+            expect(JSON.stringify(sent[index])).not.toContain("splice");
+            expect(JSON.stringify(sent[index])).not.toContain('"save"');
+        }
+    });
+
+    it("rejects a wrong model or unconfirmed restore and repairs only a truncated reply", async () => {
+        for (const response of [
+            () => chatEnvelope(planWith([literalGroup()]), { restored: { tokens: 12 } }, { model: "wrong-model" }),
+            () => chatEnvelope(planWith([literalGroup()]), {}),
+        ]) {
+            let calls = 0;
+            const result = await validatePlan("SYSTEM PROMPT", "q", context, {
+                strataSession: { restore: "wiki-disposable.bin" },
+                fetch: async () => { calls += 1; return response(); },
+            }, "provider-secret");
+            expect(result.valid).toBe(false);
+            expect(calls).toBe(1);
+        }
+        let calls = 0;
+        const repaired = await validatePlan("SYSTEM PROMPT", "q", context, {
+            strataSession: { restore: "wiki-disposable.bin" },
+            fetch: async () => ++calls === 1
+                ? chatEnvelope("partial", { restored: { tokens: 12 } }, { finishReason: "length" })
+                : chatEnvelope(planWith([literalGroup()]), { restored: { tokens: 12 } }),
+        }, "provider-secret");
+        expect(repaired).toMatchObject({ valid: true, totalAttempts: 2, retryCount: 1 });
+        expect(repaired.attempts[0]).toMatchObject({ responseStatus: "incomplete", error: "planner reply did not finish normally" });
+        expect(calls).toBe(2);
+        calls = 0;
+        const wrongRole = await validatePlan("SYSTEM PROMPT", "q", context, {
+            strataSession: { restore: "wiki-disposable.bin" },
+            fetch: async () => { calls += 1; return chatEnvelope(planWith([literalGroup()]), { restored: { tokens: 12 } }, { role: "user" }); },
+        }, "provider-secret");
+        expect(wrongRole).toMatchObject({ valid: false, error: "planner reply has no message content", totalAttempts: 3 });
+        expect(calls).toBe(3);
+    });
+
+    it("never retries a seed after repairable schema or local-format failure", async () => {
+        const failures = [
+            () => Response.json({ error: { message: "model output failed the JSON Schema at /: the answer is not a JSON object" } }, { status: 502 }),
+            () => chatEnvelope(JSON.stringify({ queries: [literalGroup()], embedding_queries: [] }), { saved: { tokens: 12, bytes: 100 } }),
+        ];
+        for (const bad of failures) {
+            const sent: Record<string, unknown>[] = [];
+            const result = await validatePlan("SYSTEM PROMPT", "q", context, {
+                strataSession: { save: "wiki-disposable.bin" },
+                fetch: async (_url, init) => { sent.push(JSON.parse(String(init?.body))); return bad(); },
+            }, "provider-secret", "FULL ONTOLOGY");
+            expect(sent).toHaveLength(1);
+            expect(sent[0]!.strata_session).toEqual({ save: "wiki-disposable.bin" });
+            expect(result).toMatchObject({ valid: false, groups: null, totalAttempts: 1, retryCount: 0 });
+        }
+    });
+
+    it("refuses a seed without the actual saved-session acknowledgement", async () => {
+        const sessions = [null, {}, { saved: {} }, { saved: { tokens: 12, bytes: -1 } },
+            { saved: { tokens: 12, bytes: 100 }, save_error: { reason: "disk full" } }];
+        for (const session of sessions) {
+            let calls = 0;
+            const result = await validatePlan("SYSTEM PROMPT", "q", context, {
+                strataSession: { save: "wiki-disposable.bin" },
+                fetch: async () => { calls += 1; return chatEnvelope(planWith([literalGroup()]), session); },
+            }, "provider-secret", "FULL ONTOLOGY");
+            expect(calls).toBe(1);
+            expect(result).toMatchObject({ valid: false, groups: null, error: "planner session operation failed", totalAttempts: 1 });
+            expect(JSON.stringify(result)).not.toContain("disk full");
+        }
+    });
+
+    it("does not retry or fall back on a failed restore in the normal run", async () => {
+        process.env.STRATA_API_KEY = "provider-secret";
+        const env = environment();
+        const calls: { url: string; body: Record<string, unknown> }[] = [];
+        const deps: RunDeps = {
+            ...env.deps,
+            fetch: async (url, init) => {
+                calls.push({ url, body: JSON.parse(String(init?.body)) });
+                return Response.json({ error: { type: "not_found", message: "missing slot" } }, { status: 404 });
+            },
+        };
+        const result = await run(env.paths, deps, { runDir: env.runDir, strataSession: { restore: "wiki-disposable.bin" } });
+        expect(calls).toHaveLength(2);
+        expect(calls.every((call) => call.url === PLANNER_CHAT_URL)).toBe(true);
+        expect(calls.map((call) => call.body.strata_session)).toEqual([
+            { restore: "wiki-disposable.bin" }, { restore: "wiki-disposable.bin" },
+        ]);
+        expect(result.rows.map((row) => ({
+            valid: row.plannerValid, fallback: row.planner.fallback, attempts: row.totalAttempts,
+            plan: row.plan, results: row.results,
+        }))).toEqual([
+            { valid: false, fallback: false, attempts: 1, plan: [], results: [] },
+            { valid: false, fallback: false, attempts: 1, plan: [], results: [] },
+        ]);
+        const artifact = JSON.parse(readFileSync(join(env.runDir, "run.json"), "utf8"));
+        expect(artifact.endpoint).toBe(PLANNER_CHAT_URL);
+        expect(artifact).not.toHaveProperty("strataOperation");
+        const metadata = JSON.parse(readFileSync(join(env.runDir, "metadata.json"), "utf8"));
+        expect(metadata.endpoint).toBe(PLANNER_CHAT_URL);
+        expect(metadata).not.toHaveProperty("strataOperation");
+        expect(artifact.rows.every((row: { attempts: { output: unknown }[] }) => row.attempts.every((attempt) => attempt.output === null))).toBe(true);
+        expect(JSON.stringify(artifact)).not.toContain("provider-secret");
+    });
+
+    it("uses the supplied isolated endpoint for a validated save", async () => {
+        const endpoint = "http://127.0.0.1:43210/v1/chat/completions";
+        const calls: { url: string; init: RequestInit }[] = [];
+        const result = await validatePlan("SYSTEM PROMPT", "question 1", context, {
+            strataSession: { save: "wiki-disposable.bin" },
+            strataEndpoint: endpoint,
+            fetch: async (url, init) => {
+                calls.push({ url, init: init! });
+                return chatEnvelope(planWith([literalGroup()]), { saved: { tokens: 12, bytes: 100 } });
+            },
+        }, "provider-secret", "FULL ONTOLOGY");
+        expect(result).toMatchObject({ valid: true, totalAttempts: 1 });
+        expect(calls).toHaveLength(1);
+        expect(calls[0]!.url).toBe(endpoint);
+        expect(calls[0]!.init.redirect).toBe("error");
+        expect(JSON.parse(String(calls[0]!.init.body))).toEqual(expectedChatBody("FULL ONTOLOGY", "question 1", { save: "wiki-disposable.bin" }));
+    });
+
+    it("records the supplied endpoint on the first writes even when requests fail and the run is interrupted", async () => {
+        process.env.STRATA_API_KEY = "provider-secret";
+        const env = environment();
+        const endpoint = "http://127.0.0.1:43210/v1/chat/completions";
+        const calls: { url: string; init: RequestInit }[] = [];
+        const deps: RunDeps = {
+            ...env.deps,
+            fetch: async (url, init) => {
+                calls.push({ url, init: init! });
+                throw new Error("fake request failure");
+            },
+        };
+        const metadataPath = join(env.runDir, "metadata.json");
+        const artifactPath = join(env.runDir, "run.json");
+        const writes: { path: string; value: Record<string, unknown> }[] = [];
+        const realWrite = fs.writeFileSync;
+        const writer = spyOn(fs, "writeFileSync").mockImplementation((file, data) => {
+            const path = String(file);
+            if (path === metadataPath || path === artifactPath) {
+                writes.push({ path, value: JSON.parse(String(data)) as Record<string, unknown> });
+            }
+            realWrite(file, data);
+            if (path === artifactPath) throw new Error("interrupted before run completion");
+        });
+        try {
+            const entry = "./wiki-recall.ts?first-write-test";
+            const instrumented = await import(entry) as typeof import("./wiki-recall.ts");
+            await expect(instrumented.run(env.paths, deps, {
+                runDir: env.runDir, strataSession: { restore: "wiki-disposable.bin" }, strataEndpoint: endpoint,
+            })).rejects.toThrow("interrupted before run completion");
+        } finally {
+            writer.mockRestore();
+        }
+        expect(calls).toHaveLength(2);
+        expect(calls.map((call) => call.url)).toEqual([endpoint, endpoint]);
+        expect(calls.every((call) => call.init.method === "POST" && call.init.redirect === "error")).toBe(true);
+        expect(calls.map((call) => JSON.parse(String(call.init.body)).strata_session)).toEqual([
+            { restore: "wiki-disposable.bin" }, { restore: "wiki-disposable.bin" },
+        ]);
+        expect(writes.map((write) => write.path)).toEqual([metadataPath, artifactPath]);
+        expect(writes.map((write) => write.value.endpoint)).toEqual([endpoint, endpoint]);
+        expect(writes[0]!.value.strataOperation).toBe("restore");
+        expect(writes[1]!.value.strataOperation).toBe("restore");
+        const rows = writes[1]!.value.rows as { questionId: string; totalAttempts: number; planner: { fallback: boolean } }[];
+        expect(rows.map((row) => [row.questionId, row.totalAttempts, row.planner.fallback])).toEqual([
+            ["q1", 1, false], ["q2", 1, false],
+        ]);
+        expect(JSON.parse(readFileSync(metadataPath, "utf8"))).toEqual(writes[0]!.value);
+        expect(JSON.parse(readFileSync(artifactPath, "utf8"))).toEqual(writes[1]!.value);
+    });
+
+    it("rejects non-isolated endpoints and an endpoint without a session before any request", async () => {
+        process.env.STRATA_API_KEY = "provider-secret";
+        const env = environment();
+        let calls = 0;
+        const deps: RunDeps = { ...env.deps, fetch: async () => { calls += 1; throw new Error("unexpected request"); } };
+        for (const endpoint of [
+            PLANNER_CHAT_URL,
+            "http://127.0.0.1:80/v1/chat/completions",
+            "http://127.0.0.1:65536/v1/chat/completions",
+            "http://localhost:43210/v1/chat/completions",
+            "http://127.0.0.1:43210/v1/responses",
+            "http://127.0.0.1:43210/v1/chat/completions?next=x",
+        ]) {
+            await expect(run(env.paths, deps, {
+                runDir: env.runDir, strataSession: { restore: "wiki-disposable.bin" }, strataEndpoint: endpoint,
+            })).rejects.toThrow("Strata URL");
+            await expect(validatePlan("SYSTEM PROMPT", "q", context, {
+                fetch: deps.fetch, strataSession: { save: "wiki-disposable.bin" }, strataEndpoint: endpoint,
+            }, "provider-secret")).rejects.toThrow("Strata URL");
+        }
+        await expect(run(env.paths, deps, {
+            runDir: env.runDir, strataEndpoint: "http://127.0.0.1:43210/v1/chat/completions",
+        })).rejects.toThrow("Strata endpoint requires a strataSession");
+        expect(calls).toBe(0);
+        expect(env.opens.count).toBe(0);
+        expect(existsSync(env.runDir)).toBe(false);
+    });
+
+    it("keeps the guarded redacted Wiki trace for validated saves and every restore attempt", async () => {
+        const previous = process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+        const logged = spyOn(logger, "log").mockImplementation(() => {});
+        const valid = planWith([literalGroup()]);
+        try {
+            delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            const seed = {
+                strataSession: { save: "wiki-disposable.bin" } as const,
+                fetch: async () => chatEnvelope(valid, { saved: { tokens: 12, bytes: 100 } }),
+            };
+            await validatePlan("SYSTEM PROMPT", "q", context, seed, "provider-secret");
+            expect(logged.mock.calls).toEqual([]);
+            process.env.MAGIC_CONTEXT_SEARCH_TRACE = "1";
+            await validatePlan("SYSTEM PROMPT", "q", context, seed, "provider-secret");
+            let attempts = 0;
+            const restored = await validatePlan("SYSTEM PROMPT", "q", context, {
+                strataSession: { restore: "wiki-disposable.bin" },
+                fetch: async () => chatEnvelope(++attempts === 1 ? "bad JSON Bearer hidden-token" : valid, { restored: { tokens: 12 } }),
+            }, "provider-secret");
+            const reflected = await validatePlan("SYSTEM PROMPT", "q", context, {
+                strataSession: { save: "wiki-disposable.bin" },
+                fetch: async () => chatEnvelope("provider-secret", { saved: { tokens: 12, bytes: 100 } }),
+            }, "provider-secret");
+            expect(restored).toMatchObject({ valid: true, totalAttempts: 2 });
+            expect(reflected).toMatchObject({ valid: false, totalAttempts: 1, error: "planner reply reflected the current API key" });
+            expect(logged.mock.calls).toEqual([
+                ["wiki_recall.output", { output: valid, attempt: 1 }],
+                ["wiki_recall.output", { output: "bad JSON Bearer [redacted]", attempt: 1 }],
+                ["wiki_recall.output", { output: valid, attempt: 2 }],
+            ]);
+            expect(JSON.stringify(reflected)).not.toContain("provider-secret");
+        } finally {
+            logged.mockRestore();
+            if (previous === undefined) delete process.env.MAGIC_CONTEXT_SEARCH_TRACE;
+            else process.env.MAGIC_CONTEXT_SEARCH_TRACE = previous;
+        }
+    });
+
+    it("rejects combined, spliced or missing session operations without a request", async () => {
+        let calls = 0;
+        for (const session of [{ save: "a", restore: "a" }, { restore: "a", splice: true }, {}, { save: "" }]) {
+            const planner = { strataSession: session, fetch: async () => { calls += 1; return new Response(); } } as unknown as StrataPlanner;
+            await expect(validatePlan("SYSTEM PROMPT", "q", context, planner, "provider-secret")).rejects.toThrow("strataSession");
+        }
+        expect(calls).toBe(0);
     });
 });
 
@@ -2277,7 +2653,7 @@ describe("run artifacts", () => {
         expect(firstFinder.destroyed).toBe(true);
         expect(env.fetchCalls).toHaveLength(4);
         for (const call of env.fetchCalls) {
-            expect(call.init.redirect).toBe("error");
+            expect(call.init).not.toHaveProperty("redirect");
             expect(String(call.init.body)).not.toContain("sk-test-secret");
         }
         expect(firstFinder.calls.multiGrep.some((call) => call.patterns.includes("alpha"))).toBe(true);
@@ -2304,6 +2680,7 @@ describe("run artifacts", () => {
             }[];
             totals: Record<string, number | null>;
         };
+        expect(artifact).not.toHaveProperty("strataOperation");
         expect(artifact.rows).toHaveLength(2);
         const [valid, fallback] = artifact.rows;
         expect(valid).toMatchObject({ questionNumber: 1, questionId: "q1", firstPassValid: true, plannerValid: true, retryCount: 0, totalAttempts: 1 });
@@ -2354,6 +2731,7 @@ describe("run artifacts", () => {
             finalValid: number;
             retriesUsed: number;
         };
+        expect(metadata).not.toHaveProperty("strataOperation");
         expect(metadata.plannerRequests).toBe(4);
         expect(metadata.firstPassValid).toBe(1);
         expect(metadata.finalValid).toBe(1);
