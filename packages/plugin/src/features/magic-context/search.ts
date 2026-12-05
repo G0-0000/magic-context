@@ -57,6 +57,7 @@ import {
 } from "./search-rerank";
 import { getNotes, type Note } from "./storage-notes";
 import { getActivePrimers, type Primer } from "./storage-primers";
+import { WIKI_ONTOLOGY_FILES } from "./wiki-hybrid-planner";
 import { searchWikiCorpus, WikiSearchError, type WikiDiagnosticReason, wikiDiagnosticReason } from "./wiki-search";
 import {
     expandWorkspaceIdentitySetWithAliases,
@@ -3299,10 +3300,6 @@ function resolveSources(
     }
     return set;
 }
-const WIKI_ONTOLOGY_FILES = [
-    "SCHEMA.md", "CATEGORIES.md", "PROJECT-CARDS.md", "PROJECT-RELATIONSHIPS.md",
-    "COVERAGE.md", "ACCEPTANCE.md", "GENERATION-PLAN.md",
-] as const;
 
 async function searchWikiLane(args: {
     config: import("../../config/schema/magic-context").WikiConfig;

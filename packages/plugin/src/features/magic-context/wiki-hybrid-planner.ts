@@ -16,6 +16,16 @@ export const MAX_LITERAL_PATTERNS = 24;
 export const MAX_PLANNER_STRING = 160;
 const KEY_REFLECTION_ERROR = "planner reply reflected the current API key";
 
+/**
+ * Ontology records the recall path sends verbatim, in this order. This is the one
+ * canonical list: `searchWikiLane` and the wiki cache cold build both read these
+ * files, so the prefix a save writes is the prefix a restore expects.
+ */
+export const WIKI_ONTOLOGY_FILES = [
+    "SCHEMA.md", "CATEGORIES.md", "PROJECT-CARDS.md", "PROJECT-RELATIONSHIPS.md",
+    "COVERAGE.md", "ACCEPTANCE.md", "GENERATION-PLAN.md",
+] as const;
+
 /** The complete ontology is sent separately; these IDs validate planner scopes. */
 export type WikiPlannerContext = {
     projects: { id: string }[];
