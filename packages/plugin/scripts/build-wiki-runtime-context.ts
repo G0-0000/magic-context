@@ -1,10 +1,10 @@
 /**
  * Deterministic runtime-context projection for the rebuilt Wiki ontology.
  *
- * Inputs are the hand-authored ontology records under
- * `records/ontology/rebuilt/`. The output is the compact routing context the
- * first-layer retrieval program is allowed to see: the five categories, the two
- * category relations, compact project cards and canonical terms.
+ * Inputs are the hand-authored ontology records under `assets/wiki/`. The
+ * output is the compact routing context the first-layer retrieval program is
+ * allowed to see: the five categories, the two category relations, compact
+ * project cards and canonical terms.
  *
  * `SCHEMA.md` fixes which fields survive the projection: §2.1 (category:
  * `id`, `label`, `scope`), §2.2 (project card: `id`, `name`, `category`,
@@ -20,7 +20,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { lstat, open, readFile, rename, unlink } from "node:fs/promises";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Version of the projection contract shared with the retrieval program. */
@@ -745,7 +745,7 @@ export async function writeRuntimeContextFile(
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** Default output: the generated artifact next to the hand-authored records. */
-export const RUNTIME_CONTEXT_PATH = join(here, "records/ontology/rebuilt/runtime-context.json");
+export const RUNTIME_CONTEXT_PATH = resolve(here, "../../../assets/wiki/runtime-context.json");
 
 async function main(): Promise<void> {
     const args = Bun.argv.slice(2);
@@ -753,7 +753,7 @@ async function main(): Promise<void> {
     if (unknown.length > 0) fail(`unknown argument ${unknown[0]}`);
     const force = args.includes("--force");
 
-    const recordDir = join(here, "records/ontology/rebuilt");
+    const recordDir = resolve(here, "../../../assets/wiki");
     const categoriesMarkdown = await readFile(join(recordDir, "CATEGORIES.md"), "utf8");
     const cardsMarkdown = await readFile(join(recordDir, "PROJECT-CARDS.md"), "utf8");
 

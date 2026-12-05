@@ -73,7 +73,7 @@ export function createWikiTestFixture(db: Database, project: string, text: strin
         throw new Error(`Unexpected test fetch: ${target}`);
     }) as typeof fetch);
     return {
-        wiki: { enabled: true, index_path: indexPath, asset_dir: join(import.meta.dir, "../../../../scripts/experiments/pi-wiki-recall"), embedding_model_id: modelId, slot },
+        wiki: { enabled: true, index_path: indexPath, asset_dir: join(import.meta.dir, "../../../../../../assets/wiki"), embedding_model_id: modelId, slot },
         answerBaseUrl, answerRequests, unexpectedRequests, plannerRequests, resolverCalls, connection, config,
         resolveStrataAsk(directory: string) { resolverCalls.push(directory); return connection; },
         resolveWikiStrataConnection(directory: string, projectIdentity: string, wikiSlot: string | undefined) {
