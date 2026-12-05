@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "agents",
+      "label": "Agents",
+      "scope": "Agent and host behavior or configuration, including Pi, OpenCode, and Claude Code."
+    },
+    {
+      "id": "models",
+      "label": "Models",
+      "scope": "Model identity, weights, capabilities, evaluations, and resource requirements that are portable across serving backends."
+    },
+    {
+      "id": "inference",
+      "label": "Inference",
+      "scope": "Model-serving engines and services, including llama.cpp, vLLM, Strata, 9router, runtime APIs, and backend-specific configuration or implementation."
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "scope": "Other system services, such as GBrain, Milvus, and wiki automation."
+    },
+    {
+      "id": "extensions",
+      "label": "Extensions",
+      "scope": "Plugins, extensions, MCP, Magic Context, and host integrations."
+    }
+  ],
+  "category_relations": [
+    {
+      "subject": "extensions",
+      "relation": "plugin_of",
+      "object": "agents"
+    },
+    {
+      "subject": "models",
+      "relation": "runs_on",
+      "object": "inference"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1cat-vllm",
+      "name": "1Cat-vLLM",
+      "category": "inference",
+      "summary": "1Cat-vLLM is a model inference and serving engineering project derived from vLLM and adapted for V100/SM70 hardware.",
+      "aliases": [
+        "1cat-vllm"
+      ]
+    },
+    {
+      "id": "9router",
+      "name": "9router",
+      "category": "inference",
+      "summary": "9router is a model-serving gateway that routes client model requests to provider backends and provides format translation, quota tracking, and fallback.",
+      "aliases": [
+        "9Router"
+      ]
+    },
+    {
+      "id": "aft",
+      "name": "AFT",
+      "category": "extensions",
+      "summary": "AFT is a Rust coding-agent tool engine with host adapters providing structured code navigation, search, editing, diagnostics, and background process tools.",
+      "aliases": [
+        "Agent File Tools"
+      ]
+    },
+    {
+      "id": "bonsai-8b",
+      "name": "Bonsai-8B",
+      "category": "models",
+      "summary": "Bonsai-8B is a dense language-model variant of Qwen3-8B."
+    },
+    {
+      "id": "cc-switch",
+      "name": "CC Switch",
+      "category": "services",
+      "summary": "CC Switch is a cross-platform desktop manager for provider configurations and related integrations across Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw."
+    },
+    {
+      "id": "cc-switch-cli",
+      "name": "CC-Switch CLI",
+      "category": "services",
+      "summary": "CC-Switch CLI is a command-line management tool for provider configurations and related integrations across Claude Code, Codex, Gemini, OpenCode, and OpenClaw."
+    },
+    {
+      "id": "ccg-gateway",
+      "name": "CCG Gateway",
+      "category": "inference",
+      "summary": "CCG Gateway is a desktop management tool for Claude Code, Codex and Gemini CLI with model gateway, proxy and configuration management."
+    },
+    {
+      "id": "ccteam-creator",
+      "name": "CCteam-creator",
+      "category": "extensions",
+      "summary": "CCteam-creator is a Claude Code skill for setting up multi-agent project teams with persistent file-based planning and collaboration procedures."
+    },
+    {
+      "id": "code-review-graph",
+      "name": "Code Review Graph",
+      "category": "extensions",
+      "summary": "Code Review Graph is a code-review tool for AI coding assistants that builds Tree-sitter structure graphs and exposes impact scope and compact review context through CLI and MCP tools."
+    },
+    {
+      "id": "context-mode",
+      "name": "Context Mode",
+      "category": "extensions",
+      "summary": "Context Mode is a context-management extension for coding agents that isolates tool output and retrieves session history to reduce content entering the context."
+    },
+    {
+      "id": "crw",
+      "name": "CRW",
+      "category": "services",
+      "summary": "CRW is a Rust web-scraping and crawling service with search, map, and extraction APIs that turn web pages into Markdown or structured data.",
+      "aliases": [
+        "crw",
+        "fastCRW"
+      ]
+    },
+    {
+      "id": "fff",
+      "name": "FFF",
+      "category": "extensions",
+      "summary": "FFF is a Rust-based file-search library and toolkit providing typo-tolerant file and content search through language bindings, an MCP server, and editor or agent integrations.",
+      "aliases": [
+        "fff"
+      ]
+    },
+    {
+      "id": "gbrain",
+      "name": "GBrain",
+      "category": "services",
+      "summary": "GBrain is a service for building and querying personal or team knowledge bases and exposing memory access to AI clients.",
+      "aliases": [
+        "gbrain"
+      ]
+    },
+    {
+      "id": "ggmlc",
+      "name": "ggmlc",
+      "category": "inference",
+      "summary": "ggmlc is an open-source C++ inference runtime and serving implementation, including a model-serving HTTP server and decision-model tooling."
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "GPT-OSS-20B",
+      "category": "models",
+      "summary": "GPT-OSS-20B is a 20B-parameter dense language model."
+    },
+    {
+      "id": "kimi-code",
+      "name": "Kimi Code",
+      "category": "agents",
+      "summary": "Kimi Code is a developer coding service providing code reading, file editing and command execution through CLI, VS Code extension and third-party tool integrations."
+    },
+    {
+      "id": "kioku",
+      "name": "KIOKU",
+      "category": "extensions",
+      "summary": "KIOKU is a session-memory tool for Claude Code that organizes sessions into a searchable Wiki and supplies historical knowledge in later sessions."
+    },
+    {
+      "id": "laya",
+      "name": "Laya",
+      "category": "models",
+      "summary": "Laya is ConvAI Innovations' family of encoder-only, non-autoregressive decision-classification models that return typed judgments for supplied state and questions.",
+      "aliases": [
+        "laya"
+      ]
+    },
+    {
+      "id": "lfm2.5-8b-a1b",
+      "name": "LFM2.5-8B-A1B",
+      "category": "models",
+      "summary": "LFM2.5-8B-A1B is a hybrid mixture-of-experts language model."
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "category": "inference",
+      "summary": "LiteLLM provides a Python SDK for calling multiple model providers and a deployable AI Gateway/Proxy Server with a unified OpenAI-format endpoint.",
+      "aliases": [
+        "litellm"
+      ]
+    },
+    {
+      "id": "llama.cpp",
+      "name": "llama.cpp",
+      "category": "inference",
+      "summary": "llama.cpp is a C/C++ software project for running large language and vision-language model inference across CPU and accelerator hardware."
+    },
+    {
+      "id": "llm-wiki-skill",
+      "name": "llm-wiki-skill",
+      "category": "extensions",
+      "summary": "llm-wiki-skill is a set of coding-agent skills for turning source material into a continuously maintained, interlinked local knowledge base.",
+      "aliases": [
+        "llm-wiki"
+      ]
+    },
+    {
+      "id": "magic-context",
+      "name": "Magic Context",
+      "category": "extensions",
+      "summary": "Magic Context is a context-management and durable project-memory extension project for coding agents, including OpenCode and Pi/OMP plugin packages.",
+      "aliases": [
+        "magic-context"
+      ]
+    },
+    {
+      "id": "mempalace",
+      "name": "MemPalace",
+      "category": "services",
+      "summary": "MemPalace is a local-first AI conversation-memory system that stores original text and retrieves history semantically."
+    },
+    {
+      "id": "noheadroom",
+      "name": "noheadroom",
+      "category": "extensions",
+      "summary": "noheadroom is a local-first context-compression bridge for Pi that compresses large tool outputs, results and logs before model requests."
+    },
+    {
+      "id": "north-mini-code-1-0",
+      "name": "North-Mini-Code-1.0",
+      "category": "models",
+      "summary": "North-Mini-Code-1.0 is a provisional label for a reported coding model whose independent portable identity remains unconfirmed."
+    },
+    {
+      "id": "omniroute",
+      "name": "OmniRoute",
+      "category": "inference",
+      "summary": "OmniRoute is a model-routing gateway that routes requests across model providers and can manage selected local engines as embedded services.",
+      "aliases": [
+        "omniroute"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "category": "agents",
+      "summary": "OpenCode is an open-source AI coding agent available as a terminal interface, desktop app, or IDE extension.",
+      "aliases": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "openspace",
+      "name": "OpenSpace",
+      "category": "extensions",
+      "summary": "OpenSpace is a tool for evolving and sharing AI-agent skills, with task execution, local skill management and community skill capabilities.",
+      "aliases": [
+        "openspace"
+      ]
+    },
+    {
+      "id": "openspec",
+      "name": "OpenSpec",
+      "category": "extensions",
+      "summary": "OpenSpec is a specification-workflow framework and CLI for AI coding assistants that iterates proposals, specs, designs and task lists before implementation."
+    },
+    {
+      "id": "ornith-1.0-35b",
+      "name": "Ornith-1.0-35B",
+      "category": "models",
+      "summary": "Ornith-1.0-35B is a Qwen3.5-based mixture-of-experts language model."
+    },
+    {
+      "id": "ornith-1.5-35b-a3b",
+      "name": "Ornith-1.5-35B-A3B",
+      "category": "models",
+      "summary": "Ornith-1.5-35B-A3B is a mixture-of-experts language model developed for coding and agentic tasks."
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "category": "agents",
+      "summary": "Pi is a minimal terminal coding-agent harness for interactive and programmatic use, extensible through extensions, skills, prompt templates, and packages.",
+      "aliases": [
+        "pi",
+        "pi-coding-agent"
+      ]
+    },
+    {
+      "id": "pi-curated-themes",
+      "name": "pi-curated-themes",
+      "category": "extensions",
+      "summary": "pi-curated-themes is a Pi extension package that provides a curated collection of terminal color themes."
+    },
+    {
+      "id": "pi-mcp-adapter",
+      "name": "Pi MCP Adapter",
+      "category": "extensions",
+      "summary": "Pi MCP Adapter is a Pi extension for connecting MCP servers through on-demand discovery and a compact proxy tool."
+    },
+    {
+      "id": "pi-open-tui",
+      "name": "pi-open-tui",
+      "category": "extensions",
+      "summary": "pi-open-tui is a Pi extension that provides a customizable terminal UI with status displays and run telemetry."
+    },
+    {
+      "id": "pi-provider-kimi-code",
+      "name": "pi-provider-kimi-code",
+      "category": "extensions",
+      "summary": "pi-provider-kimi-code is an independent Pi extension that registers a Kimi Coding provider with Pi."
+    },
+    {
+      "id": "pi-subagents",
+      "name": "pi-subagents",
+      "category": "extensions",
+      "summary": "pi-subagents is a Pi extension for delegating work to focused child agents."
+    },
+    {
+      "id": "qwen3-asr-1.7b",
+      "name": "Qwen3-ASR-1.7B",
+      "category": "models",
+      "summary": "Qwen3-ASR-1.7B is a speech-recognition model for transcribing spoken audio."
+    },
+    {
+      "id": "qwen3-embedding-4b",
+      "name": "Qwen3-Embedding-4B",
+      "category": "models",
+      "summary": "Qwen3-Embedding-4B is an embedding model for producing vector representations used in search and retrieval."
+    },
+    {
+      "id": "qwen3-reranker-4b",
+      "name": "Qwen3-Reranker-4B",
+      "category": "models",
+      "summary": "Qwen3-Reranker-4B is a cross-encoder model for reranking search results."
+    },
+    {
+      "id": "qwen3-tts-0.6b",
+      "name": "Qwen3-TTS-0.6B",
+      "category": "models",
+      "summary": "Qwen3-TTS-0.6B is a text-to-speech model for synthesizing speech from text."
+    },
+    {
+      "id": "qwopus-35b-a3b",
+      "name": "Qwopus-35B-A3B",
+      "category": "models",
+      "summary": "Qwopus-35B-A3B is a provisional label for a reported mixture-of-experts language model."
+    },
+    {
+      "id": "rtk",
+      "name": "RTK (Rust Token Killer)",
+      "category": "extensions",
+      "summary": "RTK is a Rust command-line proxy that filters and compresses command output before it enters an LLM context, with coding-agent integrations.",
+      "aliases": [
+        "rtk"
+      ]
+    },
+    {
+      "id": "sol-pi",
+      "name": "SoL-Pi",
+      "category": "extensions",
+      "summary": "SoL-Pi is an independent TypeScript extension for the Pi coding agent that provides harness mechanisms to reduce long-session token consumption."
+    },
+    {
+      "id": "strata",
+      "name": "Strata",
+      "category": "inference",
+      "summary": "Strata is a local mixture-of-experts inference engine for running large models on personal computers."
+    },
+    {
+      "id": "subagent-workbench",
+      "name": "Subagent Workbench",
+      "category": "services",
+      "summary": "Subagent Workbench is a Bun-served web workbench for viewing and changing CodeBuddy custom-agent model and effort settings.",
+      "aliases": [
+        "CodeBuddy subagent 模型工作台"
+      ]
+    },
+    {
+      "id": "ternary-bonsai-27b",
+      "name": "Ternary-Bonsai-27B",
+      "category": "models",
+      "summary": "Ternary-Bonsai-27B is a provisional label for a reported ternary-quantized model build whose separate portable identity and lineage remain unconfirmed."
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "inference",
+      "summary": "vLLM is an open-source library for large language model inference and serving.",
+      "aliases": [
+        "vllm"
+      ]
+    },
+    {
+      "id": "weknora",
+      "name": "WeKnora",
+      "category": "services",
+      "summary": "WeKnora is an open-source knowledge platform for ingesting documents into queryable RAG knowledge bases, with agent and Wiki capabilities."
+    }
+  ],
+  "terms": [
+    {
+      "name": "/api/quota",
+      "project": "9router"
+    },
+    {
+      "name": "aft_callgraph",
+      "project": "aft"
+    },
+    {
+      "name": "aft_outline",
+      "project": "aft"
+    },
+    {
+      "name": "aft_search",
+      "project": "aft"
+    },
+    {
+      "name": "aft_zoom",
+      "project": "aft"
+    },
+    {
+      "name": "/v1/scrape",
+      "project": "crw"
+    },
+    {
+      "name": "/v1/search",
+      "project": "crw"
+    },
+    {
+      "name": "@ff-labs/fff-bun",
+      "project": "fff"
+    },
+    {
+      "name": "@ff-labs/fff-node",
+      "project": "fff"
+    },
+    {
+      "name": "fff-mcp",
+      "project": "fff"
+    },
+    {
+      "name": "fff-search",
+      "project": "fff"
+    },
+    {
+      "name": "gbrain query",
+      "project": "gbrain"
+    },
+    {
+      "name": "gbrain serve",
+      "project": "gbrain"
+    },
+    {
+      "name": "/v1/systemone",
+      "project": "ggmlc"
+    },
+    {
+      "name": "ggmlc.decision",
+      "project": "ggmlc"
+    },
+    {
+      "name": "kimi",
+      "project": "kimi-code"
+    },
+    {
+      "name": "llama-server",
+      "project": "llama.cpp"
+    },
+    {
+      "name": "@cortexkit/opencode-magic-context",
+      "project": "magic-context"
+    },
+    {
+      "name": "@cortexkit/pi-magic-context",
+      "project": "magic-context"
+    },
+    {
+      "name": "@raquezha/noheadroom",
+      "project": "noheadroom"
+    },
+    {
+      "name": "opencode.json",
+      "project": "opencode"
+    },
+    {
+      "name": "@earendil-works/pi-coding-agent",
+      "project": "pi"
+    },
+    {
+      "name": "pi-mcp-adapter",
+      "project": "pi-mcp-adapter"
+    },
+    {
+      "name": "rtk init -g --opencode",
+      "project": "rtk"
+    },
+    {
+      "name": "subagent-workbench.service",
+      "project": "subagent-workbench"
+    },
+    {
+      "name": "OpenAI-compatible API server",
+      "project": "vllm"
+    },
+    {
+      "name": "PagedAttention",
+      "project": "vllm"
+    },
+    {
+      "name": "continuous batching",
+      "project": "vllm"
+    }
+  ]
+}

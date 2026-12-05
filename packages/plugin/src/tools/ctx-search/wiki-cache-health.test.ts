@@ -71,14 +71,14 @@ function recordingFetch(calls: FetchCall[], reply: () => Response) {
 
 function writeAssets(root: string): string {
     const assetDir = join(root, "assets");
-    mkdirSync(join(assetDir, "records/ontology/rebuilt"), { recursive: true });
+    mkdirSync(assetDir, { recursive: true });
     writeFileSync(
         join(assetDir, "wiki-recall-planner.prompt.json"),
         JSON.stringify({ instructions: PROMPT_INSTRUCTIONS }),
     );
     writeFileSync(join(assetDir, "wiki-recall-plan.schema.json"), JSON.stringify(SCHEMA));
     for (const name of ONTOLOGY_FILES) {
-        writeFileSync(join(assetDir, "records/ontology/rebuilt", name), `# ${name}\n正文 ${name}`);
+        writeFileSync(join(assetDir, name), `# ${name}\n正文 ${name}`);
     }
     return assetDir;
 }

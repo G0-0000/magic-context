@@ -3278,15 +3278,14 @@ async function searchWikiLane(args: {
     }
     const schema: unknown = JSON.parse(readFileSync(join(asset_dir, "wiki-recall-plan.schema.json"), "utf8"));
     if (!schema || typeof schema !== "object" || Array.isArray(schema)) throw new Error("Invalid Wiki planner schema");
-    const ontologyDir = join(asset_dir, "records/ontology/rebuilt");
-    const context: unknown = JSON.parse(readFileSync(join(ontologyDir, "runtime-context.json"), "utf8"));
+    const context: unknown = JSON.parse(readFileSync(join(asset_dir, "runtime-context.json"), "utf8"));
     if (!context || typeof context !== "object" || Array.isArray(context)) throw new Error("Invalid Wiki planner context");
     const parsedContext = context as { projects?: unknown; categories?: unknown };
     const hasIds = (value: unknown): value is { id: string }[] =>
         Array.isArray(value) && value.length > 0 && value.every((item) =>
             item && typeof item === "object" && typeof item.id === "string" && item.id.length > 0);
     if (!hasIds(parsedContext.projects) || !hasIds(parsedContext.categories)) throw new Error("Invalid Wiki planner context");
-    const ontology = WIKI_ONTOLOGY_FILES.map((name) => readFileSync(join(ontologyDir, name), "utf8")).join("\n\n");
+    const ontology = WIKI_ONTOLOGY_FILES.map((name) => readFileSync(join(asset_dir, name), "utf8")).join("\n\n");
     const page = await searchWikiCorpus({
         query: args.query,
         planner: {

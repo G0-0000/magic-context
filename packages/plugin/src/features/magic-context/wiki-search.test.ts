@@ -12,14 +12,12 @@ import { createUnifiedSearchDiagnostics, formatSearchResults, unifiedSearch } fr
 import { searchResultKey } from "./search-rerank";
 import { Database } from "../../shared/sqlite";
 import { createTestTempDir } from "../../shared/test-temp-dir";
-import { PLANNER_MODEL, planWikiHybrid, type WikiHybridPlannerOptions } from "./wiki-hybrid-planner";
+import { PLANNER_MODEL, WIKI_ONTOLOGY_FILES, planWikiHybrid, type WikiHybridPlannerOptions } from "./wiki-hybrid-planner";
 import { byteOffsetToCodePointIndex, searchWikiCorpus, wikiDiagnosticReason, WikiSearchError, type WikiCorpusSearchOptions } from "./wiki-search";
 
-const resources = join(import.meta.dir, "../../../scripts/experiments/pi-wiki-recall");
-const ontologyDir = join(resources, "records/ontology/rebuilt");
-const ontologyFiles = ["SCHEMA.md", "CATEGORIES.md", "PROJECT-CARDS.md", "PROJECT-RELATIONSHIPS.md", "COVERAGE.md", "ACCEPTANCE.md", "GENERATION-PLAN.md"];
-const ontology = ontologyFiles.map((name) => readFileSync(join(ontologyDir, name), "utf8")).join("\n\n");
-const context = JSON.parse(readFileSync(join(ontologyDir, "runtime-context.json"), "utf8"));
+const resources = join(import.meta.dir, "../../../../../assets/wiki");
+const ontology = WIKI_ONTOLOGY_FILES.map((name) => readFileSync(join(resources, name), "utf8")).join("\n\n");
+const context = JSON.parse(readFileSync(join(resources, "runtime-context.json"), "utf8"));
 const schema = JSON.parse(readFileSync(join(resources, "wiki-recall-plan.schema.json"), "utf8"));
 const prompt = (JSON.parse(readFileSync(join(resources, "wiki-recall-planner.prompt.json"), "utf8")) as { instructions: string[] }).instructions.join("\n\n");
 const repairPrompt = readFileSync(join(resources, "wiki-recall-repair.txt"), "utf8");

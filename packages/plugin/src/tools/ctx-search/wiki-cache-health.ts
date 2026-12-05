@@ -355,9 +355,8 @@ function readWikiCacheAssets(assetDir: string): WikiCacheAssets {
     );
     if (!schema || typeof schema !== "object" || Array.isArray(schema))
         throw new Error("wiki 规划 schema 无效");
-    const ontologyDir = join(assetDir, "records/ontology/rebuilt");
     const ontology = WIKI_ONTOLOGY_FILES.map((name) =>
-        readFileSync(join(ontologyDir, name), "utf8"),
+        readFileSync(join(assetDir, name), "utf8"),
     ).join("\n\n");
     return {
         prompt: (promptResource as { instructions: string[] }).instructions.join("\n\n"),

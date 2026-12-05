@@ -65,7 +65,7 @@ import {
     validateRuntimeContext,
     type RuntimeCounts,
     type WikiRuntimeContext,
-} from "./build-wiki-runtime-context.ts";
+} from "../build-wiki-runtime-context.ts";
 import {
     extractQuestion,
     findSections,
