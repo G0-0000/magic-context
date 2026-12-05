@@ -32,7 +32,6 @@ import { clearSidecarStale, markSidecarStale, readSidecarStale } from "./sidecar
 import {
     enqueue,
     isRestoreSuccess,
-    isStrataConfigResolutionFailure,
     nonEmpty,
     postWithDeadline,
     type StrataAskConnection,
@@ -135,6 +134,30 @@ const CACHE_LOCK_RETRY_MS = 50;
 const CACHE_LOCK_SETTLE_MS = 50;
 
 /**
+ * Cache-target resolution gate. Schema recovery and substitution warnings are
+ * config-WIDE outcomes, but only a failure inside `memory` (or its strata
+ * block) can change the target itself. Recovering an unrelated top-level block
+ * (for example a mistyped key beside the strata settings) must not turn every
+ * cache unconfigured. A parse/IO failure still fails closed: that tier's values
+ * were never read, so the effective target cannot be vouched for. Field-level
+ * validity stays enforced below by the connection and bearer checks.
+ */
+function strataTargetUnresolved(loaded: ReturnType<typeof loadPluginConfigDetailed>): boolean {
+    if (
+        loaded.sources.userConfig === "project-file-parse-error" ||
+        loaded.sources.userConfig === "project-file-io-error" ||
+        loaded.sources.projectConfig === "project-file-parse-error" ||
+        loaded.sources.projectConfig === "project-file-io-error"
+    ) return true;
+    if (loaded.recoveredFieldPaths.some(
+        (path) => path === "memory" || path === "memory.strata_ask" || path.startsWith("memory.strata_ask."),
+    )) return true;
+    return loaded.substitutionFailures.some(
+        (failure) => failure.keyPath === "memory.strata_ask" || failure.keyPath.startsWith("memory.strata_ask."),
+    );
+}
+
+/**
  * Plugin-same resolution used by both the write paths and the health bridge:
  * effective config for the directory, its project identity, the matching
  * connection, and a usable bearer token. Null means "not a configured
@@ -150,7 +173,7 @@ export function resolveContext(
     if (!projectRoot) return null;
     try {
         const loaded = loadPluginConfigDetailed(projectRoot, false);
-        if (isStrataConfigResolutionFailure(loaded.loadOutcome)) return null;
+        if (strataTargetUnresolved(loaded)) return null;
         const project = resolveProjectIdentityForSession(
             projectRoot,
             loaded.config.allow_home_project,
@@ -1219,7 +1242,12 @@ async function selfCheck(context: CacheContext, watermark: CacheWatermark): Prom
         restore: context.connection.slotFile,
         splice: true,
     });
-    if (!/^\s*\d+\s*$/.test(reply.content) || Number(reply.content.trim()) !== watermark.count) {
+    // The question asks for a bare integer, but a reasoning model may explain
+    // itself first. Only the TRAILING integer counts as the answer (an optional
+    // full stop may follow it); a reply whose final number is wrong still fails.
+    const answer = /(\d+)\s*[.。]?\s*$/.exec(reply.content.trim());
+    if (!answer || Number(answer[1]) !== watermark.count) {
+        log(`strata-cache self-check: expected ${watermark.count}, reply ${JSON.stringify(reply.content.slice(0, 200))}`);
         throw new Error("count self-check failed");
     }
 }

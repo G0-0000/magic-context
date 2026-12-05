@@ -13,6 +13,7 @@ import {
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
+import { loadPluginConfigDetailed } from "../../config";
 import { computeNormalizedHash } from "../../features/magic-context/memory";
 import { resolveProjectIdentityForSession } from "../../features/magic-context/memory/project-identity";
 import {
@@ -45,6 +46,7 @@ import {
     readSuccessfulRebuildAt,
     recordMemoryChange,
     renderDocsSection,
+    resolveContext,
     resolveContextDocFile,
     __setLastRebuildRecordHookForTests,
     withCacheLock,
@@ -368,6 +370,10 @@ type CacheFixture = {
     calls: string[];
     lockSeenDuringCalls: boolean[];
     failNextChecks: (count: number) => void;
+    /** Answer the next count self-check with the given text instead of a bare count. */
+    answerNextCheck: (reply: (count: number) => string) => void;
+    /** Rewrite the fixture's user config in place (fresh reads on the next load). */
+    rewriteUserConfig: (mutate: (raw: Record<string, any>) => void) => void;
     failRestore: (status: number | null, times?: number) => void;
     failForeignRestore: (times?: number) => void;
     failSaves: (kind: SaveFailureKind, times?: number) => void;
@@ -432,6 +438,7 @@ async function withCacheFixture(
     process.env.XDG_CONFIG_HOME = configHome;
     process.env.XDG_DATA_HOME = dataHome;
     let failingChecks = 0;
+    let nextCheckReply: ((count: number) => string) | null = null;
     let restoreFailures: { status: number; remaining: number; foreign: boolean } | null = null;
     let saveFailures: { kind: SaveFailureKind; remaining: number } | null = null;
     let nextSave: (() => void) | undefined;
@@ -572,7 +579,9 @@ async function withCacheFixture(
             const count = Number(/^本库共 (\d+) 条/.exec(line)![1]);
             const answer = failingChecks > 0 ? count + 1 : count;
             if (failingChecks > 0) failingChecks--;
-            return Response.json({ choices: [{ message: { content: String(answer) } }] });
+            const reply = nextCheckReply;
+            nextCheckReply = null;
+            return Response.json({ choices: [{ message: { content: reply ? reply(count) : String(answer) } }] });
         },
     });
     try {
@@ -619,6 +628,15 @@ async function withCacheFixture(
             lockSeenDuringCalls,
             failNextChecks: (count) => {
                 failingChecks = count;
+            },
+            answerNextCheck: (reply) => {
+                nextCheckReply = reply;
+            },
+            rewriteUserConfig: (mutate) => {
+                const path = join(configHome, "cortexkit", "magic-context.jsonc");
+                const raw = JSON.parse(readFileSync(path, "utf8")) as Record<string, any>;
+                mutate(raw);
+                writeFileSync(path, JSON.stringify(raw));
             },
             failRestore: (status, times = 1) => {
                 restoreFailures =
@@ -3172,4 +3190,65 @@ describe("rebuild ledger order (user-approved: delete at rebuild start)", () => 
             false,
         );
     });
+});
+
+describe("count self-check reply parsing", () => {
+    it("accepts an explanatory reply whose trailing integer is the right count", async () => {
+        await withCacheFixture(async ({ directory, prefixPath, project, db, answerNextCheck }) => {
+            insertMemory(db, {
+                projectPath: project,
+                category: "OPS_RULES",
+                content: "one memory",
+            });
+            // A reasoning model may answer with a sentence and a final
+            // period; only the trailing integer is the answer.
+            answerNextCheck((count) => `本库共 ${count} 条，核对完毕，最终答案：${count}。`);
+            expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+            expect(existsSync(prefixPath)).toBe(true);
+        }, false);
+    });
+
+    it("rejects a reply whose trailing integer is wrong even when the right count appears earlier", async () => {
+        await withCacheFixture(async ({ directory, prefixPath, project, db, answerNextCheck }) => {
+            insertMemory(db, {
+                projectPath: project,
+                category: "OPS_RULES",
+                content: "one memory",
+            });
+            answerNextCheck((count) => `本库共 ${count} 条。最终答案：${count + 1}。`);
+            expect((await rebuildCache(directory, "test")).action).toBe("error");
+            expect(existsSync(prefixPath)).toBe(false);
+        }, false);
+    });
+});
+
+describe("cache target configuration gate", () => {
+    it("keeps a configured cache when an unrelated top-level block is recovered", async () => {
+        await withCacheFixture(async ({ directory, project, rewriteUserConfig }) => {
+            // An unknown key inside a real block is rejected by the strict
+            // schema, so that block is reset during schema recovery. The strata
+            // target is untouched and must stay configured.
+            rewriteUserConfig((raw) => {
+                raw.wiki = { enabled: false, unknown_key: true };
+            });
+            const loaded = loadPluginConfigDetailed(directory, false);
+            expect(loaded.loadOutcome).toBe("schema-recovery");
+            expect(loaded.recoveredTopLevelKeys).toContain("wiki");
+            const context = resolveContext(directory, { cache: false });
+            expect(context?.project).toBe(project);
+            expect(context?.connection.slotFile).toBe(SLOT_FILE);
+        });
+    }, 20_000);
+
+    it("still fails closed when the strata block itself is invalid", async () => {
+        await withCacheFixture(async ({ directory, rewriteUserConfig }) => {
+            rewriteUserConfig((raw) => {
+                raw.memory.strata_ask.max_tokens = "2048";
+            });
+            const loaded = loadPluginConfigDetailed(directory, false);
+            expect(loaded.loadOutcome).toBe("schema-recovery");
+            expect(loaded.recoveredFieldPaths).toContain("memory.strata_ask.max_tokens");
+            expect(resolveContext(directory, { cache: false })).toBeNull();
+        });
+    }, 20_000);
 });
