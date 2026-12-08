@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "锚点唯一；块 ID 由 v1 解析，不存入此文件。",
+  "blocks": [
+    {
+      "queryId": "mc01",
+      "topicId": "magic-context-memory-categories-history",
+      "source": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+      "headingPath": [
+        "#394 归档 / #416 新建 验收（2026-09-16）",
+        "验收 1：`#394` 已 archived —— PASS"
+      ],
+      "anchor": "部分过时：六类作为写入标签已 92.7% 落地",
+      "note": "同一归档原因块给出 38/41、六类是写入标签以及 classify 只打分不改 category。"
+    },
+    {
+      "queryId": "mc01",
+      "topicId": "magic-context-memory-categories-history",
+      "source": "plugin/magic-context/memory-mess-diagnosis.md",
+      "headingPath": [
+        "magic-context 记忆「乱」诊断：分类分布 / 抽样 / 排名机制 / 可配空间",
+        "1. 分类分布"
+      ],
+      "anchor": "| PROJECT_RULES | 172 | 30 | 142 |",
+      "note": "原子表给出旧五类的 active 分布与合计。"
+    },
+    {
+      "queryId": "mc02",
+      "topicId": "magic-context-memory-categories-history",
+      "source": "backend/magic-context/upstream-contribution-process.md",
+      "headingPath": [
+        "调研：magic-context 上游贡献流程（issue + PR 准备）",
+        "发现",
+        "3. 我方 issue / PR 记录与维护者偏好"
+      ],
+      "anchor": "| [#436]",
+      "note": "原子表同时记录 #436 关闭与 #438 合并的历史结果。"
+    },
+    {
+      "queryId": "mc02",
+      "topicId": "magic-context-memory-categories-history",
+      "source": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+      "headingPath": [
+        "Magic Context：ctx_memory update 改分类的上游 issue/PR 准备",
+        "结论"
+      ],
+      "anchor": "TS 实现的更新 SQL 仅写入内容",
+      "note": "历史缺陷机制：SQL 未写 category，查重、队列和回显仍用旧类。"
+    }
+  ]
+}

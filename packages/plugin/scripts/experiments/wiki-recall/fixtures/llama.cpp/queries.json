@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "ll01",
+      "kind": "cross",
+      "query": "多 GPU 的 layer 和 tensor 模式分别怎样分配模型权重与 KV 缓存？Snapdragon Hexagon 加载超过 3.5GB 的模型为什么要借助按层拆分？",
+      "gold": [
+        "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "backend/llama.cpp/docs/multi-gpu.md"
+      ]
+    },
+    {
+      "id": "ll02",
+      "kind": "cross",
+      "query": "推测解码怎样利用批量校验草稿加速？如果改用多 GPU tensor 模式，对 KV 类型、Flash Attention 和后端采样分别有什么限制？",
+      "gold": [
+        "backend/llama.cpp/docs/multi-gpu.md",
+        "backend/llama.cpp/docs/speculative.md"
+      ]
+    }
+  ]
+}

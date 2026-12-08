@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T021655Z",
+  "queryId": "q01",
+  "topicId": "opencode-permissions-and-policies",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T02:16:55.009Z",
+  "finishedAt": "2026-11-25T02:18:34.777Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "157b4598e9c867389549196183b9cbc44db1718e3fbf10d70b009f8b4b56cba2",
+    "queries.json": "17f061f74324ac67157dcdf6c16a03b452ef8bc9b5a6148424ca6282caa9df05",
+    "source-manifest.json": "f1c6104cfa4e4908848fc81e2821f4a5f065c706fbe5b29e3a9813c911b959a8",
+    "gold-blocks.json": "d4422490dbd2f84418c2cc1e54ef7332f26bf556db3368a700ddc3ef2c2d42aa",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "e275239ba1064ab4af264d7495d9178635359802bef297109e8b871a45aaf3be",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "9167164c351338b864d633aef504cb8100bc62121aec589ce4ab77fa58dd2db7",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 52748,
+      "completionTokens": 2064,
+      "totalTokens": 54812
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"opencode-permissions-and-policies\",\n  \"slices\": [\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"Auto mode\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how --auto works and that explicit deny rules are still enforced.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"Granular Rules (Object Syntax)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains rule matching order (last matching rule wins) and wildcard syntax.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"External Directories\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Shows how to allow external directory access while denying edits to keep it read-only.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"Defaults\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details default read permissions and .env file exceptions.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"Agents\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how agent permissions merge with global config and precedence.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/tools.md\",\n      \"start_heading\": \"apply_patch\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Clarifies that the edit permission covers all file modifications including edit, write, and apply_patch.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/agents.md\",\n      \"start_heading\": \"Tools (deprecated)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"States that the legacy tools boolean config is deprecated and merged into permission.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/config.md\",\n      \"start_heading\": \"Locations\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains config merging behavior and precedence order.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/policies.md\",\n      \"start_heading\": \"Rule Order\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains provider policy rule matching and global vs project priority.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/opencode/acp.md\",\n      \"reason\": \"Covers Agent Client Protocol editor integration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/cli.md\",\n      \"reason\": \"Covers CLI commands and flags, not permission configuration details.\"\n    },\n    {\n      \"source\": \"agent/opencode/commands.md\",\n      \"reason\": \"Covers custom command configuration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/custom-tools.md\",\n      \"reason\": \"Covers custom tool creation, not permission rules or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/ecosystem.md\",\n      \"reason\": \"Lists community projects, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/enterprise.md\",\n      \"reason\": \"Covers enterprise deployment and data handling, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/formatters.md\",\n      \"reason\": \"Covers code formatter configuration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/github.md\",\n      \"reason\": \"Covers GitHub integration, not local permission or policy configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/gitlab.md\",\n      \"reason\": \"Covers GitLab integration, not permission or policy configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/go.md\",\n      \"reason\": \"Covers OpenCode Go subscription details, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/ide.md\",\n      \"reason\": \"Covers IDE integration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/intro.md\",\n      \"reason\": \"Covers installation and basic usage, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/keybinds.md\",\n      \"reason\": \"Covers TUI keybindings, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/lsp.md\",\n      \"reason\": \"Covers LSP server configuration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/mcp-servers.md\",\n      \"reason\": \"Covers MCP server configuration, not permission rules or provider policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/models.md\",\n      \"reason\": \"Covers model selection and variants, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/network.md\",\n      \"reason\": \"Covers proxy and network configuration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/oh-my-opencode-slim/skill.md\",\n      \"reason\": \"Covers oh-my-opencode-slim plugin configuration, not core OpenCode permissions.\"\n    },\n    {\n      \"source\": \"agent/opencode/plugins.md\",\n      \"reason\": \"Covers plugin development and events, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/providers.md\",\n      \"reason\": \"Covers provider authentication and setup, not provider.use policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/references.md\",\n      \"reason\": \"Covers external reference configuration, not permission rules.\"\n    },\n    {\n      \"source\": \"agent/opencode/rules.md\",\n      \"reason\": \"Covers AGENTS.md instruction files, not permission or policy configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/sdk.md\",\n      \"reason\": \"Covers SDK API usage, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/server.md\",\n      \"reason\": \"Covers HTTP server API endpoints, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/share.md\",\n      \"reason\": \"Covers conversation sharing, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/skills.md\",\n      \"reason\": \"Covers skill discovery and skill-specific permissions, not general tool permissions.\"\n    },\n    {\n      \"source\": \"agent/opencode/themes.md\",\n      \"reason\": \"Covers TUI theme configuration, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/troubleshooting.md\",\n      \"reason\": \"Covers debugging and common issues, not permission configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/tui.md\",\n      \"reason\": \"Covers TUI commands and configuration, not permission rules.\"\n    },\n    {\n      \"source\": \"agent/opencode/web.md\",\n      \"reason\": \"Covers web interface usage, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/windows-wsl.md\",\n      \"reason\": \"Covers Windows/WSL setup, not permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/zen.md\",\n      \"reason\": \"Covers OpenCode Zen provider details, not permission or policy configuration.\"\n    }\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "Auto mode",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains how --auto works and that explicit deny rules are still enforced.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 8,
+        "endLine": 26,
+        "heading": "Auto mode",
+        "headingLevel": 2,
+        "sliceSha256": "3d391ffa9c90661a537ce01724b271f1bfeb5ee6719a6811ca583c6d14edda47",
+        "sliceBytes": 628,
+        "sliceRawSha256": "3d391ffa9c90661a537ce01724b271f1bfeb5ee6719a6811ca583c6d14edda47",
+        "sliceRawBytes": 628,
+        "sliceRawStartByte": 349,
+        "sliceRawEndByte": 977,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "Granular Rules (Object Syntax)",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains rule matching order (last matching rule wins) and wildcard syntax.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 27,
+        "endLine": 105,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": 2,
+        "sliceSha256": "dd55f4c5d4ec8afb77dec846fa289a0d1d3479a6da94ffad38fcae0ae7e4c20b",
+        "sliceBytes": 2600,
+        "sliceRawSha256": "dd55f4c5d4ec8afb77dec846fa289a0d1d3479a6da94ffad38fcae0ae7e4c20b",
+        "sliceRawBytes": 2600,
+        "sliceRawStartByte": 978,
+        "sliceRawEndByte": 3578,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 2,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "External Directories",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Shows how to allow external directory access while denying edits to keep it read-only.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 68,
+        "endLine": 105,
+        "heading": "External Directories",
+        "headingLevel": 3,
+        "sliceSha256": "21a24017a0ea18bcdffb823840b873db6248a8d3e4aa905699f51fce75307de9",
+        "sliceBytes": 1442,
+        "sliceRawSha256": "21a24017a0ea18bcdffb823840b873db6248a8d3e4aa905699f51fce75307de9",
+        "sliceRawBytes": 1442,
+        "sliceRawStartByte": 2136,
+        "sliceRawEndByte": 3578,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 3,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "Defaults",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Details default read permissions and .env file exceptions.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 106,
+        "endLine": 127,
+        "heading": "Defaults",
+        "headingLevel": 2,
+        "sliceSha256": "ce1a1e5232b299990f9e23039f4e1251b9fa752fd81efc0e9fa602153c7bea91",
+        "sliceBytes": 433,
+        "sliceRawSha256": "ce1a1e5232b299990f9e23039f4e1251b9fa752fd81efc0e9fa602153c7bea91",
+        "sliceRawBytes": 433,
+        "sliceRawStartByte": 3579,
+        "sliceRawEndByte": 4012,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 4,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "Agents",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains how agent permissions merge with global config and precedence.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 128,
+        "endLine": 174,
+        "heading": "Agents",
+        "headingLevel": 2,
+        "sliceSha256": "4f6285667cc1d76a357201965e43085633cdce20c4abdb68b264f9b2446c003f",
+        "sliceBytes": 1277,
+        "sliceRawSha256": "4f6285667cc1d76a357201965e43085633cdce20c4abdb68b264f9b2446c003f",
+        "sliceRawBytes": 1277,
+        "sliceRawStartByte": 4013,
+        "sliceRawEndByte": 5290,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 5,
+        "source": "agent/opencode/tools.md",
+        "start_heading": "apply_patch",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Clarifies that the edit permission covers all file modifications including edit, write, and apply_patch.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 61,
+        "endLine": 84,
+        "heading": "apply_patch",
+        "headingLevel": 3,
+        "sliceSha256": "f346bfef7183173a9c65684713f8121fb50edce9d427a0b1cfb038fcedf131f8",
+        "sliceBytes": 873,
+        "sliceRawSha256": "f346bfef7183173a9c65684713f8121fb50edce9d427a0b1cfb038fcedf131f8",
+        "sliceRawBytes": 873,
+        "sliceRawStartByte": 1378,
+        "sliceRawEndByte": 2251,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "93959914fc41464a4f3b528e475fd8c509a0e6040a0182ea4610dd89d8e590f7",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 6,
+        "source": "agent/opencode/agents.md",
+        "start_heading": "Tools (deprecated)",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "States that the legacy tools boolean config is deprecated and merged into permission.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 149,
+        "endLine": 206,
+        "heading": "Tools (deprecated)",
+        "headingLevel": 3,
+        "sliceSha256": "20fc38500c39c7669d8614a7b5a320a2acbb4d4dd3f071bc109717822ae65628",
+        "sliceBytes": 1361,
+        "sliceRawSha256": "20fc38500c39c7669d8614a7b5a320a2acbb4d4dd3f071bc109717822ae65628",
+        "sliceRawBytes": 1361,
+        "sliceRawStartByte": 4296,
+        "sliceRawEndByte": 5657,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "5f257265e7bded04d3bbc5bef643c349b107fe5658b46683653b17a3fdc49baa",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 7,
+        "source": "agent/opencode/config.md",
+        "start_heading": "Locations",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains config merging behavior and precedence order.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 6,
+        "endLine": 84,
+        "heading": "Locations",
+        "headingLevel": 2,
+        "sliceSha256": "60575ce8f9c7f1ed42e282ff569938a236e84433eb83ad2e1553f25d857ebeef",
+        "sliceBytes": 2451,
+        "sliceRawSha256": "60575ce8f9c7f1ed42e282ff569938a236e84433eb83ad2e1553f25d857ebeef",
+        "sliceRawBytes": 2451,
+        "sliceRawStartByte": 98,
+        "sliceRawEndByte": 2549,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 8,
+        "source": "agent/opencode/policies.md",
+        "start_heading": "Rule Order",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains provider policy rule matching and global vs project priority.",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 19,
+        "endLine": 49,
+        "heading": "Rule Order",
+        "headingLevel": 2,
+        "sliceSha256": "beb0b45c798b161032d8128b355ee66ab3253b34c820f9f4756f2290053df34c",
+        "sliceBytes": 861,
+        "sliceRawSha256": "beb0b45c798b161032d8128b355ee66ab3253b34c820f9f4756f2290053df34c",
+        "sliceRawBytes": 861,
+        "sliceRawStartByte": 827,
+        "sliceRawEndByte": 1688,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/opencode/acp.md",
+        "reason": "Covers Agent Client Protocol editor integration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "reason": "Covers CLI commands and flags, not permission configuration details."
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "reason": "Covers custom command configuration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "reason": "Covers custom tool creation, not permission rules or policies."
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "reason": "Lists community projects, unrelated to permissions or policies."
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "reason": "Covers enterprise deployment and data handling, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "reason": "Covers code formatter configuration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "reason": "Covers GitHub integration, not local permission or policy configuration."
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "reason": "Covers GitLab integration, not permission or policy configuration."
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "reason": "Covers OpenCode Go subscription details, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "reason": "Covers IDE integration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "reason": "Covers installation and basic usage, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "reason": "Covers TUI keybindings, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "reason": "Covers LSP server configuration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "reason": "Covers MCP server configuration, not permission rules or provider policies."
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "reason": "Covers model selection and variants, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "reason": "Covers proxy and network configuration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "reason": "Covers oh-my-opencode-slim plugin configuration, not core OpenCode permissions."
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "reason": "Covers plugin development and events, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "reason": "Covers provider authentication and setup, not provider.use policies."
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "reason": "Covers external reference configuration, not permission rules."
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "reason": "Covers AGENTS.md instruction files, not permission or policy configuration."
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "reason": "Covers SDK API usage, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "reason": "Covers HTTP server API endpoints, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "reason": "Covers conversation sharing, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "reason": "Covers skill discovery and skill-specific permissions, not general tool permissions."
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "reason": "Covers TUI theme configuration, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "reason": "Covers debugging and common issues, not permission configuration."
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "reason": "Covers TUI commands and configuration, not permission rules."
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "reason": "Covers web interface usage, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "reason": "Covers Windows/WSL setup, not permissions or policies."
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "reason": "Covers OpenCode Zen provider details, not permission or policy configuration."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "e0f7f3f0beb39188f246467f23db3c0e4bc96103ad0e232a70d3a0046dfe774b",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 14661,
+      "completionTokens": 391,
+      "totalTokens": 15052
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"opencode-permissions-and-policies\",\n  \"blocks\": [\n    \"S02B036\",\n    \"S02B037\",\n    \"S21B001\",\n    \"S21B002\",\n    \"S21B003\",\n    \"S21B004\",\n    \"S21B005\",\n    \"S21B006\",\n    \"S21B007\",\n    \"S21B009\",\n    \"S21B010\",\n    \"S21B011\",\n    \"S21B012\",\n    \"S21B013\",\n    \"S21B014\",\n    \"S21B015\",\n    \"S21B016\",\n    \"S21B017\",\n    \"S21B018\",\n    \"S21B019\",\n    \"S21B020\",\n    \"S21B021\",\n    \"S21B022\",\n    \"S21B023\",\n    \"S21B024\",\n    \"S21B025\",\n    \"S21B026\",\n    \"S21B027\",\n    \"S21B028\",\n    \"S21B029\",\n    \"S21B030\",\n    \"S21B031\",\n    \"S32B018\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/opencode/agents.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 151,
+        "endLine": 151,
+        "heading": "Tools (deprecated)",
+        "headingLevel": null,
+        "sliceSha256": "f9e231e5a84ba57b93802161abbac555e5139ffe8fcd153bf0dec294fcdf5d03",
+        "sliceBytes": 136,
+        "sliceRawSha256": "f9e231e5a84ba57b93802161abbac555e5139ffe8fcd153bf0dec294fcdf5d03",
+        "sliceRawBytes": 136,
+        "sliceRawStartByte": 4320,
+        "sliceRawEndByte": 4456,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "5f257265e7bded04d3bbc5bef643c349b107fe5658b46683653b17a3fdc49baa",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B036",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/agents",
+          "Configure",
+          "Tools (deprecated)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 1,
+        "source": "agent/opencode/agents.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 153,
+        "endLine": 153,
+        "heading": "Tools (deprecated)",
+        "headingLevel": null,
+        "sliceSha256": "3b1c9dd0078f6b91edc30255c5dd98f9dd1caeaecffa2a9ecfdf8917f5397380",
+        "sliceBytes": 280,
+        "sliceRawSha256": "3b1c9dd0078f6b91edc30255c5dd98f9dd1caeaecffa2a9ecfdf8917f5397380",
+        "sliceRawBytes": 280,
+        "sliceRawStartByte": 4458,
+        "sliceRawEndByte": 4738,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "5f257265e7bded04d3bbc5bef643c349b107fe5658b46683653b17a3fdc49baa",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B037",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/agents",
+          "Configure",
+          "Tools (deprecated)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 2,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 3,
+        "endLine": 3,
+        "heading": "Source: https://opencode.ai/docs/permissions",
+        "headingLevel": null,
+        "sliceSha256": "a5714336dd82c479fe9b39c9911cca2123705c0de4966d3d21766357cff77971",
+        "sliceBytes": 123,
+        "sliceRawSha256": "a5714336dd82c479fe9b39c9911cca2123705c0de4966d3d21766357cff77971",
+        "sliceRawBytes": 123,
+        "sliceRawStartByte": 48,
+        "sliceRawEndByte": 171,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B001",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 3,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "Source: https://opencode.ai/docs/permissions",
+        "headingLevel": null,
+        "sliceSha256": "8b106b3c63cd8df4a8184305b38c62550b527802844150aabb0cec1f200ef3cc",
+        "sliceBytes": 173,
+        "sliceRawSha256": "8b106b3c63cd8df4a8184305b38c62550b527802844150aabb0cec1f200ef3cc",
+        "sliceRawBytes": 173,
+        "sliceRawStartByte": 173,
+        "sliceRawEndByte": 346,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B002",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 4,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 10,
+        "endLine": 10,
+        "heading": "Auto mode",
+        "headingLevel": null,
+        "sliceSha256": "7e8e151d210c7bb880cc8a7819440d81fcfc2544ee23173c11cbd45fb5b4fe42",
+        "sliceBytes": 105,
+        "sliceRawSha256": "7e8e151d210c7bb880cc8a7819440d81fcfc2544ee23173c11cbd45fb5b4fe42",
+        "sliceRawBytes": 105,
+        "sliceRawStartByte": 363,
+        "sliceRawEndByte": 468,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B003",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Auto mode"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 5,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 12,
+        "endLine": 14,
+        "heading": "Auto mode",
+        "headingLevel": null,
+        "sliceSha256": "97027cedf097a2d34878b65ca8fa1d9102079b8eb355d3cdf7aa94f039793357",
+        "sliceBytes": 27,
+        "sliceRawSha256": "97027cedf097a2d34878b65ca8fa1d9102079b8eb355d3cdf7aa94f039793357",
+        "sliceRawBytes": 27,
+        "sliceRawStartByte": 470,
+        "sliceRawEndByte": 497,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B004",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Auto mode"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 6,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 16,
+        "endLine": 16,
+        "heading": "Auto mode",
+        "headingLevel": null,
+        "sliceSha256": "3415b9a97eb873f10b23349ae834b9d45b42794705ff5bf4f5e2007d4e9eff61",
+        "sliceBytes": 64,
+        "sliceRawSha256": "3415b9a97eb873f10b23349ae834b9d45b42794705ff5bf4f5e2007d4e9eff61",
+        "sliceRawBytes": 64,
+        "sliceRawStartByte": 499,
+        "sliceRawEndByte": 563,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B005",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Auto mode"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 7,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 18,
+        "endLine": 20,
+        "heading": "Auto mode",
+        "headingLevel": null,
+        "sliceSha256": "0406eaed34fc531ee96e668ebc7c8ba2dd708e183ee66727203b262b8291d665",
+        "sliceBytes": 54,
+        "sliceRawSha256": "0406eaed34fc531ee96e668ebc7c8ba2dd708e183ee66727203b262b8291d665",
+        "sliceRawBytes": 54,
+        "sliceRawStartByte": 565,
+        "sliceRawEndByte": 619,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B006",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Auto mode"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 8,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 22,
+        "endLine": 22,
+        "heading": "Auto mode",
+        "headingLevel": null,
+        "sliceSha256": "9bd7f4ce205edd6aa424941b0a98591f267e17c501f47a78207522d03460b529",
+        "sliceBytes": 114,
+        "sliceRawSha256": "9bd7f4ce205edd6aa424941b0a98591f267e17c501f47a78207522d03460b529",
+        "sliceRawBytes": 114,
+        "sliceRawStartByte": 621,
+        "sliceRawEndByte": 735,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B007",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Auto mode"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 9,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 29,
+        "endLine": 29,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "7c52716cd57f7dcf2b15776fce89763c4b4d500fbe83ac1fc693e82b0a6a49bb",
+        "sliceBytes": 95,
+        "sliceRawSha256": "7c52716cd57f7dcf2b15776fce89763c4b4d500fbe83ac1fc693e82b0a6a49bb",
+        "sliceRawBytes": 95,
+        "sliceRawStartByte": 1013,
+        "sliceRawEndByte": 1108,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B009",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 10,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 31,
+        "endLine": 48,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "74d09d20477ebc2af29750695f96fe44bf5f8e0d9935560bcbf7544223517716",
+        "sliceBytes": 332,
+        "sliceRawSha256": "74d09d20477ebc2af29750695f96fe44bf5f8e0d9935560bcbf7544223517716",
+        "sliceRawBytes": 332,
+        "sliceRawStartByte": 1110,
+        "sliceRawEndByte": 1442,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B010",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 11,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 50,
+        "endLine": 50,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "70c159137dbc2d9030d72c2d2b4130ba931ee4601a3f18f59096893c1dacb060",
+        "sliceBytes": 171,
+        "sliceRawSha256": "70c159137dbc2d9030d72c2d2b4130ba931ee4601a3f18f59096893c1dacb060",
+        "sliceRawBytes": 171,
+        "sliceRawStartByte": 1444,
+        "sliceRawEndByte": 1615,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B011",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 12,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 54,
+        "endLine": 54,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "2e2131a575a8888173b03781833aa4b6642e7a687631625f2f8a214f128185b0",
+        "sliceBytes": 49,
+        "sliceRawSha256": "2e2131a575a8888173b03781833aa4b6642e7a687631625f2f8a214f128185b0",
+        "sliceRawBytes": 49,
+        "sliceRawStartByte": 1632,
+        "sliceRawEndByte": 1681,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B012",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 13,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 56,
+        "endLine": 56,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "09ed68a504c9043270733d1c8a9ce9a39ef853505ccf798899a90ef2e2c4268c",
+        "sliceBytes": 43,
+        "sliceRawSha256": "09ed68a504c9043270733d1c8a9ce9a39ef853505ccf798899a90ef2e2c4268c",
+        "sliceRawBytes": 43,
+        "sliceRawStartByte": 1683,
+        "sliceRawEndByte": 1726,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B013",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 14,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 57,
+        "endLine": 57,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "ef7f39caeb9c5e52d0e45a0cb1795e57054388c40c90f841d421827342fa0ec1",
+        "sliceBytes": 35,
+        "sliceRawSha256": "ef7f39caeb9c5e52d0e45a0cb1795e57054388c40c90f841d421827342fa0ec1",
+        "sliceRawBytes": 35,
+        "sliceRawStartByte": 1727,
+        "sliceRawEndByte": 1762,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B014",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 15,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 58,
+        "endLine": 58,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "e5d7d6bd5aeaf78e7b60dcc76e42cca45e45b3d9a031ee626cd2a759fb29db0a",
+        "sliceBytes": 38,
+        "sliceRawSha256": "e5d7d6bd5aeaf78e7b60dcc76e42cca45e45b3d9a031ee626cd2a759fb29db0a",
+        "sliceRawBytes": 38,
+        "sliceRawStartByte": 1763,
+        "sliceRawEndByte": 1801,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B015",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 16,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 62,
+        "endLine": 62,
+        "heading": "Home Directory Expansion",
+        "headingLevel": null,
+        "sliceSha256": "3ccbbe43264a4b31be870a732f142d5bbb858c3568d8643cc4644f56bd2c593b",
+        "sliceBytes": 171,
+        "sliceRawSha256": "3ccbbe43264a4b31be870a732f142d5bbb858c3568d8643cc4644f56bd2c593b",
+        "sliceRawBytes": 171,
+        "sliceRawStartByte": 1833,
+        "sliceRawEndByte": 2004,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B016",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Home Directory Expansion"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 17,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 64,
+        "endLine": 64,
+        "heading": "Home Directory Expansion",
+        "headingLevel": null,
+        "sliceSha256": "06633e31bf53e5340a2151480051deab96f44ed19bad2ae077fd2e8810e1fecc",
+        "sliceBytes": 48,
+        "sliceRawSha256": "06633e31bf53e5340a2151480051deab96f44ed19bad2ae077fd2e8810e1fecc",
+        "sliceRawBytes": 48,
+        "sliceRawStartByte": 2006,
+        "sliceRawEndByte": 2054,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B017",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Home Directory Expansion"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 18,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 65,
+        "endLine": 65,
+        "heading": "Home Directory Expansion",
+        "headingLevel": null,
+        "sliceSha256": "5a0ebe05fceb83601d03c49e6543472a4f732a6375836f9cc498238c2fc3cf83",
+        "sliceBytes": 52,
+        "sliceRawSha256": "5a0ebe05fceb83601d03c49e6543472a4f732a6375836f9cc498238c2fc3cf83",
+        "sliceRawBytes": 52,
+        "sliceRawStartByte": 2055,
+        "sliceRawEndByte": 2107,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B018",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Home Directory Expansion"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 19,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 66,
+        "endLine": 66,
+        "heading": "Home Directory Expansion",
+        "headingLevel": null,
+        "sliceSha256": "a6f6a0316f309903a26b443fad256c7977c3fa48b949dbce283e6461577dcaa7",
+        "sliceBytes": 26,
+        "sliceRawSha256": "a6f6a0316f309903a26b443fad256c7977c3fa48b949dbce283e6461577dcaa7",
+        "sliceRawBytes": 26,
+        "sliceRawStartByte": 2108,
+        "sliceRawEndByte": 2134,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B019",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Home Directory Expansion"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 20,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 70,
+        "endLine": 70,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "a0d83515fe2646d23db6ca9397bf524c720474afd54721dc2948db5cea9076ae",
+        "sliceBytes": 243,
+        "sliceRawSha256": "a0d83515fe2646d23db6ca9397bf524c720474afd54721dc2948db5cea9076ae",
+        "sliceRawBytes": 243,
+        "sliceRawStartByte": 2162,
+        "sliceRawEndByte": 2405,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B020",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 21,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 72,
+        "endLine": 72,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "93f4afccfc5a6bdca2c3f4e9e4e97379286cbebd461f513d36b9780d7e0fd55e",
+        "sliceBytes": 220,
+        "sliceRawSha256": "93f4afccfc5a6bdca2c3f4e9e4e97379286cbebd461f513d36b9780d7e0fd55e",
+        "sliceRawBytes": 220,
+        "sliceRawStartByte": 2407,
+        "sliceRawEndByte": 2627,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B021",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 22,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 74,
+        "endLine": 74,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "266b43f2ec7bf537162b2af88ada888d4bc2f3eeb3adfc9c458e5b2225056f8d",
+        "sliceBytes": 75,
+        "sliceRawSha256": "266b43f2ec7bf537162b2af88ada888d4bc2f3eeb3adfc9c458e5b2225056f8d",
+        "sliceRawBytes": 75,
+        "sliceRawStartByte": 2629,
+        "sliceRawEndByte": 2704,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B022",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 23,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 76,
+        "endLine": 85,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "ec0e394d9530aa3c85b1e46e1552046043a26a91b8080df0ec66d20e63267df2",
+        "sliceBytes": 181,
+        "sliceRawSha256": "ec0e394d9530aa3c85b1e46e1552046043a26a91b8080df0ec66d20e63267df2",
+        "sliceRawBytes": 181,
+        "sliceRawStartByte": 2706,
+        "sliceRawEndByte": 2887,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B023",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 24,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 87,
+        "endLine": 87,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "0a8159502fb2b1b9989a570380c4f48eb717f7acd5d8b4849e3d777707d69c6c",
+        "sliceBytes": 319,
+        "sliceRawSha256": "0a8159502fb2b1b9989a570380c4f48eb717f7acd5d8b4849e3d777707d69c6c",
+        "sliceRawBytes": 319,
+        "sliceRawStartByte": 2889,
+        "sliceRawEndByte": 3208,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B024",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 25,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 89,
+        "endLine": 101,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "133a2caaff1401055a05987efdbce2b3dc7ef12aadc32fec247dec26cdab1232",
+        "sliceBytes": 241,
+        "sliceRawSha256": "133a2caaff1401055a05987efdbce2b3dc7ef12aadc32fec247dec26cdab1232",
+        "sliceRawBytes": 241,
+        "sliceRawStartByte": 3210,
+        "sliceRawEndByte": 3451,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B025",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 26,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 103,
+        "endLine": 103,
+        "heading": "External Directories",
+        "headingLevel": null,
+        "sliceSha256": "f59662c67ecb708fd59cea160dd832710890656388cbe477b5373e9baba75ded",
+        "sliceBytes": 123,
+        "sliceRawSha256": "f59662c67ecb708fd59cea160dd832710890656388cbe477b5373e9baba75ded",
+        "sliceRawBytes": 123,
+        "sliceRawStartByte": 3453,
+        "sliceRawEndByte": 3576,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B026",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "External Directories"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 27,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 108,
+        "endLine": 108,
+        "heading": "Defaults",
+        "headingLevel": null,
+        "sliceSha256": "efb7aafbd071a8139377452338ed54445dd7d588c3528f1ce5ac92130791e233",
+        "sliceBytes": 74,
+        "sliceRawSha256": "efb7aafbd071a8139377452338ed54445dd7d588c3528f1ce5ac92130791e233",
+        "sliceRawBytes": 74,
+        "sliceRawStartByte": 3592,
+        "sliceRawEndByte": 3666,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B027",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Defaults"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 28,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 110,
+        "endLine": 110,
+        "heading": "Defaults",
+        "headingLevel": null,
+        "sliceSha256": "e5e206789d9246f93c702e8323d35050531ee5fb83cd0fc27cf65dc42e73dd95",
+        "sliceBytes": 40,
+        "sliceRawSha256": "e5e206789d9246f93c702e8323d35050531ee5fb83cd0fc27cf65dc42e73dd95",
+        "sliceRawBytes": 40,
+        "sliceRawStartByte": 3668,
+        "sliceRawEndByte": 3708,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B028",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Defaults"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 29,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 111,
+        "endLine": 111,
+        "heading": "Defaults",
+        "headingLevel": null,
+        "sliceSha256": "38ce99acac3161106e827b9d6bcf8ea7a0fa5f23256e565dcebdaead0441ecff",
+        "sliceBytes": 58,
+        "sliceRawSha256": "38ce99acac3161106e827b9d6bcf8ea7a0fa5f23256e565dcebdaead0441ecff",
+        "sliceRawBytes": 58,
+        "sliceRawStartByte": 3709,
+        "sliceRawEndByte": 3767,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B029",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Defaults"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 30,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 112,
+        "endLine": 112,
+        "heading": "Defaults",
+        "headingLevel": null,
+        "sliceSha256": "0aa345a01dcb3bac920f753c461ec204239d00be2964a6108bfa0b2393851ac0",
+        "sliceBytes": 62,
+        "sliceRawSha256": "0aa345a01dcb3bac920f753c461ec204239d00be2964a6108bfa0b2393851ac0",
+        "sliceRawBytes": 62,
+        "sliceRawStartByte": 3768,
+        "sliceRawEndByte": 3830,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B030",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Defaults"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 31,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 114,
+        "endLine": 125,
+        "heading": "Defaults",
+        "headingLevel": null,
+        "sliceSha256": "2fd9833abda860f94a155f27d13fe301addca82280d400278039d19cc1410123",
+        "sliceBytes": 178,
+        "sliceRawSha256": "2fd9833abda860f94a155f27d13fe301addca82280d400278039d19cc1410123",
+        "sliceRawBytes": 178,
+        "sliceRawStartByte": 3832,
+        "sliceRawEndByte": 4010,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B031",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Defaults"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 32,
+        "source": "agent/opencode/tools.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 80,
+        "endLine": 82,
+        "heading": "apply_patch",
+        "headingLevel": null,
+        "sliceSha256": "30906ce7febfc2a73aba5576d7bd2b3b0c7a467baf5f4d458ae66a59d19e0f05",
+        "sliceBytes": 144,
+        "sliceRawSha256": "30906ce7febfc2a73aba5576d7bd2b3b0c7a467baf5f4d458ae66a59d19e0f05",
+        "sliceRawBytes": 144,
+        "sliceRawStartByte": 2105,
+        "sliceRawEndByte": 2249,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "93959914fc41464a4f3b528e475fd8c509a0e6040a0182ea4610dd89d8e590f7",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S32B018",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/tools",
+          "Built-in",
+          "apply_patch"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/opencode/acp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/config.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/policies.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B004",
+      "S01B005",
+      "S01B006",
+      "S01B007",
+      "S01B008",
+      "S01B009",
+      "S01B010",
+      "S01B011",
+      "S01B012",
+      "S02B001",
+      "S02B002",
+      "S02B003",
+      "S02B004",
+      "S02B005",
+      "S02B006",
+      "S02B036",
+      "S02B037",
+      "S02B038",
+      "S02B039",
+      "S02B040",
+      "S02B041",
+      "S02B042",
+      "S02B043",
+      "S03B001",
+      "S03B002",
+      "S03B003",
+      "S03B004",
+      "S04B001",
+      "S04B002",
+      "S04B003",
+      "S04B004",
+      "S05B001",
+      "S05B002",
+      "S05B003",
+      "S05B004",
+      "S05B005",
+      "S05B006",
+      "S05B007",
+      "S05B008",
+      "S05B009",
+      "S05B010",
+      "S05B011",
+      "S05B012",
+      "S05B013",
+      "S05B014",
+      "S05B015",
+      "S05B016",
+      "S05B017",
+      "S05B018",
+      "S05B019",
+      "S06B001",
+      "S06B002",
+      "S06B003",
+      "S06B004",
+      "S06B005",
+      "S06B006",
+      "S06B007",
+      "S06B008",
+      "S06B009",
+      "S06B010",
+      "S06B011",
+      "S07B001",
+      "S07B002",
+      "S07B003",
+      "S08B001",
+      "S08B002",
+      "S08B003",
+      "S08B004",
+      "S08B005",
+      "S08B006",
+      "S08B007",
+      "S08B008",
+      "S08B009",
+      "S09B001",
+      "S10B001",
+      "S11B001",
+      "S11B002",
+      "S11B003",
+      "S11B004",
+      "S11B005",
+      "S12B001",
+      "S12B002",
+      "S12B003",
+      "S13B001",
+      "S14B001",
+      "S14B002",
+      "S14B003",
+      "S15B001",
+      "S15B002",
+      "S15B003",
+      "S15B004",
+      "S15B005",
+      "S16B001",
+      "S17B001",
+      "S17B002",
+      "S18B001",
+      "S19B001",
+      "S19B002",
+      "S19B003",
+      "S19B004",
+      "S19B005",
+      "S20B001",
+      "S20B002",
+      "S21B001",
+      "S21B002",
+      "S21B003",
+      "S21B004",
+      "S21B005",
+      "S21B006",
+      "S21B007",
+      "S21B008",
+      "S21B009",
+      "S21B010",
+      "S21B011",
+      "S21B012",
+      "S21B013",
+      "S21B014",
+      "S21B015",
+      "S21B016",
+      "S21B017",
+      "S21B018",
+      "S21B019",
+      "S21B020",
+      "S21B021",
+      "S21B022",
+      "S21B023",
+      "S21B024",
+      "S21B025",
+      "S21B026",
+      "S21B027",
+      "S21B028",
+      "S21B029",
+      "S21B030",
+      "S21B031",
+      "S21B032",
+      "S21B033",
+      "S21B034",
+      "S21B035",
+      "S21B036",
+      "S21B037",
+      "S22B001",
+      "S22B002",
+      "S22B003",
+      "S22B004",
+      "S22B005",
+      "S22B006",
+      "S22B007",
+      "S22B008",
+      "S23B001",
+      "S23B002",
+      "S23B006",
+      "S23B007",
+      "S23B008",
+      "S23B009",
+      "S23B010",
+      "S24B001",
+      "S24B002",
+      "S24B003",
+      "S24B004",
+      "S24B005",
+      "S24B006",
+      "S24B007",
+      "S24B008",
+      "S24B009",
+      "S24B010",
+      "S24B011",
+      "S24B012",
+      "S24B013",
+      "S25B001",
+      "S25B002",
+      "S25B003",
+      "S26B001",
+      "S27B001",
+      "S27B002",
+      "S28B001",
+      "S28B002",
+      "S28B003",
+      "S28B004",
+      "S28B005",
+      "S29B001",
+      "S29B002",
+      "S30B001",
+      "S31B001",
+      "S31B002",
+      "S32B001",
+      "S32B002",
+      "S32B013",
+      "S32B014",
+      "S32B015",
+      "S32B016",
+      "S32B017",
+      "S32B018",
+      "S33B001",
+      "S34B001",
+      "S34B002",
+      "S34B003",
+      "S34B004",
+      "S34B005",
+      "S34B006",
+      "S34B007",
+      "S35B001",
+      "S35B002",
+      "S36B001",
+      "S36B002",
+      "S37B001",
+      "S37B002"
+    ],
+    "count": 209,
+    "sha256": "5ade8a6fdccc26ad4de24fc4d0ecb3308468a7f808ba115a51385f73e4c99f5d",
+    "preambleCount": 137,
+    "fineContainedCount": 72,
+    "perSource": [
+      {
+        "source": "agent/opencode/acp.md",
+        "count": 12
+      },
+      {
+        "source": "agent/opencode/agents.md",
+        "count": 14
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "count": 4
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "count": 4
+      },
+      {
+        "source": "agent/opencode/config.md",
+        "count": 19
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "count": 11
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "count": 9
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/permissions.md",
+        "count": 37
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "count": 8
+      },
+      {
+        "source": "agent/opencode/policies.md",
+        "count": 7
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "count": 13
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/tools.md",
+        "count": 8
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "count": 7
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S21B002",
+      "S21B007",
+      "S21B011",
+      "S21B020",
+      "S21B024",
+      "S21B025",
+      "S21B026",
+      "S21B030",
+      "S21B031",
+      "S32B018"
+    ],
+    "count": 10,
+    "denominator": 10
+  },
+  "groupedBlockOrder": [
+    "S02B036",
+    "S02B037",
+    "S21B001",
+    "S21B002",
+    "S21B003",
+    "S21B004",
+    "S21B005",
+    "S21B006",
+    "S21B007",
+    "S21B009",
+    "S21B010",
+    "S21B011",
+    "S21B012",
+    "S21B013",
+    "S21B014",
+    "S21B015",
+    "S21B016",
+    "S21B017",
+    "S21B018",
+    "S21B019",
+    "S21B020",
+    "S21B021",
+    "S21B022",
+    "S21B023",
+    "S21B024",
+    "S21B025",
+    "S21B026",
+    "S21B027",
+    "S21B028",
+    "S21B029",
+    "S21B030",
+    "S21B031",
+    "S32B018"
+  ]
+}

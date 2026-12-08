@@ -1,0 +1,21 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "magic-context-memory-categories-history",
+      "title": "Magic Context 记忆分类与变更历史",
+      "user_question_or_scope": "结合带日期的记录，核对记忆分类写入、分类打分与 ctx_memory 改类缺陷及其后续；不把历史状态当现状。",
+      "global_category": "memory",
+      "primary_source_slugs": [
+        "agent/magic-context/classify-memories-status.md",
+        "backend/magic-context/upstream-contribution-process.md",
+        "infra/magic-context/concepts/dreamer.md",
+        "infra/magic-context/concepts/memory.md",
+        "infra/magic-context/reference/tools.md",
+        "plugin/magic-context/context-db-archive-onboarding-verify.md",
+        "plugin/magic-context/ctx-memory-update-category-upstream.md",
+        "plugin/magic-context/memory-mess-diagnosis.md",
+        "plugin/magic-context/six-category-prompt-locations.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T021910Z",
+  "queryId": "q02",
+  "topicId": "opencode-permissions-and-policies",
+  "status": "error",
+  "error": "[wiki-recall] fine omission coverage: omitted 4 lists agent/opencode/config.md, which a slice also selects; omitted 20 lists agent/opencode/permissions.md, which a slice also selects",
+  "startedAt": "2026-11-25T02:19:10.330Z",
+  "finishedAt": "2026-11-25T02:20:11.326Z",
+  "q01RunId": "20261125T021655Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "157b4598e9c867389549196183b9cbc44db1718e3fbf10d70b009f8b4b56cba2",
+    "queries.json": "17f061f74324ac67157dcdf6c16a03b452ef8bc9b5a6148424ca6282caa9df05",
+    "source-manifest.json": "f1c6104cfa4e4908848fc81e2821f4a5f065c706fbe5b29e3a9813c911b959a8",
+    "gold-blocks.json": "d4422490dbd2f84418c2cc1e54ef7332f26bf556db3368a700ddc3ef2c2d42aa",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "e275239ba1064ab4af264d7495d9178635359802bef297109e8b871a45aaf3be",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] fine omission coverage: omitted 4 lists agent/opencode/config.md, which a slice also selects; omitted 20 lists agent/opencode/permissions.md, which a slice also selects",
+    "httpStatus": 200,
+    "responseSha256": "fcceb693f48e9f0b37abc7a5e33ae636b2ad5f831b18bf035d95bd0e722ef6a8",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 52737,
+      "completionTokens": 1842,
+      "totalTokens": 54579
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"opencode-permissions-and-policies\",\n  \"slices\": [\n    {\n      \"source\": \"agent/opencode/config.md\",\n      \"start_heading\": \"Locations\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how global and project configuration files are merged together rather than replaced, with later configs overriding conflicting keys.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/policies.md\",\n      \"start_heading\": \"Rule Order\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details policy rule ordering, wildcard usage, default behavior when no policy matches, and the precedence of global policies over project policies.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/policies.md\",\n      \"start_heading\": \"Available Policies\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Defines the available policy actions and explicitly distinguishes policies from permissions.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"start_heading\": \"Granular Rules (Object Syntax)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the permission object syntax, wildcard matching, and rule evaluation order for tool permissions.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/opencode/acp.md\",\n      \"reason\": \"Covers Agent Client Protocol integration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/agents.md\",\n      \"reason\": \"Covers agent configuration and deprecated tools, not the specific policy vs permission distinction or global/project merge logic requested.\"\n    },\n    {\n      \"source\": \"agent/opencode/cli.md\",\n      \"reason\": \"Covers CLI commands and flags, unrelated to config merging or policy precedence.\"\n    },\n    {\n      \"source\": \"agent/opencode/commands.md\",\n      \"reason\": \"Covers custom command configuration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/config.md\",\n      \"reason\": \"Other sections cover unrelated config options like server, tools, agents, and experimental flags.\"\n    },\n    {\n      \"source\": \"agent/opencode/custom-tools.md\",\n      \"reason\": \"Covers creating custom tools, unrelated to permission/policy merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/ecosystem.md\",\n      \"reason\": \"Lists community projects, unrelated to technical configuration.\"\n    },\n    {\n      \"source\": \"agent/opencode/enterprise.md\",\n      \"reason\": \"Covers enterprise deployment and data handling, not config merging or policy precedence.\"\n    },\n    {\n      \"source\": \"agent/opencode/formatters.md\",\n      \"reason\": \"Covers code formatter configuration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/github.md\",\n      \"reason\": \"Covers GitHub integration, unrelated to local config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/gitlab.md\",\n      \"reason\": \"Covers GitLab integration, unrelated to local config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/go.md\",\n      \"reason\": \"Covers OpenCode Go subscription details, unrelated to config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/ide.md\",\n      \"reason\": \"Covers IDE integration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/intro.md\",\n      \"reason\": \"Covers installation and basic usage, unrelated to advanced config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/keybinds.md\",\n      \"reason\": \"Covers TUI keybindings, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/lsp.md\",\n      \"reason\": \"Covers LSP configuration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/mcp-servers.md\",\n      \"reason\": \"Covers MCP server configuration, unrelated to provider policies or global/project config merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/models.md\",\n      \"reason\": \"Covers model selection and variants, unrelated to policies or permissions.\"\n    },\n    {\n      \"source\": \"agent/opencode/network.md\",\n      \"reason\": \"Covers network proxy settings, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/oh-my-opencode-slim/skill.md\",\n      \"reason\": \"Covers a specific plugin configuration, not core OpenCode permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/permissions.md\",\n      \"reason\": \"Other sections cover auto mode, defaults, and agent-specific overrides, which are less central to the specific global/project policy conflict question than the selected sections.\"\n    },\n    {\n      \"source\": \"agent/opencode/plugins.md\",\n      \"reason\": \"Covers plugin development, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/providers.md\",\n      \"reason\": \"Covers provider authentication and setup, not the policy mechanism or config merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/references.md\",\n      \"reason\": \"Covers external directory references, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/rules.md\",\n      \"reason\": \"Covers AGENTS.md rules, unrelated to experimental policies or permission config merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/sdk.md\",\n      \"reason\": \"Covers SDK usage, unrelated to config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/server.md\",\n      \"reason\": \"Covers server API endpoints, unrelated to config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/share.md\",\n      \"reason\": \"Covers session sharing, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/skills.md\",\n      \"reason\": \"Covers agent skills, unrelated to provider policies or global config merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/themes.md\",\n      \"reason\": \"Covers UI themes, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/tools.md\",\n      \"reason\": \"Covers built-in tools, unrelated to the specific policy vs permission distinction or config merging.\"\n    },\n    {\n      \"source\": \"agent/opencode/troubleshooting.md\",\n      \"reason\": \"Covers troubleshooting, unrelated to config merging or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/tui.md\",\n      \"reason\": \"Covers TUI commands and configuration, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/web.md\",\n      \"reason\": \"Covers web interface usage, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/windows-wsl.md\",\n      \"reason\": \"Covers Windows WSL setup, unrelated to permissions or policies.\"\n    },\n    {\n      \"source\": \"agent/opencode/zen.md\",\n      \"reason\": \"Covers OpenCode Zen provider details, unrelated to config merging or policies.\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

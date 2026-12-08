@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "tokens": 1128,
+  "source": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/numbered-20261125T165927Z-aab91237/records/crw01-20261125T165927Z-aab91237/grouped.md",
+  "bytes": 3128,
+  "sha256": "51fa2f1bb0be898b95d2afe69f0860d13b7a57da29d877981157a880a73dc7a1",
+  "finishedAt": "2026-11-25T17:05:28.477Z"
+}

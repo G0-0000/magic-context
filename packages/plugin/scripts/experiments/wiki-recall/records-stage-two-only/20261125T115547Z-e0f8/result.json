@@ -1,0 +1,84 @@
+{
+  "id": "20261125T115547Z-e0f8",
+  "status": "resolved",
+  "attempts": 1,
+  "baseline": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records/20261125T105508Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "preflight": {
+    "inputDigests": {
+      "topic.json": "20ab7488dbae1f4461a3dcf655357639bb17ed3598475a27d361416a4c6d7566",
+      "queries.json": "2ceb638a596f3cececf43d96343f2e4f045612c402f10f3a49a78e9c294f76a2",
+      "source-manifest.json": "9a5e90eda0e419175660b2e8f77dad01dbf12ce9fafd2a6d076651ae9d32a6e1",
+      "gold-blocks.json": "1ca82e266c8af3c1343ef39881e45ed3e595516c8da1a999f731b810d400ec24",
+      "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+      "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+    },
+    "blockMapSha256": "ee838dcc811e1ae79fdecf88988515eabd237c4a38c6cb785f2f52f841d0eeb6",
+    "candidateCount": 84,
+    "candidateOrderSha256": "e06d0f6ca2675b3b46f85e7f16cb653696cd5e8d25d2a6ac4f115e5a3f72977a",
+    "originalRequestBytes": 18760,
+    "originalRequestSha256": "ef81105afa8a5a6391fccbe0043c74bc6f56a255705fbcbcd3465c5114acee68",
+    "systemOnlyChanged": true
+  },
+  "reply": {
+    "model": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 5319,
+      "completionTokens": 119,
+      "totalTokens": 5438
+    }
+  },
+  "selectedCount": 8,
+  "selectedIds": [
+    "S03B007",
+    "S03B008",
+    "S03B009",
+    "S03B010",
+    "S03B011",
+    "S03B012",
+    "S05B002",
+    "S16B006"
+  ],
+  "gold": {
+    "ids": [
+      "S03B002",
+      "S03B007",
+      "S03B008",
+      "S03B009",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S05B002",
+      "S16B006"
+    ],
+    "accessible": [
+      "S03B002",
+      "S03B007",
+      "S03B008",
+      "S03B009",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S05B002",
+      "S16B006"
+    ],
+    "hits": [
+      "S03B007",
+      "S03B008",
+      "S03B009",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S05B002",
+      "S16B006"
+    ]
+  },
+  "groupedFullTokens": 539,
+  "tokenError": null,
+  "baselineFineFullTokens": 1429,
+  "baselineGroupedFullTokens": 650
+}

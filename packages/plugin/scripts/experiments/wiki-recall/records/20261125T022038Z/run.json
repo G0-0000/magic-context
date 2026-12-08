@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T022038Z",
+  "queryId": "q01",
+  "topicId": "kimi-cli-migration-and-unattended-safety",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T02:20:38.323Z",
+  "finishedAt": "2026-11-25T02:21:43.886Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "20ab7488dbae1f4461a3dcf655357639bb17ed3598475a27d361416a4c6d7566",
+    "queries.json": "2ceb638a596f3cececf43d96343f2e4f045612c402f10f3a49a78e9c294f76a2",
+    "source-manifest.json": "9a5e90eda0e419175660b2e8f77dad01dbf12ce9fafd2a6d076651ae9d32a6e1",
+    "gold-blocks.json": "1ca82e266c8af3c1343ef39881e45ed3e595516c8da1a999f731b810d400ec24",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "ee838dcc811e1ae79fdecf88988515eabd237c4a38c6cb785f2f52f841d0eeb6",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "8118c931b69c9bcfac74cc82d11445ccbf6222e3f665f15a13603dc00ba317b6",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 30187,
+      "completionTokens": 1704,
+      "totalTokens": 31891
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"kimi-cli-migration-and-unattended-safety\",\n  \"slices\": [\n    {\n      \"source\": \"agent/kimi/02-cli-migration.md\",\n      \"start_heading\": \"如何迁移\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"说明如何启动从旧版 kimi-cli 到新版 Kimi Code CLI 的迁移过程。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/02-cli-migration.md\",\n      \"start_heading\": \"迁移会发生什么\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"明确迁移过程中哪些数据和授权会被迁移、哪些不会，以及旧数据是否保留。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/04-cli-sessions.md\",\n      \"start_heading\": \"启动与恢复\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"说明迁移后的会话存储位置及恢复方式。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/15-cli-mcp.md\",\n      \"start_heading\": \"配置\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"解释 MCP 配置的用户级和项目级覆盖规则。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/11-cli-kimi-command.md\",\n      \"start_heading\": \"非交互执行（`-p`）\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"阐述非交互执行模式下的参数行为及安全边界（如权限策略）。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/kimi/00-kimi-code-overview.md\",\n      \"reason\": \"提供产品概览，未包含具体的迁移步骤、会话存储细节或非交互安全边界。\"\n    },\n    {\n      \"source\": \"agent/kimi/01-cli-getting-started.md\",\n      \"reason\": \"主要介绍安装和首次启动，未详细覆盖旧版迁移的具体数据保留策略及非交互安全细节。\"\n    },\n    {\n      \"source\": \"agent/kimi/03-cli-ides.md\",\n      \"reason\": \"专注于 IDE 集成，与 CLI 迁移及非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/05-cli-interaction.md\",\n      \"reason\": \"描述交互式 TUI 的操作，非交互模式的安全边界在 kimi-command 参考中更准确。\"\n    },\n    {\n      \"source\": \"agent/kimi/06-cli-providers.md\",\n      \"reason\": \"关于供应商配置，不涉及迁移或会话存储。\"\n    },\n    {\n      \"source\": \"agent/kimi/07-cli-config-files.md\",\n      \"reason\": \"通用配置文件说明，未专门针对迁移后的会话或 MCP 覆盖优先级进行对比说明。\"\n    },\n    {\n      \"source\": \"agent/kimi/08-cli-env-vars.md\",\n      \"reason\": \"环境变量参考，未直接回答迁移数据保留或非交互安全边界问题。\"\n    },\n    {\n      \"source\": \"agent/kimi/09-cli-overrides.md\",\n      \"reason\": \"配置覆盖优先级，虽相关但不如 MCP 配置章节直接回答用户/项目级覆盖问题。\"\n    },\n    {\n      \"source\": \"agent/kimi/10-cli-data-locations.md\",\n      \"reason\": \"数据路径参考，会话存储位置已在 sessions 文档中更具体地结合迁移上下文说明。\"\n    },\n    {\n      \"source\": \"agent/kimi/12-cli-slash-commands.md\",\n      \"reason\": \"斜杠命令参考，未涉及迁移或非交互执行的核心安全逻辑。\"\n    },\n    {\n      \"source\": \"agent/kimi/13-cli-keyboard.md\",\n      \"reason\": \"快捷键参考，与主题无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/14-cli-tools.md\",\n      \"reason\": \"内置工具参考，未专门讨论非交互模式下的权限处理细节。\"\n    },\n    {\n      \"source\": \"agent/kimi/16-cli-skills.md\",\n      \"reason\": \"Skills 配置，与迁移和非交互安全无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/17-cli-agents.md\",\n      \"reason\": \"Agent 配置，与迁移和非交互安全无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/18-cli-hooks.md\",\n      \"reason\": \"Hooks 配置，虽涉及安全拦截，但非交互模式的基础权限策略在 kimi-command 中定义。\"\n    },\n    {\n      \"source\": \"agent/kimi/19-cli-plugins.md\",\n      \"reason\": \"插件管理，与主题无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/20-cli-use-cases.md\",\n      \"reason\": \"使用案例，未提供具体的技术实现细节。\"\n    },\n    {\n      \"source\": \"agent/kimi/21-cli-goals.md\",\n      \"reason\": \"目标模式，与迁移和非交互基础安全无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/22-cli-themes.md\",\n      \"reason\": \"主题配置，与主题无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/23-cli-kimi-acp.md\",\n      \"reason\": \"ACP 协议参考，与 CLI 迁移和非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/24-kimi-code-models.md\",\n      \"reason\": \"模型配置，与迁移和非交互安全无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/25-kimi-code-membership.md\",\n      \"reason\": \"会员权益，与主题无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/26-kimi-code-faq.md\",\n      \"reason\": \"常见问题，未包含详细的迁移或安全边界技术说明。\"\n    },\n    {\n      \"source\": \"agent/kimi/27-kimi-code-error-reference.md\",\n      \"reason\": \"错误参考，与主题无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/28-third-party-claude-code.md\",\n      \"reason\": \"第三方工具接入，与 Kimi CLI 迁移无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/29-vscode-getting-started.md\",\n      \"reason\": \"VS Code 插件，与 CLI 迁移无关。\"\n    }\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": "如何迁移",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "说明如何启动从旧版 kimi-cli 到新版 Kimi Code CLI 的迁移过程。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 14,
+        "endLine": 23,
+        "heading": "如何迁移",
+        "headingLevel": 2,
+        "sliceSha256": "54a342a44efd331dcfffed87b7410b403c711586690e8aeceb6ec5267821fa98",
+        "sliceBytes": 263,
+        "sliceRawSha256": "54a342a44efd331dcfffed87b7410b403c711586690e8aeceb6ec5267821fa98",
+        "sliceRawBytes": 263,
+        "sliceRawStartByte": 440,
+        "sliceRawEndByte": 703,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": "迁移会发生什么",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "明确迁移过程中哪些数据和授权会被迁移、哪些不会，以及旧数据是否保留。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 24,
+        "endLine": 31,
+        "heading": "迁移会发生什么",
+        "headingLevel": 2,
+        "sliceSha256": "69ade8ece670eb835ae71b8ed1868b4ed988a7b33ef118be51b6d042056bac54",
+        "sliceBytes": 417,
+        "sliceRawSha256": "69ade8ece670eb835ae71b8ed1868b4ed988a7b33ef118be51b6d042056bac54",
+        "sliceRawBytes": 417,
+        "sliceRawStartByte": 704,
+        "sliceRawEndByte": 1121,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 2,
+        "source": "agent/kimi/04-cli-sessions.md",
+        "start_heading": "启动与恢复",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "说明迁移后的会话存储位置及恢复方式。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 27,
+        "endLine": 37,
+        "heading": "启动与恢复",
+        "headingLevel": 2,
+        "sliceSha256": "6d6b834a70aa46e6566dd5cd8df145d6a2b3ec2bdef11fef570a64c409926e74",
+        "sliceBytes": 238,
+        "sliceRawSha256": "6d6b834a70aa46e6566dd5cd8df145d6a2b3ec2bdef11fef570a64c409926e74",
+        "sliceRawBytes": 238,
+        "sliceRawStartByte": 787,
+        "sliceRawEndByte": 1025,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "bd8bde29998ff3961f2920d19f333f0311e0e06f20f0b9616cb7653a280e4b37",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 3,
+        "source": "agent/kimi/15-cli-mcp.md",
+        "start_heading": "配置",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "解释 MCP 配置的用户级和项目级覆盖规则。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 13,
+        "endLine": 49,
+        "heading": "配置",
+        "headingLevel": 2,
+        "sliceSha256": "ba0acbeffa886a547d908cccd4de04546264493c972174051deebede861e7570",
+        "sliceBytes": 1243,
+        "sliceRawSha256": "ba0acbeffa886a547d908cccd4de04546264493c972174051deebede861e7570",
+        "sliceRawBytes": 1243,
+        "sliceRawStartByte": 422,
+        "sliceRawEndByte": 1665,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "0ad10e8c1d1b1a2213ad80e00e2d736e5504582413e4a53f93f59c9b7e5cbce7",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 4,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": "非交互执行（`-p`）",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "阐述非交互执行模式下的参数行为及安全边界（如权限策略）。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "q01"
+        ],
+        "startLine": 52,
+        "endLine": 63,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": 2,
+        "sliceSha256": "631e48c2cd0728f06ab328d66a6e617f99d17439786411fc133b6c259a5f125c",
+        "sliceBytes": 538,
+        "sliceRawSha256": "631e48c2cd0728f06ab328d66a6e617f99d17439786411fc133b6c259a5f125c",
+        "sliceRawBytes": 538,
+        "sliceRawStartByte": 1741,
+        "sliceRawEndByte": 2279,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "reason": "提供产品概览，未包含具体的迁移步骤、会话存储细节或非交互安全边界。"
+      },
+      {
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "reason": "主要介绍安装和首次启动，未详细覆盖旧版迁移的具体数据保留策略及非交互安全细节。"
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "reason": "专注于 IDE 集成，与 CLI 迁移及非交互执行无关。"
+      },
+      {
+        "source": "agent/kimi/05-cli-interaction.md",
+        "reason": "描述交互式 TUI 的操作，非交互模式的安全边界在 kimi-command 参考中更准确。"
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "reason": "关于供应商配置，不涉及迁移或会话存储。"
+      },
+      {
+        "source": "agent/kimi/07-cli-config-files.md",
+        "reason": "通用配置文件说明，未专门针对迁移后的会话或 MCP 覆盖优先级进行对比说明。"
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "reason": "环境变量参考，未直接回答迁移数据保留或非交互安全边界问题。"
+      },
+      {
+        "source": "agent/kimi/09-cli-overrides.md",
+        "reason": "配置覆盖优先级，虽相关但不如 MCP 配置章节直接回答用户/项目级覆盖问题。"
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "reason": "数据路径参考，会话存储位置已在 sessions 文档中更具体地结合迁移上下文说明。"
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "reason": "斜杠命令参考，未涉及迁移或非交互执行的核心安全逻辑。"
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "reason": "快捷键参考，与主题无关。"
+      },
+      {
+        "source": "agent/kimi/14-cli-tools.md",
+        "reason": "内置工具参考，未专门讨论非交互模式下的权限处理细节。"
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "reason": "Skills 配置，与迁移和非交互安全无关。"
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "reason": "Agent 配置，与迁移和非交互安全无关。"
+      },
+      {
+        "source": "agent/kimi/18-cli-hooks.md",
+        "reason": "Hooks 配置，虽涉及安全拦截，但非交互模式的基础权限策略在 kimi-command 中定义。"
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "reason": "插件管理，与主题无关。"
+      },
+      {
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "reason": "使用案例，未提供具体的技术实现细节。"
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "reason": "目标模式，与迁移和非交互基础安全无关。"
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "reason": "主题配置，与主题无关。"
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "reason": "ACP 协议参考，与 CLI 迁移和非交互执行无关。"
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "reason": "模型配置，与迁移和非交互安全无关。"
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "reason": "会员权益，与主题无关。"
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "reason": "常见问题，未包含详细的迁移或安全边界技术说明。"
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "reason": "错误参考，与主题无关。"
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "reason": "第三方工具接入，与 Kimi CLI 迁移无关。"
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "reason": "VS Code 插件，与 CLI 迁移无关。"
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "beca543a51603baaea3f82d22ab55a0af529bcc7c4a09122f8a3232de8af5464",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 4809,
+      "completionTokens": 141,
+      "totalTokens": 4950
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"kimi-cli-migration-and-unattended-safety\",\n  \"blocks\": [\n    \"S03B002\",\n    \"S03B007\",\n    \"S03B008\",\n    \"S03B009\",\n    \"S03B010\",\n    \"S03B011\",\n    \"S03B012\",\n    \"S05B002\",\n    \"S16B006\",\n    \"S12B010\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "从 kimi-cli 迁移",
+        "headingLevel": null,
+        "sliceSha256": "e13f1156e8e8d7fc254fad7ac512a04570c9933ef5005eb50f07cbcfd31cb046",
+        "sliceBytes": 114,
+        "sliceRawSha256": "e13f1156e8e8d7fc254fad7ac512a04570c9933ef5005eb50f07cbcfd31cb046",
+        "sliceRawBytes": 114,
+        "sliceRawStartByte": 100,
+        "sliceRawEndByte": 214,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B002",
+        "headingPath": [
+          "从 kimi-cli 迁移"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 1,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 16,
+        "endLine": 16,
+        "heading": "如何迁移",
+        "headingLevel": null,
+        "sliceSha256": "61f1e80065b0f17c6422ccf88d66023e299c2d8754b11be916ce45db901ba95e",
+        "sliceBytes": 137,
+        "sliceRawSha256": "61f1e80065b0f17c6422ccf88d66023e299c2d8754b11be916ce45db901ba95e",
+        "sliceRawBytes": 137,
+        "sliceRawStartByte": 457,
+        "sliceRawEndByte": 594,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B007",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "如何迁移"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 2,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 18,
+        "endLine": 20,
+        "heading": "如何迁移",
+        "headingLevel": null,
+        "sliceSha256": "1ac2e0429202d8af899452cdcecffdcb752b573a543a9bd6a060b3ed62a3eed1",
+        "sliceBytes": 22,
+        "sliceRawSha256": "1ac2e0429202d8af899452cdcecffdcb752b573a543a9bd6a060b3ed62a3eed1",
+        "sliceRawBytes": 22,
+        "sliceRawStartByte": 596,
+        "sliceRawEndByte": 618,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B008",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "如何迁移"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 3,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 22,
+        "endLine": 22,
+        "heading": "如何迁移",
+        "headingLevel": null,
+        "sliceSha256": "a4a0bf60375c48ebeb33661e7e08bb8a9f2cd11574cf83d32c8d165c4e619734",
+        "sliceBytes": 82,
+        "sliceRawSha256": "a4a0bf60375c48ebeb33661e7e08bb8a9f2cd11574cf83d32c8d165c4e619734",
+        "sliceRawBytes": 82,
+        "sliceRawStartByte": 620,
+        "sliceRawEndByte": 702,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B009",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "如何迁移"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 4,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 26,
+        "endLine": 26,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "73b1b673143a4cb2493bc13c6343f523eb9a090b6be3b51d308587b0630310c2",
+        "sliceBytes": 105,
+        "sliceRawSha256": "73b1b673143a4cb2493bc13c6343f523eb9a090b6be3b51d308587b0630310c2",
+        "sliceRawBytes": 105,
+        "sliceRawStartByte": 730,
+        "sliceRawEndByte": 835,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B010",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 5,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 28,
+        "endLine": 28,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "0708101d034ce29722c26f8ca8807f53ce6d72e1188bdeb1ad3c4e963db6d2e8",
+        "sliceBytes": 120,
+        "sliceRawSha256": "0708101d034ce29722c26f8ca8807f53ce6d72e1188bdeb1ad3c4e963db6d2e8",
+        "sliceRawBytes": 120,
+        "sliceRawStartByte": 837,
+        "sliceRawEndByte": 957,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B011",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 6,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 30,
+        "endLine": 30,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "16ac56ace1c80aaf7430a1a653c6cb505138c1d84337ccad5f24d37671281c55",
+        "sliceBytes": 161,
+        "sliceRawSha256": "16ac56ace1c80aaf7430a1a653c6cb505138c1d84337ccad5f24d37671281c55",
+        "sliceRawBytes": 161,
+        "sliceRawStartByte": 959,
+        "sliceRawEndByte": 1120,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B012",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "blockquote"
+      },
+      {
+        "index": 7,
+        "source": "agent/kimi/04-cli-sessions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "会话与上下文",
+        "headingLevel": null,
+        "sliceSha256": "3245330602d1fb47b787f6a18f0bc85e60e8bfbc5287375a82c0ee3d19f28618",
+        "sliceBytes": 113,
+        "sliceRawSha256": "3245330602d1fb47b787f6a18f0bc85e60e8bfbc5287375a82c0ee3d19f28618",
+        "sliceRawBytes": 113,
+        "sliceRawStartByte": 98,
+        "sliceRawEndByte": 211,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "bd8bde29998ff3961f2920d19f333f0311e0e06f20f0b9616cb7653a280e4b37",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B002",
+        "headingPath": [
+          "会话与上下文"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 8,
+        "source": "agent/kimi/15-cli-mcp.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 15,
+        "endLine": 15,
+        "heading": "配置",
+        "headingLevel": null,
+        "sliceSha256": "80b97ca427610f10452cedf31a1f938a7ed1355b890f9bdb282023fa92e3ab43",
+        "sliceBytes": 130,
+        "sliceRawSha256": "80b97ca427610f10452cedf31a1f938a7ed1355b890f9bdb282023fa92e3ab43",
+        "sliceRawBytes": 130,
+        "sliceRawStartByte": 433,
+        "sliceRawEndByte": 563,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "0ad10e8c1d1b1a2213ad80e00e2d736e5504582413e4a53f93f59c9b7e5cbce7",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S16B006",
+        "headingPath": [
+          "MCP（Model Context Protocol）",
+          "配置"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 9,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 54,
+        "endLine": 54,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": null,
+        "sliceSha256": "970a9bac4664f964701907192cc946e3724af7aaeee2b14c641972eb4204dd99",
+        "sliceBytes": 247,
+        "sliceRawSha256": "970a9bac4664f964701907192cc946e3724af7aaeee2b14c641972eb4204dd99",
+        "sliceRawBytes": 247,
+        "sliceRawStartByte": 1771,
+        "sliceRawEndByte": 2018,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B010",
+        "headingPath": [
+          "kimi 命令参考",
+          "非交互执行（`-p`）"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/05-cli-interaction.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/07-cli-config-files.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/09-cli-overrides.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/14-cli-tools.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/18-cli-hooks.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S02B001",
+      "S03B001",
+      "S03B002",
+      "S03B007",
+      "S03B008",
+      "S03B009",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S04B001",
+      "S04B002",
+      "S04B003",
+      "S05B001",
+      "S05B002",
+      "S05B003",
+      "S05B004",
+      "S05B005",
+      "S05B006",
+      "S05B007",
+      "S05B008",
+      "S06B001",
+      "S07B001",
+      "S07B002",
+      "S08B001",
+      "S08B002",
+      "S08B003",
+      "S09B001",
+      "S09B002",
+      "S10B001",
+      "S10B002",
+      "S10B003",
+      "S10B004",
+      "S10B005",
+      "S11B001",
+      "S11B002",
+      "S11B003",
+      "S12B001",
+      "S12B002",
+      "S12B010",
+      "S12B011",
+      "S12B012",
+      "S13B001",
+      "S13B002",
+      "S14B001",
+      "S15B001",
+      "S15B002",
+      "S16B001",
+      "S16B002",
+      "S16B006",
+      "S16B007",
+      "S16B008",
+      "S16B009",
+      "S16B010",
+      "S17B001",
+      "S17B002",
+      "S18B001",
+      "S18B002",
+      "S19B001",
+      "S19B002",
+      "S20B001",
+      "S20B002",
+      "S21B001",
+      "S21B002",
+      "S22B001",
+      "S22B002",
+      "S23B001",
+      "S23B002",
+      "S24B001",
+      "S24B002",
+      "S25B001",
+      "S26B001",
+      "S26B002",
+      "S27B001",
+      "S28B001",
+      "S28B002",
+      "S28B003",
+      "S29B001",
+      "S29B002",
+      "S30B001",
+      "S30B002"
+    ],
+    "count": 81,
+    "sha256": "c3c4493818b3c60399280d35eae3eb5c826d764f5de3f10722c86f9e3f453c70",
+    "preambleCount": 65,
+    "fineContainedCount": 16,
+    "perSource": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/02-cli-migration.md",
+        "count": 8
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/04-cli-sessions.md",
+        "count": 8
+      },
+      {
+        "source": "agent/kimi/05-cli-interaction.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/07-cli-config-files.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/09-cli-overrides.md",
+        "count": 5
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "count": 5
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/14-cli-tools.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/15-cli-mcp.md",
+        "count": 7
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/18-cli-hooks.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S03B002",
+      "S03B007",
+      "S03B008",
+      "S03B009",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S05B002",
+      "S16B006"
+    ],
+    "count": 9,
+    "denominator": 9
+  },
+  "groupedBlockOrder": [
+    "S03B002",
+    "S03B007",
+    "S03B008",
+    "S03B009",
+    "S03B010",
+    "S03B011",
+    "S03B012",
+    "S05B002",
+    "S16B006",
+    "S12B010"
+  ]
+}

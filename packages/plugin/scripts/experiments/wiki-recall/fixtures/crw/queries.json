@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "crw01",
+      "kind": "cross",
+      "query": "2026 年 9 月 25 日的 CRW 抓取故障压测支持了哪条失败链、否定了什么超时猜测？同日为保留 LightPanda 又让 Chrome 使用代理，本机采用什么配置，覆盖 command 时要注意什么？",
+      "gold": [
+        "exp/infra-crw-webfetch-concurrency.md",
+        "infra/crw/chrome-renderer-deploy.md"
+      ]
+    },
+    {
+      "id": "crw02",
+      "kind": "cross",
+      "query": "2026 年 9 月 10 日直接用 fastCRW 抓 9router 仓库页时正文有多长、是否被 5000 字截断？与 9 月 25 日取证时 web_fetch 调用同一抓取接口后的本地处理相比，为什么不能把服务端返回完整等同于调用方拿到完整正文？",
+      "gold": [
+        "backend/fastcrw/vs-9router-compare.md",
+        "exp/infra-crw-webfetch-concurrency.md"
+      ]
+    }
+  ]
+}

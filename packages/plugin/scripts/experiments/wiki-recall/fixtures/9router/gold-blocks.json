@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "逐条人工确定；在完整候选集解析，ID 是派生值。",
+  "blocks": [
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/README.md",
+      "headingPath": [
+        "9Router - FREE AI Router & Token Saver",
+        "🌐 Supported Providers",
+        "🆓 Free Providers"
+      ],
+      "anchor": "> **Note:** iFlow, Qwen Code and Gemini CLI free tiers were discontinued in 2026. Use Kiro / OpenCode Free / Vertex instead.",
+      "note": "较新 README 所述免费层停用及 Kiro 额度限制，与旧文档冲突；不作为实时事实。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/README.md",
+      "headingPath": [
+        "9Router - FREE AI Router & Token Saver",
+        "💡 Key Features",
+        "👥 Multi-Account Support"
+      ],
+      "anchor": "- Fallback to next account when one hits quota",
+      "note": "模型回退之外的账号耗额换号。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/combos.md",
+      "headingPath": [
+        "Combos - Custom Fallback Chains",
+        "What Are Combos?"
+      ],
+      "anchor": "Combos are **custom fallback chains** that you create in the dashboard. Instead of using a single model, you define a sequence of models that 9Router tries in order.",
+      "note": "组合是按顺序尝试的模型链。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/combos.md",
+      "headingPath": [
+        "Combos - Custom Fallback Chains",
+        "What Are Combos?"
+      ],
+      "anchor": "9Router automatically tries each model in sequence until one succeeds.",
+      "note": "直到成功为止，不能保证所有请求成功。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/smart-routing.md",
+      "headingPath": [
+        "Smart Routing & Auto Fallback",
+        "Automatic Switching",
+        "Scenario 1: Subscription Quota Exhausted"
+      ],
+      "anchor": "↓ quota exhausted (5-hour limit reached)",
+      "note": "订阅额度耗尽时逐模型回退示例。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/smart-routing.md",
+      "headingPath": [
+        "Smart Routing & Auto Fallback",
+        "Automatic Switching",
+        "Scenario 2: Rate Limiting"
+      ],
+      "anchor": "User request → cx/gpt-5.2-codex",
+      "note": "请求限流触发的回退示例。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/smart-routing.md",
+      "headingPath": [
+        "Smart Routing & Auto Fallback",
+        "Automatic Switching",
+        "Scenario 3: Provider Unavailable"
+      ],
+      "anchor": "↓ provider error (503)",
+      "note": "供应商 503 的回退示例。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/features/smart-routing.md",
+      "headingPath": [
+        "Smart Routing & Auto Fallback",
+        "Configuration Options",
+        "Dashboard Settings"
+      ],
+      "anchor": "- **OFF**: Strict mode, return error if primary model unavailable",
+      "note": "关闭回退时严格模式返回错误。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/providers/free.md",
+      "headingPath": [
+        "Free Providers - Zero Cost Fallback",
+        "Overview"
+      ],
+      "anchor": "Free tier providers are your **fallback** when subscription and cheap quota exhausted:",
+      "note": "旧免费供应商文档的定位与前提。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/providers/free.md",
+      "headingPath": [
+        "Free Providers - Zero Cost Fallback",
+        "Limitations",
+        "Free Tier Considerations"
+      ],
+      "anchor": "- **Rate limits** - Possible rate limiting (but unlimited quota)",
+      "note": "旧文档自身承认限流、偶发不可用。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/providers/free.md",
+      "headingPath": [
+        "Free Providers - Zero Cost Fallback",
+        "Overview"
+      ],
+      "anchor": "Unlimited usage, zero cost forever!",
+      "note": "旧免费层无限使用说法，与 README 的停用与额度说明相冲突。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/gitbook/en/providers/free.md",
+      "headingPath": [
+        "Free Providers - Zero Cost Fallback",
+        "Limitations",
+        "Free Tier Considerations"
+      ],
+      "anchor": "**Availability** - May have occasional downtime",
+      "note": "旧文档亦承认供应商偶发停机。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/README.md",
+      "headingPath": [
+        "9Router - FREE AI Router & Token Saver",
+        "💡 Key Features",
+        "👥 Multi-Account Support"
+      ],
+      "anchor": "- Auto round-robin or priority-based routing",
+      "note": "README 显示同供应商账号轮询或优先级选择。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "一、病根：上游缓存按账号隔离，多账号轮转＝换缓存池"
+      ],
+      "anchor": "- 上游规则（litellm 官方教程明书）：provider 的前缀缓存「归属于发出它的那组上游凭据」（caches a prefix against the upstream credentials that sent it），隔离边界是 provider 账号。",
+      "note": "历史调研所引上游按凭据隔离缓存的条件。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "一、病根：上游缓存按账号隔离，多账号轮转＝换缓存池"
+      ],
+      "anchor": "- 9router 现状：订阅/低价/免费三层回退 + 多账号 round-robin/优先级路由，**无粘性、无缓存感知**（gbrain 记载）→ 账号一轮换，前缀缓存即换池，命中率塌陷，且反复为同一前缀付 1.25× 缓存写费。痛点①为结构性病根。",
+      "note": "调研对当时 9router 缺少缓存感知的判断，不能视为当前实测。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "五、修法蓝图（litellm 机制可全数抄为 9router 改造蓝本，不必迁其服务）"
+      ],
+      "anchor": "1. **账号级粘性**：会话/对话哈希 → 固定账号（仿 OmniRoute #4929 + new-api #5992 之「渠道层＋凭据层」两层亲和诉求）；配额将尽/被限则**重哈希降级换号**——OmniRoute #6219 之鉴：钉死账号即失 failover，粘性必配「健康降级重哈希」安全阀。",
+      "note": "账号级粘性须在限额或限流时降级换号，属设计建议。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "五、修法蓝图（litellm 机制可全数抄为 9router 改造蓝本，不必迁其服务）"
+      ],
+      "anchor": "2. **禁剥缓存字段**：`prompt_cache_key`、`cache_control` 一律透传不删（OmniRoute #517 前车之鉴；正面参照 codex-lb 保留该键并作 sticky 亲和信号、有意保 warm-cache locality）。",
+      "note": "缓存字段透传是提议而非已验证实现。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "五、修法蓝图（litellm 机制可全数抄为 9router 改造蓝本，不必迁其服务）"
+      ],
+      "anchor": "3. **客户端侧稳定前缀**：稳定内容前置（system prompt/知识/工具定义，Kimi 官方同理）、禁前缀改写（gbrain 三案在档：atom 改写器静默毁前缀、pi-cache-optimizer 重排回退致 Kimi 前缀崩塌）；与网关改造并行推进，两因各治。",
+      "note": "客户端稳定前缀与账号粘性相互独立。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "已否方案：litellm 前置串级（2026-08-29 勘定）"
+      ],
+      "anchor": "- **残余未验（若翻案必补）**：9router 对 `cache_control`/`prompt_cache_key`/会话头之透传行为未实测（禁读源码前提下的公开面勘定，须以回显上游实测定夺）；本机 9router 版本与 master 文档、所装 litellm 与 main 分支行为差异，实施前按版本复核。",
+      "note": "缓存字段和会话头透传、本机版本均未验。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "9router-routing-fallback-cache-affinity",
+      "source": "infra/9router/prompt-cache-affinity.md",
+      "headingPath": [
+        "上游 prompt cache 命中率：litellm 亲和机制、9router 病根与修法蓝图",
+        "存疑（供后续）"
+      ],
+      "anchor": "1. kimi 缓存「按账号隔离」系由 OpenAI/Anthropic/DeepSeek 皆验证之规则推及，官方未明言，未实锤。",
+      "note": "Kimi 账号隔离仅推论而非上游证实。"
+    }
+  ]
+}

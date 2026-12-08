@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 30,
+  "total_bytes": 88620,
+  "documents": [
+    {
+      "slug": "agent/kimi/00-kimi-code-overview.md",
+      "source_root": "agent/kimi",
+      "bytes": 3648,
+      "sha256": "da644ae31c9ddec237b1fe1df0dd8d519468368092db9818709a1dc0aceaf7c8"
+    },
+    {
+      "slug": "agent/kimi/01-cli-getting-started.md",
+      "source_root": "agent/kimi",
+      "bytes": 3045,
+      "sha256": "2b1104a3e744622011edd84ba42b22dad295cda2272f5dfb4dfc053a3aee099f"
+    },
+    {
+      "slug": "agent/kimi/02-cli-migration.md",
+      "source_root": "agent/kimi",
+      "bytes": 1121,
+      "sha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb"
+    },
+    {
+      "slug": "agent/kimi/03-cli-ides.md",
+      "source_root": "agent/kimi",
+      "bytes": 1913,
+      "sha256": "cd1dd75fea8c7858076057c88d20cffde7d2ac364265020fcb29845784322a63"
+    },
+    {
+      "slug": "agent/kimi/04-cli-sessions.md",
+      "source_root": "agent/kimi",
+      "bytes": 2018,
+      "sha256": "bd8bde29998ff3961f2920d19f333f0311e0e06f20f0b9616cb7653a280e4b37"
+    },
+    {
+      "slug": "agent/kimi/05-cli-interaction.md",
+      "source_root": "agent/kimi",
+      "bytes": 2100,
+      "sha256": "4538c4a46a142461acde0750dde850c609560a0909782802b40e43f3dde9aaf5"
+    },
+    {
+      "slug": "agent/kimi/06-cli-providers.md",
+      "source_root": "agent/kimi",
+      "bytes": 2630,
+      "sha256": "509c18a33990ec4598205c60f70806b9fcfb910384ae1d33c7d466874da2ecb6"
+    },
+    {
+      "slug": "agent/kimi/07-cli-config-files.md",
+      "source_root": "agent/kimi",
+      "bytes": 8871,
+      "sha256": "569cf7395b05450081a4d58e395d0a027b1e0431c9ba9c70825a6c9e420af209"
+    },
+    {
+      "slug": "agent/kimi/08-cli-env-vars.md",
+      "source_root": "agent/kimi",
+      "bytes": 5125,
+      "sha256": "ea8fb16cece9c39a712b392ed8cfd3064b641a38cba585e23b471ac38c6edef8"
+    },
+    {
+      "slug": "agent/kimi/09-cli-overrides.md",
+      "source_root": "agent/kimi",
+      "bytes": 2459,
+      "sha256": "f5c2ebe8bff3149d39d8601954ede7ca3492f3ed875eef65591380f706234246"
+    },
+    {
+      "slug": "agent/kimi/10-cli-data-locations.md",
+      "source_root": "agent/kimi",
+      "bytes": 2711,
+      "sha256": "306815273870864cb97f1b48f6c2d5486f002305bd0d5b5155dc5be43fe22d4c"
+    },
+    {
+      "slug": "agent/kimi/11-cli-kimi-command.md",
+      "source_root": "agent/kimi",
+      "bytes": 4332,
+      "sha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d"
+    },
+    {
+      "slug": "agent/kimi/12-cli-slash-commands.md",
+      "source_root": "agent/kimi",
+      "bytes": 3564,
+      "sha256": "78fc16529a0e461ce878b5795835f0f22221eeaea1c77bd597139894466367c6"
+    },
+    {
+      "slug": "agent/kimi/13-cli-keyboard.md",
+      "source_root": "agent/kimi",
+      "bytes": 1620,
+      "sha256": "aede0de20abec4665a7156d5ea682f3ad1851c8dd9851b7cc61fb8dc091b5b58"
+    },
+    {
+      "slug": "agent/kimi/14-cli-tools.md",
+      "source_root": "agent/kimi",
+      "bytes": 3855,
+      "sha256": "edf45ba5d086c830b21bc9c9b8882a8293e7c1fa7882a3679c6e948918e20758"
+    },
+    {
+      "slug": "agent/kimi/15-cli-mcp.md",
+      "source_root": "agent/kimi",
+      "bytes": 2342,
+      "sha256": "0ad10e8c1d1b1a2213ad80e00e2d736e5504582413e4a53f93f59c9b7e5cbce7"
+    },
+    {
+      "slug": "agent/kimi/16-cli-skills.md",
+      "source_root": "agent/kimi",
+      "bytes": 2197,
+      "sha256": "914b2a74a629286df2032157fcf9cfc2dd3caf913cbf2900d24dddb58fe1c89a"
+    },
+    {
+      "slug": "agent/kimi/17-cli-agents.md",
+      "source_root": "agent/kimi",
+      "bytes": 3871,
+      "sha256": "4fd78e5ff38d2adcb4e2a2f1d713fa694d94fb4332da810bc9dc85cab66924fc"
+    },
+    {
+      "slug": "agent/kimi/18-cli-hooks.md",
+      "source_root": "agent/kimi",
+      "bytes": 3202,
+      "sha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53"
+    },
+    {
+      "slug": "agent/kimi/19-cli-plugins.md",
+      "source_root": "agent/kimi",
+      "bytes": 3939,
+      "sha256": "56a072ec0ca7a612f5501f7b23bbf1bdd27b608d10b65627c02504a85cb87db4"
+    },
+    {
+      "slug": "agent/kimi/20-cli-use-cases.md",
+      "source_root": "agent/kimi",
+      "bytes": 1854,
+      "sha256": "465bdf60d0730ed2af3059f3895af89b1df9b592dfe770ecb75c46192cb45c0f"
+    },
+    {
+      "slug": "agent/kimi/21-cli-goals.md",
+      "source_root": "agent/kimi",
+      "bytes": 2063,
+      "sha256": "6e1aa8f86dd41d1eb38a652749932875d0a95b71e8c93dccaca0bb32d5c1fbd2"
+    },
+    {
+      "slug": "agent/kimi/22-cli-themes.md",
+      "source_root": "agent/kimi",
+      "bytes": 2097,
+      "sha256": "8bfa34ff9a1bf6915ccbdabe69db51c6e2d3b749deea830e7bc776bb8af52cfa"
+    },
+    {
+      "slug": "agent/kimi/23-cli-kimi-acp.md",
+      "source_root": "agent/kimi",
+      "bytes": 1814,
+      "sha256": "a19c9fa081b36176a544e06d6cf966c105b47c84e0637cd1faba864fdce64712"
+    },
+    {
+      "slug": "agent/kimi/24-kimi-code-models.md",
+      "source_root": "agent/kimi",
+      "bytes": 2724,
+      "sha256": "51deda828740d7ab7043d4315a279d92a9edc81e8738be0c8baca713dc095f27"
+    },
+    {
+      "slug": "agent/kimi/25-kimi-code-membership.md",
+      "source_root": "agent/kimi",
+      "bytes": 2194,
+      "sha256": "39e39524afa6f4c8e7830bd4798fce4c5f0ccb3ff6334827a7d8e7bb7a26d46a"
+    },
+    {
+      "slug": "agent/kimi/26-kimi-code-faq.md",
+      "source_root": "agent/kimi",
+      "bytes": 2290,
+      "sha256": "8bb52041d84f77ae4d5d2fa3fdc642e60defeeb4589fc8cd1ff33f26f8339b9d"
+    },
+    {
+      "slug": "agent/kimi/27-kimi-code-error-reference.md",
+      "source_root": "agent/kimi",
+      "bytes": 4470,
+      "sha256": "95bcf6bfb12b04106e98a6778b41ea42f6adf13057ce6027cc4a01510f8af6cd"
+    },
+    {
+      "slug": "agent/kimi/28-third-party-claude-code.md",
+      "source_root": "agent/kimi",
+      "bytes": 2685,
+      "sha256": "40ed64a95cafa2f9f15be851ea3f22e3641804029ee3db29663358e5195f0d99"
+    },
+    {
+      "slug": "agent/kimi/29-vscode-getting-started.md",
+      "source_root": "agent/kimi",
+      "bytes": 1866,
+      "sha256": "b8e0642153aded9236b2ec4f11771f5a8ccdc58bab16bcda71ad637b31a65a64"
+    }
+  ]
+}

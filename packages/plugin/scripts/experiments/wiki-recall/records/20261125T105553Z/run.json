@@ -1,0 +1,1413 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T105553Z",
+  "queryId": "q02",
+  "topicId": "kimi-cli-migration-and-unattended-safety",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T10:55:53.916Z",
+  "finishedAt": "2026-11-25T10:56:24.796Z",
+  "q01RunId": "20261125T105508Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "20ab7488dbae1f4461a3dcf655357639bb17ed3598475a27d361416a4c6d7566",
+    "queries.json": "2ceb638a596f3cececf43d96343f2e4f045612c402f10f3a49a78e9c294f76a2",
+    "source-manifest.json": "9a5e90eda0e419175660b2e8f77dad01dbf12ce9fafd2a6d076651ae9d32a6e1",
+    "gold-blocks.json": "1ca82e266c8af3c1343ef39881e45ed3e595516c8da1a999f731b810d400ec24",
+    "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "ee838dcc811e1ae79fdecf88988515eabd237c4a38c6cb785f2f52f841d0eeb6",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "800b8f8951a8198fcf4776b54b78ea0e4357238d916cb0be4e4547847bd02194",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 31887,
+      "completionTokens": 44,
+      "totalTokens": 31931
+    },
+    "rawModelOutput": "{\"ids\":[76,68,74,123,126,125,57,43,35,14,139,21]}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": "非交互执行（`-p`）",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 52,
+        "endLine": 63,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": 2,
+        "sliceSha256": "631e48c2cd0728f06ab328d66a6e617f99d17439786411fc133b6c259a5f125c",
+        "sliceBytes": 538,
+        "sliceRawSha256": "631e48c2cd0728f06ab328d66a6e617f99d17439786411fc133b6c259a5f125c",
+        "sliceRawBytes": 538,
+        "sliceRawStartByte": 1741,
+        "sliceRawEndByte": 2279,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "agent/kimi/09-cli-overrides.md",
+        "start_heading": "命令行选项",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 34,
+        "endLine": 49,
+        "heading": "命令行选项",
+        "headingLevel": 2,
+        "sliceSha256": "73d53569862f4cb7f16e3021144593fc5d6bbb4c22b6394c741e5a49661c8de9",
+        "sliceBytes": 709,
+        "sliceRawSha256": "73d53569862f4cb7f16e3021144593fc5d6bbb4c22b6394c741e5a49661c8de9",
+        "sliceRawBytes": 709,
+        "sliceRawStartByte": 1455,
+        "sliceRawEndByte": 2164,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "f5c2ebe8bff3149d39d8601954ede7ca3492f3ed875eef65591380f706234246",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 2,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": "flag 冲突规则",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 31,
+        "endLine": 37,
+        "heading": "flag 冲突规则",
+        "headingLevel": 3,
+        "sliceSha256": "97eed139ca623827ec03b7d828bdad2144e5b53a37bc45c308af3f5efec6ce6f",
+        "sliceBytes": 226,
+        "sliceRawSha256": "97eed139ca623827ec03b7d828bdad2144e5b53a37bc45c308af3f5efec6ce6f",
+        "sliceRawBytes": 226,
+        "sliceRawStartByte": 1084,
+        "sliceRawEndByte": 1310,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 3,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": "工作原理",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 7,
+        "endLine": 30,
+        "heading": "工作原理",
+        "headingLevel": 2,
+        "sliceSha256": "f5eb8370baab89ab088a57df3e4c01f9356a4d1441a2b8a73d20ee0210524630",
+        "sliceBytes": 788,
+        "sliceRawSha256": "f5eb8370baab89ab088a57df3e4c01f9356a4d1441a2b8a73d20ee0210524630",
+        "sliceRawBytes": 788,
+        "sliceRawStartByte": 229,
+        "sliceRawEndByte": 1017,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 4,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": "示例：阻断危险 Shell 命令",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 63,
+        "endLine": 88,
+        "heading": "示例：阻断危险 Shell 命令",
+        "headingLevel": 2,
+        "sliceSha256": "b13789819974baa1fdd4c66c80fd4655e1b49193728a971e0dd0639ec84665f6",
+        "sliceBytes": 682,
+        "sliceRawSha256": "b13789819974baa1fdd4c66c80fd4655e1b49193728a971e0dd0639ec84665f6",
+        "sliceRawBytes": 682,
+        "sliceRawStartByte": 2520,
+        "sliceRawEndByte": 3202,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 5,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": "事件一览",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 44,
+        "endLine": 62,
+        "heading": "事件一览",
+        "headingLevel": 2,
+        "sliceSha256": "5c22a40e310870cb3af25d2522de01ac4b638599751a194b41b5467b1121120c",
+        "sliceBytes": 1032,
+        "sliceRawSha256": "5c22a40e310870cb3af25d2522de01ac4b638599751a194b41b5467b1121120c",
+        "sliceRawBytes": 1032,
+        "sliceRawStartByte": 1487,
+        "sliceRawEndByte": 2519,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 6,
+        "source": "agent/kimi/07-cli-config-files.md",
+        "start_heading": "`permission`",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 198,
+        "endLine": 208,
+        "heading": "`permission`",
+        "headingLevel": 2,
+        "sliceSha256": "6dbadb4f1a2107442a4f3055c79063202d6df2ff115c5b0bb8f4c3360759efce",
+        "sliceBytes": 481,
+        "sliceRawSha256": "6dbadb4f1a2107442a4f3055c79063202d6df2ff115c5b0bb8f4c3360759efce",
+        "sliceRawBytes": 481,
+        "sliceRawStartByte": 8390,
+        "sliceRawEndByte": 8871,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "569cf7395b05450081a4d58e395d0a027b1e0431c9ba9c70825a6c9e420af209",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 7,
+        "source": "agent/kimi/07-cli-config-files.md",
+        "start_heading": "完整示例",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 9,
+        "endLine": 79,
+        "heading": "完整示例",
+        "headingLevel": 2,
+        "sliceSha256": "030ddbe770901d4b31229934737a66dfc5f5cd4fa8dc19d2750b9f09dfd1f69e",
+        "sliceBytes": 1569,
+        "sliceRawSha256": "030ddbe770901d4b31229934737a66dfc5f5cd4fa8dc19d2750b9f09dfd1f69e",
+        "sliceRawBytes": 1569,
+        "sliceRawStartByte": 517,
+        "sliceRawEndByte": 2086,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "569cf7395b05450081a4d58e395d0a027b1e0431c9ba9c70825a6c9e420af209",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 8,
+        "source": "agent/kimi/05-cli-interaction.md",
+        "start_heading": "审批流程",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 26,
+        "endLine": 29,
+        "heading": "审批流程",
+        "headingLevel": 2,
+        "sliceSha256": "f0ca1490cc7c79aa9c9062538064de903706d87752a0ce20ea2a5d69c6be4165",
+        "sliceBytes": 291,
+        "sliceRawSha256": "f0ca1490cc7c79aa9c9062538064de903706d87752a0ce20ea2a5d69c6be4165",
+        "sliceRawBytes": 291,
+        "sliceRawStartByte": 955,
+        "sliceRawEndByte": 1246,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "4538c4a46a142461acde0750dde850c609560a0909782802b40e43f3dde9aaf5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 9,
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "start_heading": "升级与卸载",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 32,
+        "endLine": 36,
+        "heading": "升级与卸载",
+        "headingLevel": 2,
+        "sliceSha256": "5d4fe481d961cc73bab2745d056af94c1b1d821077d4779d9b81f636b986f76f",
+        "sliceBytes": 217,
+        "sliceRawSha256": "5d4fe481d961cc73bab2745d056af94c1b1d821077d4779d9b81f636b986f76f",
+        "sliceRawBytes": 217,
+        "sliceRawStartByte": 1312,
+        "sliceRawEndByte": 1529,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "2b1104a3e744622011edd84ba42b22dad295cda2272f5dfb4dfc053a3aee099f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 10,
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "start_heading": "一次性脚本与自动化任务",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 39,
+        "endLine": 42,
+        "heading": "一次性脚本与自动化任务",
+        "headingLevel": 2,
+        "sliceSha256": "fc146751c99e03a281db78144f6e48265646e662527843d81623cfc5a175636b",
+        "sliceBytes": 140,
+        "sliceRawSha256": "fc146751c99e03a281db78144f6e48265646e662527843d81623cfc5a175636b",
+        "sliceRawBytes": 140,
+        "sliceRawStartByte": 1222,
+        "sliceRawEndByte": 1362,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "465bdf60d0730ed2af3059f3895af89b1df9b592dfe770ecb75c46192cb45c0f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 11,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": "迁移会发生什么",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 24,
+        "endLine": 31,
+        "heading": "迁移会发生什么",
+        "headingLevel": 2,
+        "sliceSha256": "69ade8ece670eb835ae71b8ed1868b4ed988a7b33ef118be51b6d042056bac54",
+        "sliceBytes": 417,
+        "sliceRawSha256": "69ade8ece670eb835ae71b8ed1868b4ed988a7b33ef118be51b6d042056bac54",
+        "sliceRawBytes": 417,
+        "sliceRawStartByte": 704,
+        "sliceRawEndByte": 1121,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/04-cli-sessions.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/14-cli-tools.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/15-cli-mcp.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "reason": "No passage ID selected for this source."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "046ebf376877a8efc16e1cff2b25ee7cb155eaeb7f2e168dde991defb2a53e40",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 6508,
+      "completionTokens": 240,
+      "totalTokens": 6748
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"kimi-cli-migration-and-unattended-safety\",\n  \"blocks\": [\n    \"S03B002\",\n    \"S03B010\",\n    \"S03B011\",\n    \"S03B012\",\n    \"S10B017\",\n    \"S10B018\",\n    \"S12B006\",\n    \"S12B007\",\n    \"S12B010\",\n    \"S12B011\",\n    \"S12B012\",\n    \"S15B002\",\n    \"S19B004\",\n    \"S19B007\",\n    \"S19B011\",\n    \"S19B012\",\n    \"S19B013\",\n    \"S19B014\",\n    \"S21B009\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "从 kimi-cli 迁移",
+        "headingLevel": null,
+        "sliceSha256": "e13f1156e8e8d7fc254fad7ac512a04570c9933ef5005eb50f07cbcfd31cb046",
+        "sliceBytes": 114,
+        "sliceRawSha256": "e13f1156e8e8d7fc254fad7ac512a04570c9933ef5005eb50f07cbcfd31cb046",
+        "sliceRawBytes": 114,
+        "sliceRawStartByte": 100,
+        "sliceRawEndByte": 214,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B002",
+        "headingPath": [
+          "从 kimi-cli 迁移"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 1,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 26,
+        "endLine": 26,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "73b1b673143a4cb2493bc13c6343f523eb9a090b6be3b51d308587b0630310c2",
+        "sliceBytes": 105,
+        "sliceRawSha256": "73b1b673143a4cb2493bc13c6343f523eb9a090b6be3b51d308587b0630310c2",
+        "sliceRawBytes": 105,
+        "sliceRawStartByte": 730,
+        "sliceRawEndByte": 835,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B010",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 2,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 28,
+        "endLine": 28,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "0708101d034ce29722c26f8ca8807f53ce6d72e1188bdeb1ad3c4e963db6d2e8",
+        "sliceBytes": 120,
+        "sliceRawSha256": "0708101d034ce29722c26f8ca8807f53ce6d72e1188bdeb1ad3c4e963db6d2e8",
+        "sliceRawBytes": 120,
+        "sliceRawStartByte": 837,
+        "sliceRawEndByte": 957,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B011",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 3,
+        "source": "agent/kimi/02-cli-migration.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 30,
+        "endLine": 30,
+        "heading": "迁移会发生什么",
+        "headingLevel": null,
+        "sliceSha256": "16ac56ace1c80aaf7430a1a653c6cb505138c1d84337ccad5f24d37671281c55",
+        "sliceBytes": 161,
+        "sliceRawSha256": "16ac56ace1c80aaf7430a1a653c6cb505138c1d84337ccad5f24d37671281c55",
+        "sliceRawBytes": 161,
+        "sliceRawStartByte": 959,
+        "sliceRawEndByte": 1120,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "155d604f873b7f5dc76819b69f9533f3a49038033247ea00465ea334ba5eb2cb",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B012",
+        "headingPath": [
+          "从 kimi-cli 迁移",
+          "迁移会发生什么"
+        ],
+        "blockType": "blockquote"
+      },
+      {
+        "index": 4,
+        "source": "agent/kimi/09-cli-overrides.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 36,
+        "endLine": 46,
+        "heading": "命令行选项",
+        "headingLevel": null,
+        "sliceSha256": "072a57c15fd69abbae5ec50079ea4ee0dbd53511e711a1aeb311d9c4832fe022",
+        "sliceBytes": 484,
+        "sliceRawSha256": "072a57c15fd69abbae5ec50079ea4ee0dbd53511e711a1aeb311d9c4832fe022",
+        "sliceRawBytes": 484,
+        "sliceRawStartByte": 1475,
+        "sliceRawEndByte": 1959,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "f5c2ebe8bff3149d39d8601954ede7ca3492f3ed875eef65591380f706234246",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S10B017",
+        "headingPath": [
+          "配置覆盖（Overrides）",
+          "命令行选项"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 5,
+        "source": "agent/kimi/09-cli-overrides.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 48,
+        "endLine": 48,
+        "heading": "命令行选项",
+        "headingLevel": null,
+        "sliceSha256": "aefa90a2102601a3de0da5537ec78072a852814f530136ad98112d533f744b9a",
+        "sliceBytes": 202,
+        "sliceRawSha256": "aefa90a2102601a3de0da5537ec78072a852814f530136ad98112d533f744b9a",
+        "sliceRawBytes": 202,
+        "sliceRawStartByte": 1961,
+        "sliceRawEndByte": 2163,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "f5c2ebe8bff3149d39d8601954ede7ca3492f3ed875eef65591380f706234246",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S10B018",
+        "headingPath": [
+          "配置覆盖（Overrides）",
+          "命令行选项"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 6,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 34,
+        "endLine": 34,
+        "heading": "flag 冲突规则",
+        "headingLevel": null,
+        "sliceSha256": "929451b0c19963683156650028021e6ce055e86ccfe89e43a9e56d0a0519bd72",
+        "sliceBytes": 32,
+        "sliceRawSha256": "929451b0c19963683156650028021e6ce055e86ccfe89e43a9e56d0a0519bd72",
+        "sliceRawBytes": 32,
+        "sliceRawStartByte": 1147,
+        "sliceRawEndByte": 1179,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B006",
+        "headingPath": [
+          "kimi 命令参考",
+          "主命令选项",
+          "flag 冲突规则"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 7,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 35,
+        "endLine": 35,
+        "heading": "flag 冲突规则",
+        "headingLevel": null,
+        "sliceSha256": "4fb2ac3562866b0a4b0d9aec1f48dd3060528682c5c773d8d949895bb13161c2",
+        "sliceBytes": 86,
+        "sliceRawSha256": "4fb2ac3562866b0a4b0d9aec1f48dd3060528682c5c773d8d949895bb13161c2",
+        "sliceRawBytes": 86,
+        "sliceRawStartByte": 1180,
+        "sliceRawEndByte": 1266,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B007",
+        "headingPath": [
+          "kimi 命令参考",
+          "主命令选项",
+          "flag 冲突规则"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 8,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 54,
+        "endLine": 54,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": null,
+        "sliceSha256": "970a9bac4664f964701907192cc946e3724af7aaeee2b14c641972eb4204dd99",
+        "sliceBytes": 247,
+        "sliceRawSha256": "970a9bac4664f964701907192cc946e3724af7aaeee2b14c641972eb4204dd99",
+        "sliceRawBytes": 247,
+        "sliceRawStartByte": 1771,
+        "sliceRawEndByte": 2018,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B010",
+        "headingPath": [
+          "kimi 命令参考",
+          "非交互执行（`-p`）"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 9,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 56,
+        "endLine": 60,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": null,
+        "sliceSha256": "b4a3d67c0b4ce110561f297302dac49e02e3e9247e6b57122e6f0a1fecd48f49",
+        "sliceBytes": 179,
+        "sliceRawSha256": "b4a3d67c0b4ce110561f297302dac49e02e3e9247e6b57122e6f0a1fecd48f49",
+        "sliceRawBytes": 179,
+        "sliceRawStartByte": 2020,
+        "sliceRawEndByte": 2199,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B011",
+        "headingPath": [
+          "kimi 命令参考",
+          "非交互执行（`-p`）"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 10,
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 62,
+        "endLine": 62,
+        "heading": "非交互执行（`-p`）",
+        "headingLevel": null,
+        "sliceSha256": "d8e56c69c277a9995ee58ae3e8a6ff93c271e7b2bcf7d30b5dde74c1e1d712f8",
+        "sliceBytes": 77,
+        "sliceRawSha256": "d8e56c69c277a9995ee58ae3e8a6ff93c271e7b2bcf7d30b5dde74c1e1d712f8",
+        "sliceRawBytes": 77,
+        "sliceRawStartByte": 2201,
+        "sliceRawEndByte": 2278,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "6aaf1bc37b56f375bec0251c9f109791504943b2c3b0c52fb33197c57733358d",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S12B012",
+        "headingPath": [
+          "kimi 命令参考",
+          "非交互执行（`-p`）"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 11,
+        "source": "agent/kimi/14-cli-tools.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "内置工具参考",
+        "headingLevel": null,
+        "sliceSha256": "d8149fe120d4693a98ba744f825175f10714160995de9c36680996799f41bccb",
+        "sliceBytes": 210,
+        "sliceRawSha256": "d8149fe120d4693a98ba744f825175f10714160995de9c36680996799f41bccb",
+        "sliceRawBytes": 210,
+        "sliceRawStartByte": 98,
+        "sliceRawEndByte": 308,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "edf45ba5d086c830b21bc9c9b8882a8293e7c1fa7882a3679c6e948918e20758",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S15B002",
+        "headingPath": [
+          "内置工具参考"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 12,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 11,
+        "endLine": 16,
+        "heading": "工作原理",
+        "headingLevel": null,
+        "sliceSha256": "e46161f47632a11cc190ebc1187f87466fd6b84a58729b060ba7e9967380fcef",
+        "sliceBytes": 308,
+        "sliceRawSha256": "e46161f47632a11cc190ebc1187f87466fd6b84a58729b060ba7e9967380fcef",
+        "sliceRawBytes": 308,
+        "sliceRawStartByte": 408,
+        "sliceRawEndByte": 716,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B004",
+        "headingPath": [
+          "Hooks（钩子）",
+          "工作原理"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 13,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 29,
+        "endLine": 29,
+        "heading": "工作原理",
+        "headingLevel": null,
+        "sliceSha256": "fec918e64538b78f2c5ca071b43ad1f4089cbb7c9eaeef59ba805a4d834192ee",
+        "sliceBytes": 118,
+        "sliceRawSha256": "fec918e64538b78f2c5ca071b43ad1f4089cbb7c9eaeef59ba805a4d834192ee",
+        "sliceRawBytes": 118,
+        "sliceRawStartByte": 898,
+        "sliceRawEndByte": 1016,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B007",
+        "headingPath": [
+          "Hooks（钩子）",
+          "工作原理"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 14,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 46,
+        "endLine": 61,
+        "heading": "事件一览",
+        "headingLevel": null,
+        "sliceSha256": "2735ff3ab20b6ab522f009d652bc140944a39e853757ba6d1a598d08532456d7",
+        "sliceBytes": 1014,
+        "sliceRawSha256": "2735ff3ab20b6ab522f009d652bc140944a39e853757ba6d1a598d08532456d7",
+        "sliceRawBytes": 1014,
+        "sliceRawStartByte": 1504,
+        "sliceRawEndByte": 2518,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B011",
+        "headingPath": [
+          "Hooks（钩子）",
+          "事件一览"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 15,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 65,
+        "endLine": 71,
+        "heading": "示例：阻断危险 Shell 命令",
+        "headingLevel": null,
+        "sliceSha256": "34986c6bb5eb8468e8d7df79908ebbd3a02758be4f5d735556a7da2465d011ce",
+        "sliceBytes": 132,
+        "sliceRawSha256": "34986c6bb5eb8468e8d7df79908ebbd3a02758be4f5d735556a7da2465d011ce",
+        "sliceRawBytes": 132,
+        "sliceRawStartByte": 2559,
+        "sliceRawEndByte": 2691,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B012",
+        "headingPath": [
+          "Hooks（钩子）",
+          "示例：阻断危险 Shell 命令"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 16,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 73,
+        "endLine": 85,
+        "heading": "示例：阻断危险 Shell 命令",
+        "headingLevel": null,
+        "sliceSha256": "d4ab9ae6ce9b5b3cfb5e7b7e5b3408dee3a221c560b261f0a52ec43f049759ed",
+        "sliceBytes": 354,
+        "sliceRawSha256": "d4ab9ae6ce9b5b3cfb5e7b7e5b3408dee3a221c560b261f0a52ec43f049759ed",
+        "sliceRawBytes": 354,
+        "sliceRawStartByte": 2693,
+        "sliceRawEndByte": 3047,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B013",
+        "headingPath": [
+          "Hooks（钩子）",
+          "示例：阻断危险 Shell 命令"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 17,
+        "source": "agent/kimi/18-cli-hooks.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 87,
+        "endLine": 87,
+        "heading": "示例：阻断危险 Shell 命令",
+        "headingLevel": null,
+        "sliceSha256": "852cd01328eb5e90fa4a07ad47aac7a1d23af08ca457bea5a18e43771ae1c03a",
+        "sliceBytes": 152,
+        "sliceRawSha256": "852cd01328eb5e90fa4a07ad47aac7a1d23af08ca457bea5a18e43771ae1c03a",
+        "sliceRawBytes": 152,
+        "sliceRawStartByte": 3049,
+        "sliceRawEndByte": 3201,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "84fd33ab8a8d809a33b890237754da623432d0aea0d6117206eb55856fc21f53",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S19B014",
+        "headingPath": [
+          "Hooks（钩子）",
+          "示例：阻断危险 Shell 命令"
+        ],
+        "blockType": "blockquote"
+      },
+      {
+        "index": 18,
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 41,
+        "endLine": 41,
+        "heading": "一次性脚本与自动化任务",
+        "headingLevel": null,
+        "sliceSha256": "619de20122be7aba813ca0565b4959247a54ca4021a99aff6d571139f494a3dc",
+        "sliceBytes": 101,
+        "sliceRawSha256": "619de20122be7aba813ca0565b4959247a54ca4021a99aff6d571139f494a3dc",
+        "sliceRawBytes": 101,
+        "sliceRawStartByte": 1260,
+        "sliceRawEndByte": 1361,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "465bdf60d0730ed2af3059f3895af89b1df9b592dfe770ecb75c46192cb45c0f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B009",
+        "headingPath": [
+          "常见使用案例",
+          "一次性脚本与自动化任务"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/04-cli-sessions.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/05-cli-interaction.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/07-cli-config-files.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/15-cli-mcp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S02B001",
+      "S02B010",
+      "S02B011",
+      "S03B001",
+      "S03B002",
+      "S03B010",
+      "S03B011",
+      "S03B012",
+      "S04B001",
+      "S04B002",
+      "S04B003",
+      "S05B001",
+      "S05B002",
+      "S05B003",
+      "S05B004",
+      "S05B005",
+      "S05B006",
+      "S06B001",
+      "S06B009",
+      "S07B001",
+      "S07B002",
+      "S08B001",
+      "S08B002",
+      "S08B003",
+      "S08B004",
+      "S08B022",
+      "S08B023",
+      "S09B001",
+      "S09B002",
+      "S10B001",
+      "S10B002",
+      "S10B003",
+      "S10B004",
+      "S10B005",
+      "S10B017",
+      "S10B018",
+      "S11B001",
+      "S11B002",
+      "S11B003",
+      "S12B001",
+      "S12B002",
+      "S12B005",
+      "S12B006",
+      "S12B007",
+      "S12B008",
+      "S12B010",
+      "S12B011",
+      "S12B012",
+      "S13B001",
+      "S13B002",
+      "S14B001",
+      "S15B001",
+      "S15B002",
+      "S16B001",
+      "S16B002",
+      "S17B001",
+      "S17B002",
+      "S18B001",
+      "S18B002",
+      "S19B001",
+      "S19B002",
+      "S19B003",
+      "S19B004",
+      "S19B005",
+      "S19B006",
+      "S19B007",
+      "S19B011",
+      "S19B012",
+      "S19B013",
+      "S19B014",
+      "S20B001",
+      "S20B002",
+      "S21B001",
+      "S21B002",
+      "S21B009",
+      "S22B001",
+      "S22B002",
+      "S23B001",
+      "S23B002",
+      "S24B001",
+      "S24B002",
+      "S25B001",
+      "S26B001",
+      "S26B002",
+      "S27B001",
+      "S28B001",
+      "S28B002",
+      "S28B003",
+      "S29B001",
+      "S29B002",
+      "S30B001",
+      "S30B002"
+    ],
+    "count": 93,
+    "sha256": "1c94945bc2b7824a30cd9d42388ffeac7d8d4cce90bdee8edc28764426defb39",
+    "preambleCount": 65,
+    "fineContainedCount": 28,
+    "perSource": [
+      {
+        "source": "agent/kimi/00-kimi-code-overview.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/01-cli-getting-started.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/02-cli-migration.md",
+        "count": 5
+      },
+      {
+        "source": "agent/kimi/03-cli-ides.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/04-cli-sessions.md",
+        "count": 6
+      },
+      {
+        "source": "agent/kimi/05-cli-interaction.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/06-cli-providers.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/07-cli-config-files.md",
+        "count": 6
+      },
+      {
+        "source": "agent/kimi/08-cli-env-vars.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/09-cli-overrides.md",
+        "count": 7
+      },
+      {
+        "source": "agent/kimi/10-cli-data-locations.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/11-cli-kimi-command.md",
+        "count": 9
+      },
+      {
+        "source": "agent/kimi/12-cli-slash-commands.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/13-cli-keyboard.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/14-cli-tools.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/15-cli-mcp.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/16-cli-skills.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/17-cli-agents.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/18-cli-hooks.md",
+        "count": 11
+      },
+      {
+        "source": "agent/kimi/19-cli-plugins.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/20-cli-use-cases.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/21-cli-goals.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/22-cli-themes.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/23-cli-kimi-acp.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/24-kimi-code-models.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/25-kimi-code-membership.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/26-kimi-code-faq.md",
+        "count": 1
+      },
+      {
+        "source": "agent/kimi/27-kimi-code-error-reference.md",
+        "count": 3
+      },
+      {
+        "source": "agent/kimi/28-third-party-claude-code.md",
+        "count": 2
+      },
+      {
+        "source": "agent/kimi/29-vscode-getting-started.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S12B007",
+      "S12B010",
+      "S19B004",
+      "S19B007",
+      "S19B014"
+    ],
+    "count": 5,
+    "denominator": 6
+  },
+  "groupedBlockOrder": [
+    "S03B002",
+    "S03B010",
+    "S03B011",
+    "S03B012",
+    "S10B017",
+    "S10B018",
+    "S12B006",
+    "S12B007",
+    "S12B010",
+    "S12B011",
+    "S12B012",
+    "S15B002",
+    "S19B004",
+    "S19B007",
+    "S19B011",
+    "S19B012",
+    "S19B013",
+    "S19B014",
+    "S21B009"
+  ]
+}
