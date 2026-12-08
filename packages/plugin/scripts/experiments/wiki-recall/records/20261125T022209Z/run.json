@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T022209Z",
+  "queryId": "q02",
+  "topicId": "kimi-cli-migration-and-unattended-safety",
+  "status": "error",
+  "error": "[wiki-recall] heading not found verbatim: \"permission\"",
+  "startedAt": "2026-11-25T02:22:09.354Z",
+  "finishedAt": "2026-11-25T02:23:00.647Z",
+  "q01RunId": "20261125T022038Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "20ab7488dbae1f4461a3dcf655357639bb17ed3598475a27d361416a4c6d7566",
+    "queries.json": "2ceb638a596f3cececf43d96343f2e4f045612c402f10f3a49a78e9c294f76a2",
+    "source-manifest.json": "9a5e90eda0e419175660b2e8f77dad01dbf12ce9fafd2a6d076651ae9d32a6e1",
+    "gold-blocks.json": "1ca82e266c8af3c1343ef39881e45ed3e595516c8da1a999f731b810d400ec24",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "ee838dcc811e1ae79fdecf88988515eabd237c4a38c6cb785f2f52f841d0eeb6",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] heading not found verbatim: \"permission\"",
+    "httpStatus": 200,
+    "responseSha256": "388945cb1c113807b74cf8d4d59be250a7c94663b34a9a1e1a1e545800443e73",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 30190,
+      "completionTokens": 2193,
+      "totalTokens": 32383
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"kimi-cli-migration-and-unattended-safety\",\n  \"slices\": [\n    {\n      \"source\": \"agent/kimi/02-cli-migration.md\",\n      \"start_heading\": \"如何迁移\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"说明从旧版 kimi-cli 迁移到新版的操作步骤及会话迁移选项。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/02-cli-migration.md\",\n      \"start_heading\": \"迁移会发生什么\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"明确迁移过程中哪些数据（配置、会话）会被保留，哪些（授权、插件）需要重新处理。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/09-cli-overrides.md\",\n      \"start_heading\": \"命令行选项\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"列出 CLI 命令行选项，特别是 -p 和 --yolo 的定义及互斥规则。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/09-cli-overrides.md\",\n      \"start_heading\": \"典型场景\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"展示文档中关于使用 --yolo 和 -p 进行批处理的示例，指出其与权限规则的潜在矛盾。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/11-cli-kimi-command.md\",\n      \"start_heading\": \"flag 冲突规则\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"明确指出 --prompt 不能与 --yolo 同时使用，且非交互模式固定为 auto 权限，纠正文档示例的错误。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/11-cli-kimi-command.md\",\n      \"start_heading\": \"非交互执行（`-p`）\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"解释 -p 模式下的权限行为（auto 策略、静态 deny 规则生效）及输出格式。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/05-cli-interaction.md\",\n      \"start_heading\": \"模式切换\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"定义 YOLO 和 Auto 模式的区别，特别是 YOLO 模式下敏感操作仍会询问，而 Auto 模式完全无人值守。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/07-cli-config-files.md\",\n      \"start_heading\": \"permission\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"说明 permission.rules 的配置方式，包括 allow/deny/ask 决策及匹配规则，这是非交互模式下安全边界的核心。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/18-cli-hooks.md\",\n      \"start_heading\": \"工作原理\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"解释 Hook 的退出码含义及 fail-open 机制，说明其作为安全防线的局限性。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    },\n    {\n      \"source\": \"agent/kimi/18-cli-hooks.md\",\n      \"start_heading\": \"示例：阻断危险 Shell 命令\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"提供使用 Hook 阻断危险命令的示例，并明确指出因 fail-open 设计，Hook 不应作为唯一安全防线。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/kimi/00-kimi-code-overview.md\",\n      \"reason\": \"仅包含高层概览和安装信息，未涉及迁移细节或非交互安全边界。\"\n    },\n    {\n      \"source\": \"agent/kimi/01-cli-getting-started.md\",\n      \"reason\": \"主要介绍安装和首次启动，未深入非交互模式的权限细节。\"\n    },\n    {\n      \"source\": \"agent/kimi/03-cli-ides.md\",\n      \"reason\": \"关于 IDE 集成，与 CLI 非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/04-cli-sessions.md\",\n      \"reason\": \"关于会话管理，未涉及非交互权限。\"\n    },\n    {\n      \"source\": \"agent/kimi/06-cli-providers.md\",\n      \"reason\": \"关于模型供应商配置，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/08-cli-env-vars.md\",\n      \"reason\": \"关于环境变量，虽涉及配置但未直接回答非交互权限矛盾。\"\n    },\n    {\n      \"source\": \"agent/kimi/10-cli-data-locations.md\",\n      \"reason\": \"关于数据路径，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/12-cli-slash-commands.md\",\n      \"reason\": \"关于 TUI 斜杠命令，非交互模式不使用 TUI 命令。\"\n    },\n    {\n      \"source\": \"agent/kimi/13-cli-keyboard.md\",\n      \"reason\": \"关于键盘快捷键，与非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/14-cli-tools.md\",\n      \"reason\": \"关于内置工具列表，虽提及默认审批，但权限规则配置在 config 文件中更关键。\"\n    },\n    {\n      \"source\": \"agent/kimi/15-cli-mcp.md\",\n      \"reason\": \"关于 MCP 配置，虽提及 YOLO 下 MCP 自动批准，但核心安全边界在通用权限规则。\"\n    },\n    {\n      \"source\": \"agent/kimi/16-cli-skills.md\",\n      \"reason\": \"关于 Skills 定义，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/17-cli-agents.md\",\n      \"reason\": \"关于 Agent 定义，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/19-cli-plugins.md\",\n      \"reason\": \"关于插件管理，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/20-cli-use-cases.md\",\n      \"reason\": \"关于使用案例，虽提及 --yolo 批处理，但缺乏权限细节和矛盾分析。\"\n    },\n    {\n      \"source\": \"agent/kimi/21-cli-goals.md\",\n      \"reason\": \"关于目标模式，虽提及非交互退出码，但非核心安全边界问题。\"\n    },\n    {\n      \"source\": \"agent/kimi/22-cli-themes.md\",\n      \"reason\": \"关于主题定制，与安全无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/23-cli-kimi-acp.md\",\n      \"reason\": \"关于 ACP 协议，与 CLI 非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/24-kimi-code-models.md\",\n      \"reason\": \"关于模型配置，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/25-kimi-code-membership.md\",\n      \"reason\": \"关于会员权益，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/26-kimi-code-faq.md\",\n      \"reason\": \"常见问题，未涉及非交互权限矛盾。\"\n    },\n    {\n      \"source\": \"agent/kimi/27-kimi-code-error-reference.md\",\n      \"reason\": \"错误参考，与安全边界无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/28-third-party-claude-code.md\",\n      \"reason\": \"关于 Claude Code 集成，与 Kimi CLI 非交互执行无关。\"\n    },\n    {\n      \"source\": \"agent/kimi/29-vscode-getting-started.md\",\n      \"reason\": \"关于 VS Code 插件，与 CLI 非交互执行无关。\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

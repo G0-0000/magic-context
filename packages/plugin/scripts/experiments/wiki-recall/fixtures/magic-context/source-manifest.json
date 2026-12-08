@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 32,
+  "total_bytes": 275584,
+  "documents": [
+    {
+      "slug": "agent/magic-context/classify-memories-status.md",
+      "bytes": 8682,
+      "sha256": "5f67eb1acff337acb4faa67329d911e0cf660e9f6f5300b87102c94b1cd6fe28"
+    },
+    {
+      "slug": "backend/magic-context/mc-两issue投递.md",
+      "bytes": 5137,
+      "sha256": "55339b0c9b2a25060d0db50756731b5bdcfc828a7c9c98cc94bf4b5c6a7291c3"
+    },
+    {
+      "slug": "backend/magic-context/upstream-contribution-process.md",
+      "bytes": 19858,
+      "sha256": "fe29bbec90eeae1b379c6d15a4097114c049e8dce3f5a4e58889e9d9918227d8"
+    },
+    {
+      "slug": "infra/magic-context/concepts/cache-architecture.md",
+      "bytes": 6446,
+      "sha256": "7a849f560c502806d215b545385d12371d4b2b615bfa011490bcfd630e702dd0"
+    },
+    {
+      "slug": "infra/magic-context/concepts/context-reduction.md",
+      "bytes": 9323,
+      "sha256": "ba4fcdff995faa9b00a822ab0e452af58f65bace65e9f8cf425e3804f5c49fbf"
+    },
+    {
+      "slug": "infra/magic-context/concepts/dreamer.md",
+      "bytes": 6923,
+      "sha256": "ab94c11f58f5f281a6b892cda61cf5e24e3afc1a0180c4a59ac8f62db30acff5"
+    },
+    {
+      "slug": "infra/magic-context/concepts/historian.md",
+      "bytes": 5429,  "sha256": "c4ac4ee3235ab10b5487d2382e89ca204927a0732520a55dd66fbf7f445b358b"
+    },
+    {
+      "slug": "infra/magic-context/concepts/memory.md",
+      "bytes": 5808,
+      "sha256": "f5600132b6965af19b4fd228450542a5831c570f71370b8ca2042f734256ca83"
+    },
+    {
+      "slug": "infra/magic-context/concepts/mural.md",
+      "bytes": 4318,
+      "sha256": "eac3a7979ff36f03ac624ccc1c068021f51e78e92e1ba9c560a74e8d25865d6d"
+    },
+    {
+      "slug": "infra/magic-context/concepts/overview.md",
+      "bytes": 6135,
+      "sha256": "9d2781ec34b63b04d2ec0ca17589d8afd90a251fd86f87c9970ebe9e4a5e45f7"
+    },
+    {
+      "slug": "infra/magic-context/concepts/session-modes.md",
+      "bytes": 6100,
+      "sha256": "898b431e0f9d15d1b41aa48703e4222e825d59ddc71f91d5a982f19c92b7e427"
+    },
+    {
+      "slug": "infra/magic-context/getting-started/first-session.md",
+      "bytes": 5492,
+      "sha256": "192af2e6d2a40b0826d2bfd4fc95ae027d001c05370407654b17ef8d80150c6c"
+    },
+    {
+      "slug": "infra/magic-context/getting-started/installation.md",
+      "bytes": 6989,
+      "sha256": "155b3c40e2cb0dc1dd19bcf096e7315bd88d63aa2a886a219be0ea3121e30df0"
+    },
+    {
+      "slug": "infra/magic-context/getting-started/introduction.md",
+      "bytes": 3028,
+      "sha256": "6ed4edf4431d1075fb1ef9841f1630973ad4e92082c36af4564b61bd426215ce"
+    },
+    {
+      "slug": "infra/magic-context/getting-started/migrating-between-harnesses.md",
+      "bytes": 3538,
+      "sha256": "3435e25480e9452da0e2fc022bb922415f5b224e701b1062fb2c6b77238d04b1"
+    },
+    {
+      "slug": "infra/magic-context/help/compatibility.md",
+      "bytes": 4116,
+      "sha256": "ae18237ef9c7e303a292f6d0d9f1e1ad5928c9346b3a8c7f5f623048bcee326f"
+    },
+    {
+      "slug": "infra/magic-context/help/faq.md",
+      "bytes": 8497,
+      "sha256": "30a1e11865643621cf4c2e17ed9e5b7d6056f30afb6d51ba9ff801eaa10b4d90"
+    },
+    {
+      "slug": "infra/magic-context/help/troubleshooting.md",
+      "bytes": 7989,
+      "sha256": "d1324b53d14126b2ec242d50b5a321cbd805436f348c92e584a948e5ddd233b2"
+    },
+    {
+      "slug": "infra/magic-context/index.md",
+      "bytes": 1874,
+      "sha256": "8997cf28221fc0faca779680bf5df9fc83d3eb54040d4c9c9bbc1492a003bb58"
+    },
+    {
+      "slug": "infra/magic-context/index.mdx",
+      "bytes": 6823,
+      "sha256": "e2cc3b6a5027c6d0336c8c6d1568ece89edc4267b22e0bfbf033e7de7b0f276c"
+    },
+    {
+      "slug": "infra/magic-context/reference/commands.md",
+      "bytes": 7581,
+      "sha256": "a031b1072a115d2992c129e866fcb54ca181a5be35f41afddb06f34c19ad0b07"
+    },
+    {
+      "slug": "infra/magic-context/reference/configuration.md",
+      "bytes": 38544,
+      "sha256": "ac29eb9c8a8c09a1b13ac7338e3bfb48c6c8248231deb038af887263ae3d5df6"
+    },
+    {
+      "slug": "infra/magic-context/reference/dashboard.md",
+      "bytes": 10325,
+      "sha256": "056515ff28802f2f6ce51e77c6cfe19888c287fe39a186893cf260edbcab0d21"
+    },
+    {
+      "slug": "infra/magic-context/reference/tools.md",
+      "bytes": 7580,
+      "sha256": "a153159923fa363aef0694ca50f484b882264baa0945aa9c1b96e763c727150d"
+    },
+    {
+      "slug": "infra/magic-context/reference/tui-sidebar.md",
+      "bytes": 3596,
+      "sha256": "2b4fb8ed5e060524cb294ee3d4bf92d848dd49c14035746373a7af2124cbc1c4"
+    },
+    {
+      "slug": "infra/magic-context/rerank.md",
+      "bytes": 12440,
+      "sha256": "33907f70e385a849e04853408a60f4450dd76dad380c351af2a2499f3a1fc8ed"
+    },
+    {
+      "slug": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+      "bytes": 3151,
+      "sha256": "77a4e42dfc4f772196207c5d6c7e2115cca369a1a1ea23ab80908b8140e3d2ae"
+    },
+    {
+      "slug": "plugin/magic-context/created-at-schema-units.md",
+      "bytes": 4678,
+      "sha256": "76d4e3cd0e29f26b59fd8e7f59ebfa1bc3269c0f23f3b88c2b0e5a28c4b76266"
+    },
+    {
+      "slug": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+      "bytes": 5386,
+      "sha256": "85565ed08ab7e053ea1a7c26efe02dd1a8380afae5fdb2233f39044e3f93860f"
+    },
+    {
+      "slug": "plugin/magic-context/memory-mess-diagnosis.md",
+      "bytes": 13450,
+      "sha256": "a4ccceb5999ddc2fbdd8d6826d048a4bdd75e80b9ac83b836debf3838b9ff1ef"
+    },
+    {
+      "slug": "plugin/magic-context/six-category-prompt-locations.md",
+      "bytes": 22767,
+      "sha256": "cb35d6c4259df6df67b07553417744abb59d474e808632c75a9780496f9dc54f"
+    },
+    {
+      "slug": "plugin/magic-context/subagent-inject-review.md",
+      "bytes": 13581,
+      "sha256": "eaf882344fd3566a38e8c7ef25a03345087f4e62ace7f89cf7c5f8185fa97aec"
+    }
+  ]
+}

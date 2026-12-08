@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "Anchor-based gold frozen before any model run. Anchors are unique verbatim substrings and resolve against all supplied source blocks; IDs are computed from source order.",
+  "blocks": [
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "Parent hash value: The hash value of the parent hash block.",
+      "note": "块哈希含父块哈希，因而绑定完整前缀。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "Block tokens: A tuple of tokens in this block.",
+      "note": "块哈希含当前块 token。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "Extra hashes: Other values required to make this block unique",
+      "note": "附加哈希区分 LoRA、多模态与隔离盐等。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "We only cache full blocks.",
+      "note": "仅完整块参与缓存。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "As of v0.11, the default hashing algorithm is `sha256`",
+      "note": "此前碰撞保证不同；v0.11 起默认 sha256，不能泛化为所有历史版本。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "Hashes may not be reproducible across different Python or vLLM versions.",
+      "note": "默认 sha256 用 pickle，跨 Python/vLLM 版本未必可复现。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "`sha256_cbor`: Uses `cbor2`",
+      "note": "跨环境确定性可选 sha256_cbor。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/design/prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching"
+      ],
+      "anchor": "By including a `cache_salt` in the request",
+      "note": "cache_salt 注入首块，同盐才能共享，隔离信任组并缓解计时侧信道。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/automatic_prefix_caching.md",
+      "headingPath": [
+        "Automatic Prefix Caching",
+        "Limits"
+      ],
+      "anchor": "APC only reduces the time of processing the queries",
+      "note": "只减少 prefill，不减少 decode；无共享前缀或生成占主导时收益有限。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide"
+      ],
+      "anchor": "which extends the prefix cache by offloading completed KV blocks",
+      "note": "完成的 KV 块异步卸载到 CPU/次级，命中再提升回 GPU。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide"
+      ],
+      "anchor": "The `OffloadingConnector` currently supports CUDA, ROCm, and XPU only.",
+      "note": "限定 OffloadingConnector 本身支持的平台。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide",
+        "Overview"
+      ],
+      "anchor": "`TieringOffloadingSpec`: multi-tier.",
+      "note": "多层方案为 CPU 主层加至少一个次级层。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide",
+        "Overview"
+      ],
+      "anchor": "Only the CPU primary tier has direct GPU access.",
+      "note": "GPU 与文件系统等次级层之间必须经过 CPU。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide",
+        "`kv_connector_extra_config` Reference"
+      ],
+      "anchor": "| `offload_prompt_only` | no | `true`",
+      "note": "默认只卸载 prefill 块；表中另有块大小和全工作进程 CPU 总预算约束。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide",
+        "Secondary Tiers",
+        "Filesystem (FS)",
+        "On-Disk Layout"
+      ],
+      "anchor": "Runs with the same configuration share the same subdirectory",
+      "note": "共享 root_dir 时按模型、块大小、并行度、dtype 等配置摘要分目录。"
+    },
+    {
+      "queryId": "vl01",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/kv_offloading_usage.md",
+      "headingPath": [
+        "KV Offloading Usage Guide",
+        "Secondary Tiers",
+        "Filesystem (FS)",
+        "Cross-Process Sharing"
+      ],
+      "anchor": "each process initializes `NONE_HASH`",
+      "note": "共享文件系统的各进程必须固定相同 PYTHONHASHSEED，避免种子不同。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/disagg_prefill.md",
+      "headingPath": [
+        "Disaggregated Prefilling (experimental)"
+      ],
+      "anchor": "This feature is experimental and subject to change.",
+      "note": "P/D 分离在来源快照中为实验功能。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/disagg_prefill.md",
+      "headingPath": [
+        "Disaggregated Prefilling (experimental)",
+        "Why disaggregated prefilling?"
+      ],
+      "anchor": "Disaggregated prefill DOES NOT improve throughput.",
+      "note": "来源明确称分离预填充不提高吞吐；不能与可能改善 TTFT 的双向复用混同。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Model Architecture x Capability"
+      ],
+      "anchor": "| Encoder-Decoder | ❌ | ❌ | ❌",
+      "note": "基本 P/D 的架构矩阵：多模态未验证、encoder-decoder 不支持；其他列的角标另有限制。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Configuration Notes",
+        "What must match between P and D"
+      ],
+      "anchor": "a **compatibility hash** is checked during handshake.",
+      "note": "默认握手执行兼容性哈希检查。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Configuration Notes",
+        "What must match between P and D"
+      ],
+      "anchor": "- vLLM version and NIXL connector version",
+      "note": "P/D vLLM 与连接器版本须一致。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Configuration Notes",
+        "What must match between P and D"
+      ],
+      "anchor": "- Model (architecture, dtype, number of KV heads",
+      "note": "P/D 模型结构、dtype、KV 头数和大小、层数须一致。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Configuration Notes",
+        "What must match between P and D"
+      ],
+      "anchor": "- Attention backend",
+      "note": "P/D attention backend 须一致。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_compatibility.md",
+      "headingPath": [
+        "NixlConnector Compatibility Matrix",
+        "Configuration Notes",
+        "What must match between P and D"
+      ],
+      "anchor": "- KV cache dtype (`cache_dtype`)",
+      "note": "P/D KV cache dtype 须一致。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)"
+      ],
+      "anchor": "Bidirectional KV transfer lets P **pull** existing KV blocks from D",
+      "note": "首轮 D 从 P 拉取，后续 P 可从 D 拉旧块再算新 token；文档称可降低长前缀 TTFT。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "How it works"
+      ],
+      "anchor": "The feature relies on a **stateful proxy**",
+      "note": "有状态代理保存并向下一轮 P 转发 D 的 kv_transfer_params。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Configuration"
+      ],
+      "anchor": "Enable bidirectional KV transfer by setting `bidirectional_kv_xfer`",
+      "note": "P、D 两端都需开启 bidirectional_kv_xfer。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Configuration"
+      ],
+      "anchor": "| `kv_recompute_threshold` | `64`",
+      "note": "默认仅远端 token 数达到 64 才拉取，否则重算；D 侧默认 TTL 480 秒且不续租。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Client usage"
+      ],
+      "anchor": "Without it, the proxy cannot link turns and falls back to full recomputation.",
+      "note": "示例代理依靠 conversation_id 串联跨轮；缺失时全量重算。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Limitations"
+      ],
+      "anchor": "Currently supported on CUDA with device-buffer KV cache.",
+      "note": "双向功能当前仅 CUDA device-buffer；不能外推到通用 Nixl 或 OffloadingConnector。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Limitations"
+      ],
+      "anchor": "If the client strips thinking traces from the conversation",
+      "note": "推理模型若移除中间 thinking，则位置不一致，拉取旧 KV 可能导致错误结果。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Bidirectional KV Transfer (Multi-turn)",
+        "Limitations"
+      ],
+      "anchor": "We currently assume the router is able to detect such mismatch across turns.",
+      "note": "文档假设路由器能检测跨轮错配，不是保证服务自动验证。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/features/nixl_connector_usage.md",
+      "headingPath": [
+        "NixlConnector Usage Guide",
+        "Multi-Instance Setup",
+        "KV Role Options"
+      ],
+      "anchor": "`kv_role=\"kv_both\"` is deprecated for NixlConnector.",
+      "note": "Nixl 角色应为 P 的 kv_producer 与 D 的 kv_consumer；旧 kv_both 已弃用，不推广至 OffloadingConnector。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/serving/data_parallel_deployment.md",
+      "headingPath": [
+        "Data Parallel Deployment"
+      ],
+      "anchor": "Each DP engine has an independent KV cache",
+      "note": "各 DP 引擎的 KV 缓存独立，相同前缀路由会影响命中。"
+    },
+    {
+      "queryId": "vl02",
+      "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "source": "backend/vllm/serving/data_parallel_deployment.md",
+      "headingPath": [
+        "Data Parallel Deployment",
+        "Internal Load Balancing"
+      ],
+      "anchor": "Currently, the internal DP load balancing is done within the API server process(es)",
+      "note": "当前内部均衡按运行/等待队列，不是按 KV 缓存；缓存感知是未来可改进项。"
+    }
+  ]
+}

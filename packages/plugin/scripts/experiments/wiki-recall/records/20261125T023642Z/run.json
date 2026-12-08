@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T023642Z",
+  "queryId": "ps02",
+  "topicId": "pi-subagents-env-restart",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T02:36:42.971Z",
+  "finishedAt": "2026-11-25T02:37:08.932Z",
+  "q01RunId": "20261125T023541Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "499b1a0d6647853208341c7c6ab331fd5ffee8985433b155276fddb97aab1a4a",
+    "queries.json": "e8b9d46f6eac314da1cbb2bf2d5a2de08c9c4e0b5da7eb689e9989f293ee1b38",
+    "source-manifest.json": "6fd441417ae3f9a9595beaff9cadb3b83ca830f44b7c371d002afbc2b29073a6",
+    "gold-blocks.json": "d14d3896908f1e6d9efc8033a94501d198e9fe523cb9b04c52d831df6a29698b",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "8e2dc12362396263c115101d16bf82546b18295cb9aef5c48a5d002cea016413",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "393232d877c77ac4d1dff95bce717dbca8874dedbedfdec56210c6d3d2901f8f",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 15424,
+      "completionTokens": 385,
+      "totalTokens": 15809
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"pi-subagents-env-restart\",\n  \"slices\": [\n    {\n      \"source\": \"agent/pi-subagents/pi-subagent-child-env.md\",\n      \"start_heading\": \"5. 假设排除后的下一步\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how residual PI_SUBAGENT_CHILD in the startup environment prevents extension registration and why this does not prove the root cause of sporadic failures.\",\n      \"evidence_type\": \"hypothesis\",\n      \"query_hints\": [\n        \"ps02\"\n      ]\n    },\n    {\n      \"source\": \"agent/pi-subagents/web-tools-abort-after-restart.md\",\n      \"start_heading\": \"结论\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Reports that web_search and web_fetch failures were resolved after a restart, demonstrating self-healing but not proving the underlying root cause.\",\n      \"evidence_type\": \"runtime-observation\",\n      \"query_hints\": [\n        \"ps02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/pi-subagents/subagent-child-env-scope.md\",\n      \"reason\": \"Contains duplicate analysis of PI_SUBAGENT_CHILD scope and startup environment hypotheses already covered by pi-subagent-child-env.md.\"\n    },\n    {\n      \"source\": \"agent/pi-subagents/session-start-no-refire.md\",\n      \"reason\": \"Focuses on session_start event isolation and extension runner mechanics, which are not directly relevant to the specific query about PI_SUBAGENT_CHILD environment residue and web tool restart behavior.\"\n    }\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/pi-subagents/pi-subagent-child-env.md",
+        "start_heading": "5. 假设排除后的下一步",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Explains how residual PI_SUBAGENT_CHILD in the startup environment prevents extension registration and why this does not prove the root cause of sporadic failures.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ps02"
+        ],
+        "startLine": 122,
+        "endLine": 132,
+        "heading": "5. 假设排除后的下一步",
+        "headingLevel": 2,
+        "sliceSha256": "539d6e8cc941170ffa1552158cf2bdfb44d648b9d1e786a7690d7294f461ff8c",
+        "sliceBytes": 1967,
+        "sliceRawSha256": "539d6e8cc941170ffa1552158cf2bdfb44d648b9d1e786a7690d7294f461ff8c",
+        "sliceRawBytes": 1967,
+        "sliceRawStartByte": 9374,
+        "sliceRawEndByte": 11341,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "1899e06271d7b6635ed4544269d8380cfb93efdccfa45c9b4c1ba7cacc79caf6",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+        "start_heading": "结论",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Reports that web_search and web_fetch failures were resolved after a restart, demonstrating self-healing but not proving the underlying root cause.",
+        "evidence_type": "runtime-observation",
+        "query_hints": [
+          "ps02"
+        ],
+        "startLine": 44,
+        "endLine": 49,
+        "heading": "结论",
+        "headingLevel": 2,
+        "sliceSha256": "6b6009120b834366d6bfd4a2a8d8686d21cf3df69ef157765906fca93c54d50c",
+        "sliceBytes": 398,
+        "sliceRawSha256": "6b6009120b834366d6bfd4a2a8d8686d21cf3df69ef157765906fca93c54d50c",
+        "sliceRawBytes": 398,
+        "sliceRawStartByte": 1600,
+        "sliceRawEndByte": 1998,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "9856608a8c3456f5c8f433ca407c04a1bd032b49ceda05ed4ecb93ce5fef4133",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/pi-subagents/subagent-child-env-scope.md",
+        "reason": "Contains duplicate analysis of PI_SUBAGENT_CHILD scope and startup environment hypotheses already covered by pi-subagent-child-env.md."
+      },
+      {
+        "source": "agent/pi-subagents/session-start-no-refire.md",
+        "reason": "Focuses on session_start event isolation and extension runner mechanics, which are not directly relevant to the specific query about PI_SUBAGENT_CHILD environment residue and web tool restart behavior."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "483531b5faab3032017f89b532cb4a61e5f9efffede7f074315990de2b65ff89",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 1913,
+      "completionTokens": 71,
+      "totalTokens": 1984
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"pi-subagents-env-restart\",\n  \"blocks\": [\n    \"S01B047\",\n    \"S04B009\",\n    \"S04B010\",\n    \"S04B011\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/pi-subagents/pi-subagent-child-env.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 128,
+        "endLine": 128,
+        "heading": "5. 假设排除后的下一步",
+        "headingLevel": null,
+        "sliceSha256": "fdb5a6e15b0d4df873a447b79baeeb4a2fb4c1028f033ffc5ac90558db7617b5",
+        "sliceBytes": 449,
+        "sliceRawSha256": "fdb5a6e15b0d4df873a447b79baeeb4a2fb4c1028f033ffc5ac90558db7617b5",
+        "sliceRawBytes": 449,
+        "sliceRawStartByte": 9862,
+        "sliceRawEndByte": 10311,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "1899e06271d7b6635ed4544269d8380cfb93efdccfa45c9b4c1ba7cacc79caf6",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S01B047",
+        "headingPath": [
+          "验证报告：PI_SUBAGENT_CHILD 环境变量泄漏回主会话假设",
+          "5. 假设排除后的下一步"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 1,
+        "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 46,
+        "endLine": 46,
+        "heading": "结论",
+        "headingLevel": null,
+        "sliceSha256": "43a75b2d5a478418094dcfc80fad67c74f8c0fd56898326e50ce62b8acf6e8aa",
+        "sliceBytes": 82,
+        "sliceRawSha256": "43a75b2d5a478418094dcfc80fad67c74f8c0fd56898326e50ce62b8acf6e8aa",
+        "sliceRawBytes": 82,
+        "sliceRawStartByte": 1611,
+        "sliceRawEndByte": 1693,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "9856608a8c3456f5c8f433ca407c04a1bd032b49ceda05ed4ecb93ce5fef4133",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S04B009",
+        "headingPath": [
+          "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+          "结论"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 2,
+        "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 47,
+        "endLine": 47,
+        "heading": "结论",
+        "headingLevel": null,
+        "sliceSha256": "51ed177fd3cb16fa259c3744462d52d53ef0ba847060a796a0cb10baeced4265",
+        "sliceBytes": 132,
+        "sliceRawSha256": "51ed177fd3cb16fa259c3744462d52d53ef0ba847060a796a0cb10baeced4265",
+        "sliceRawBytes": 132,
+        "sliceRawStartByte": 1694,
+        "sliceRawEndByte": 1826,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "9856608a8c3456f5c8f433ca407c04a1bd032b49ceda05ed4ecb93ce5fef4133",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S04B010",
+        "headingPath": [
+          "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+          "结论"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 3,
+        "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 48,
+        "endLine": 48,
+        "heading": "结论",
+        "headingLevel": null,
+        "sliceSha256": "db4223e33460f3e32168cd326439c3930936481f5910f1e77897e6a56983abd7",
+        "sliceBytes": 170,
+        "sliceRawSha256": "db4223e33460f3e32168cd326439c3930936481f5910f1e77897e6a56983abd7",
+        "sliceRawBytes": 170,
+        "sliceRawStartByte": 1827,
+        "sliceRawEndByte": 1997,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "9856608a8c3456f5c8f433ca407c04a1bd032b49ceda05ed4ecb93ce5fef4133",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S04B011",
+        "headingPath": [
+          "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+          "结论"
+        ],
+        "blockType": "list-item"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/pi-subagents/session-start-no-refire.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/pi-subagents/subagent-child-env-scope.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B045",
+      "S01B046",
+      "S01B047",
+      "S01B048",
+      "S01B049",
+      "S01B050",
+      "S02B001",
+      "S03B001",
+      "S03B002",
+      "S03B003",
+      "S04B009",
+      "S04B010",
+      "S04B011"
+    ],
+    "count": 16,
+    "sha256": "b9c92de05d1985d827388f282460985dc0d5c0bfd048cc16a2f31c983177f17a",
+    "preambleCount": 7,
+    "fineContainedCount": 9,
+    "perSource": [
+      {
+        "source": "agent/pi-subagents/pi-subagent-child-env.md",
+        "count": 9
+      },
+      {
+        "source": "agent/pi-subagents/session-start-no-refire.md",
+        "count": 1
+      },
+      {
+        "source": "agent/pi-subagents/subagent-child-env-scope.md",
+        "count": 3
+      },
+      {
+        "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+        "count": 3
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S04B011"
+    ],
+    "count": 1,
+    "denominator": 4
+  },
+  "groupedBlockOrder": [
+    "S01B047",
+    "S04B009",
+    "S04B010",
+    "S04B011"
+  ]
+}

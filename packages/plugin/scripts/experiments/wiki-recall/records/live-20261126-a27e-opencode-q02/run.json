@@ -1,0 +1,1668 @@
+{
+  "schemaVersion": 1,
+  "runId": "live-20261126-a27e-opencode-q02",
+  "queryId": "q02",
+  "topicId": "opencode-permissions-and-policies",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-26T15:44:19.581Z",
+  "finishedAt": "2026-11-26T15:45:07.448Z",
+  "q01RunId": "live-20261126-a27e-opencode-q01",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "157b4598e9c867389549196183b9cbc44db1718e3fbf10d70b009f8b4b56cba2",
+    "queries.json": "17f061f74324ac67157dcdf6c16a03b452ef8bc9b5a6148424ca6282caa9df05",
+    "source-manifest.json": "f1c6104cfa4e4908848fc81e2821f4a5f065c706fbe5b29e3a9813c911b959a8",
+    "gold-blocks.json": "d4422490dbd2f84418c2cc1e54ef7332f26bf556db3368a700ddc3ef2c2d42aa",
+    "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "e275239ba1064ab4af264d7495d9178635359802bef297109e8b871a45aaf3be",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "1fc0cd8d10639292bdef696d23abf16de7137ac800fc09bc9f9655776592e6ef",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 56362,
+      "completionTokens": 28,
+      "totalTokens": 56390
+    },
+    "rawModelOutput": "{\"ids\":[173,172,55,62,69,146,14]}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/opencode/policies.md",
+        "start_heading": "Rule Order",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 19,
+        "endLine": 49,
+        "heading": "Rule Order",
+        "headingLevel": 2,
+        "sliceSha256": "beb0b45c798b161032d8128b355ee66ab3253b34c820f9f4756f2290053df34c",
+        "sliceBytes": 861,
+        "sliceRawSha256": "beb0b45c798b161032d8128b355ee66ab3253b34c820f9f4756f2290053df34c",
+        "sliceRawBytes": 861,
+        "sliceRawStartByte": 827,
+        "sliceRawEndByte": 1688,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "agent/opencode/policies.md",
+        "start_heading": "Available Policies",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 8,
+        "endLine": 18,
+        "heading": "Available Policies",
+        "headingLevel": 2,
+        "sliceSha256": "17b4eb7bdbe7bec0785873e56eae5158935d77304b4378e71ba4f6d46f12c812",
+        "sliceBytes": 394,
+        "sliceRawSha256": "17b4eb7bdbe7bec0785873e56eae5158935d77304b4378e71ba4f6d46f12c812",
+        "sliceRawBytes": 394,
+        "sliceRawStartByte": 432,
+        "sliceRawEndByte": 826,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 2,
+        "source": "agent/opencode/config.md",
+        "start_heading": "Locations",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 6,
+        "endLine": 84,
+        "heading": "Locations",
+        "headingLevel": 2,
+        "sliceSha256": "60575ce8f9c7f1ed42e282ff569938a236e84433eb83ad2e1553f25d857ebeef",
+        "sliceBytes": 2451,
+        "sliceRawSha256": "60575ce8f9c7f1ed42e282ff569938a236e84433eb83ad2e1553f25d857ebeef",
+        "sliceRawBytes": 2451,
+        "sliceRawStartByte": 98,
+        "sliceRawEndByte": 2549,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 3,
+        "source": "agent/opencode/config.md",
+        "start_heading": "Policies",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 139,
+        "endLine": 194,
+        "heading": "Policies",
+        "headingLevel": 3,
+        "sliceSha256": "b0a34fb8748a6f7bb95c65048fbe77141b6ad6f1eaa722a32a0edaab6161f5a8",
+        "sliceBytes": 1660,
+        "sliceRawSha256": "b0a34fb8748a6f7bb95c65048fbe77141b6ad6f1eaa722a32a0edaab6161f5a8",
+        "sliceRawBytes": 1660,
+        "sliceRawStartByte": 4137,
+        "sliceRawEndByte": 5797,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 4,
+        "source": "agent/opencode/config.md",
+        "start_heading": "Permissions",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 309,
+        "endLine": 327,
+        "heading": "Permissions",
+        "headingLevel": 3,
+        "sliceSha256": "ca4f18ecd7fcccc8b4348872098a0ef0bc98dcd67c407aa23604c32872cbcd79",
+        "sliceBytes": 436,
+        "sliceRawSha256": "ca4f18ecd7fcccc8b4348872098a0ef0bc98dcd67c407aa23604c32872cbcd79",
+        "sliceRawBytes": 436,
+        "sliceRawStartByte": 9216,
+        "sliceRawEndByte": 9652,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 5,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": "Granular Rules (Object Syntax)",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 27,
+        "endLine": 105,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": 2,
+        "sliceSha256": "dd55f4c5d4ec8afb77dec846fa289a0d1d3479a6da94ffad38fcae0ae7e4c20b",
+        "sliceBytes": 2600,
+        "sliceRawSha256": "dd55f4c5d4ec8afb77dec846fa289a0d1d3479a6da94ffad38fcae0ae7e4c20b",
+        "sliceRawBytes": 2600,
+        "sliceRawStartByte": 978,
+        "sliceRawEndByte": 3578,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 6,
+        "source": "agent/opencode/agents.md",
+        "start_heading": "Tools (deprecated)",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "q02"
+        ],
+        "startLine": 149,
+        "endLine": 206,
+        "heading": "Tools (deprecated)",
+        "headingLevel": 3,
+        "sliceSha256": "20fc38500c39c7669d8614a7b5a320a2acbb4d4dd3f071bc109717822ae65628",
+        "sliceBytes": 1361,
+        "sliceRawSha256": "20fc38500c39c7669d8614a7b5a320a2acbb4d4dd3f071bc109717822ae65628",
+        "sliceRawBytes": 1361,
+        "sliceRawStartByte": 4296,
+        "sliceRawEndByte": 5657,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "5f257265e7bded04d3bbc5bef643c349b107fe5658b46683653b17a3fdc49baa",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/opencode/acp.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/tools.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "reason": "No passage ID selected for this source."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "f3a4e4a77048ea124e887036038016d7dbad6dfcf72ada1cf365645cfffb5424",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 14344,
+      "completionTokens": 292,
+      "totalTokens": 14636
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"opencode-permissions-and-policies\",\n  \"blocks\": [\n    \"S05B003\",\n    \"S05B004\",\n    \"S05B005\",\n    \"S05B012\",\n    \"S05B035\",\n    \"S05B036\",\n    \"S21B001\",\n    \"S21B002\",\n    \"S21B009\",\n    \"S21B010\",\n    \"S21B011\",\n    \"S21B012\",\n    \"S21B013\",\n    \"S21B014\",\n    \"S21B015\",\n    \"S23B001\",\n    \"S23B002\",\n    \"S23B003\",\n    \"S23B004\",\n    \"S23B006\",\n    \"S23B007\",\n    \"S23B008\",\n    \"S23B009\",\n    \"S23B010\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 11,
+        "endLine": 13,
+        "heading": "Locations",
+        "headingLevel": null,
+        "sliceSha256": "6e7fd4d148e920594a06fb85348e8c70cd83c923a9a779c706e60d7158559ecb",
+        "sliceBytes": 70,
+        "sliceRawSha256": "6e7fd4d148e920594a06fb85348e8c70cd83c923a9a779c706e60d7158559ecb",
+        "sliceRawBytes": 70,
+        "sliceRawStartByte": 221,
+        "sliceRawEndByte": 291,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B003",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Locations"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 1,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 15,
+        "endLine": 15,
+        "heading": "Locations",
+        "headingLevel": null,
+        "sliceSha256": "5955bcdb1d6d51d189efc3c1ee34e83736cf6e8ea09dc95813bac522f917a7c8",
+        "sliceBytes": 233,
+        "sliceRawSha256": "5955bcdb1d6d51d189efc3c1ee34e83736cf6e8ea09dc95813bac522f917a7c8",
+        "sliceRawBytes": 233,
+        "sliceRawStartByte": 293,
+        "sliceRawEndByte": 526,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B004",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Locations"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 2,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 17,
+        "endLine": 17,
+        "heading": "Locations",
+        "headingLevel": null,
+        "sliceSha256": "cb971d557e0fae56f3623ba469b2734d6fb6d41780bb8c47e1b1ffad006b17d8",
+        "sliceBytes": 179,
+        "sliceRawSha256": "cb971d557e0fae56f3623ba469b2734d6fb6d41780bb8c47e1b1ffad006b17d8",
+        "sliceRawBytes": 179,
+        "sliceRawStartByte": 528,
+        "sliceRawEndByte": 707,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B005",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Locations"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 3,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 57,
+        "endLine": 57,
+        "heading": "Per project",
+        "headingLevel": null,
+        "sliceSha256": "c19b13a3d2abacf352d331f687142525e195aaf7bd8c6beb06fbe4987f308c67",
+        "sliceBytes": 158,
+        "sliceRawSha256": "c19b13a3d2abacf352d331f687142525e195aaf7bd8c6beb06fbe4987f308c67",
+        "sliceRawBytes": 158,
+        "sliceRawStartByte": 1545,
+        "sliceRawEndByte": 1703,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B012",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Locations",
+          "Per project"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 4,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 141,
+        "endLine": 141,
+        "heading": "Policies",
+        "headingLevel": null,
+        "sliceSha256": "12566b77c849d87750a4c6616ea3e730dacb0cab5ab2468a513465b70ea1aed9",
+        "sliceBytes": 163,
+        "sliceRawSha256": "12566b77c849d87750a4c6616ea3e730dacb0cab5ab2468a513465b70ea1aed9",
+        "sliceRawBytes": 163,
+        "sliceRawStartByte": 4151,
+        "sliceRawEndByte": 4314,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B035",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Schema",
+          "Policies"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 5,
+        "source": "agent/opencode/config.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 143,
+        "endLine": 156,
+        "heading": "Policies",
+        "headingLevel": null,
+        "sliceSha256": "589397fb8d500c928ae3a7b970574462d5c16f706160040cafb6111528e0eb92",
+        "sliceBytes": 238,
+        "sliceRawSha256": "589397fb8d500c928ae3a7b970574462d5c16f706160040cafb6111528e0eb92",
+        "sliceRawBytes": 238,
+        "sliceRawStartByte": 4316,
+        "sliceRawEndByte": 4554,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S05B036",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/config",
+          "Schema",
+          "Policies"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 6,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 3,
+        "endLine": 3,
+        "heading": "Source: https://opencode.ai/docs/permissions",
+        "headingLevel": null,
+        "sliceSha256": "a5714336dd82c479fe9b39c9911cca2123705c0de4966d3d21766357cff77971",
+        "sliceBytes": 123,
+        "sliceRawSha256": "a5714336dd82c479fe9b39c9911cca2123705c0de4966d3d21766357cff77971",
+        "sliceRawBytes": 123,
+        "sliceRawStartByte": 48,
+        "sliceRawEndByte": 171,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B001",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 7,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "Source: https://opencode.ai/docs/permissions",
+        "headingLevel": null,
+        "sliceSha256": "8b106b3c63cd8df4a8184305b38c62550b527802844150aabb0cec1f200ef3cc",
+        "sliceBytes": 173,
+        "sliceRawSha256": "8b106b3c63cd8df4a8184305b38c62550b527802844150aabb0cec1f200ef3cc",
+        "sliceRawBytes": 173,
+        "sliceRawStartByte": 173,
+        "sliceRawEndByte": 346,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B002",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 8,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 29,
+        "endLine": 29,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "7c52716cd57f7dcf2b15776fce89763c4b4d500fbe83ac1fc693e82b0a6a49bb",
+        "sliceBytes": 95,
+        "sliceRawSha256": "7c52716cd57f7dcf2b15776fce89763c4b4d500fbe83ac1fc693e82b0a6a49bb",
+        "sliceRawBytes": 95,
+        "sliceRawStartByte": 1013,
+        "sliceRawEndByte": 1108,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B009",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 9,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 31,
+        "endLine": 48,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "74d09d20477ebc2af29750695f96fe44bf5f8e0d9935560bcbf7544223517716",
+        "sliceBytes": 332,
+        "sliceRawSha256": "74d09d20477ebc2af29750695f96fe44bf5f8e0d9935560bcbf7544223517716",
+        "sliceRawBytes": 332,
+        "sliceRawStartByte": 1110,
+        "sliceRawEndByte": 1442,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B010",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 10,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 50,
+        "endLine": 50,
+        "heading": "Granular Rules (Object Syntax)",
+        "headingLevel": null,
+        "sliceSha256": "70c159137dbc2d9030d72c2d2b4130ba931ee4601a3f18f59096893c1dacb060",
+        "sliceBytes": 171,
+        "sliceRawSha256": "70c159137dbc2d9030d72c2d2b4130ba931ee4601a3f18f59096893c1dacb060",
+        "sliceRawBytes": 171,
+        "sliceRawStartByte": 1444,
+        "sliceRawEndByte": 1615,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B011",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 11,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 54,
+        "endLine": 54,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "2e2131a575a8888173b03781833aa4b6642e7a687631625f2f8a214f128185b0",
+        "sliceBytes": 49,
+        "sliceRawSha256": "2e2131a575a8888173b03781833aa4b6642e7a687631625f2f8a214f128185b0",
+        "sliceRawBytes": 49,
+        "sliceRawStartByte": 1632,
+        "sliceRawEndByte": 1681,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B012",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 12,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 56,
+        "endLine": 56,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "09ed68a504c9043270733d1c8a9ce9a39ef853505ccf798899a90ef2e2c4268c",
+        "sliceBytes": 43,
+        "sliceRawSha256": "09ed68a504c9043270733d1c8a9ce9a39ef853505ccf798899a90ef2e2c4268c",
+        "sliceRawBytes": 43,
+        "sliceRawStartByte": 1683,
+        "sliceRawEndByte": 1726,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B013",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 13,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 57,
+        "endLine": 57,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "ef7f39caeb9c5e52d0e45a0cb1795e57054388c40c90f841d421827342fa0ec1",
+        "sliceBytes": 35,
+        "sliceRawSha256": "ef7f39caeb9c5e52d0e45a0cb1795e57054388c40c90f841d421827342fa0ec1",
+        "sliceRawBytes": 35,
+        "sliceRawStartByte": 1727,
+        "sliceRawEndByte": 1762,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B014",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 14,
+        "source": "agent/opencode/permissions.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 58,
+        "endLine": 58,
+        "heading": "Wildcards",
+        "headingLevel": null,
+        "sliceSha256": "e5d7d6bd5aeaf78e7b60dcc76e42cca45e45b3d9a031ee626cd2a759fb29db0a",
+        "sliceBytes": 38,
+        "sliceRawSha256": "e5d7d6bd5aeaf78e7b60dcc76e42cca45e45b3d9a031ee626cd2a759fb29db0a",
+        "sliceRawBytes": 38,
+        "sliceRawStartByte": 1763,
+        "sliceRawEndByte": 1801,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S21B015",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/permissions",
+          "Granular Rules (Object Syntax)",
+          "Wildcards"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 15,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 3,
+        "endLine": 3,
+        "heading": "Source: https://opencode.ai/docs/policies",
+        "headingLevel": null,
+        "sliceSha256": "f6d2130173e40f6f121bff2d11d03fcaf899c02e7990f5b0158a57f2ebaa6bd2",
+        "sliceBytes": 182,
+        "sliceRawSha256": "f6d2130173e40f6f121bff2d11d03fcaf899c02e7990f5b0158a57f2ebaa6bd2",
+        "sliceRawBytes": 182,
+        "sliceRawStartByte": 45,
+        "sliceRawEndByte": 227,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B001",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 16,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 5,
+        "endLine": 5,
+        "heading": "Source: https://opencode.ai/docs/policies",
+        "headingLevel": null,
+        "sliceSha256": "9663ab0e48a2eb4f979806f965ee19a38ffb34148d32c2fe96fc260ea56d321b",
+        "sliceBytes": 200,
+        "sliceRawSha256": "9663ab0e48a2eb4f979806f965ee19a38ffb34148d32c2fe96fc260ea56d321b",
+        "sliceRawBytes": 200,
+        "sliceRawStartByte": 229,
+        "sliceRawEndByte": 429,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B002",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 17,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 10,
+        "endLine": 10,
+        "heading": "Available Policies",
+        "headingLevel": null,
+        "sliceSha256": "27b3f07e57fbbbce6a746bf7308ec13f51e9220c68e248c742cfc5726c10508f",
+        "sliceBytes": 46,
+        "sliceRawSha256": "27b3f07e57fbbbce6a746bf7308ec13f51e9220c68e248c742cfc5726c10508f",
+        "sliceRawBytes": 46,
+        "sliceRawStartByte": 455,
+        "sliceRawEndByte": 501,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B003",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Available Policies"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 18,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 12,
+        "endLine": 14,
+        "heading": "Available Policies",
+        "headingLevel": null,
+        "sliceSha256": "057116cccfc38991478ce4f195ae126aef372ccd1193c121f52bf3e7c8984d71",
+        "sliceBytes": 272,
+        "sliceRawSha256": "057116cccfc38991478ce4f195ae126aef372ccd1193c121f52bf3e7c8984d71",
+        "sliceRawBytes": 272,
+        "sliceRawStartByte": 503,
+        "sliceRawEndByte": 775,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B004",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Available Policies"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 19,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 21,
+        "endLine": 21,
+        "heading": "Rule Order",
+        "headingLevel": null,
+        "sliceSha256": "2a3257cd59303af5b7c2fbb2081311c2d38ebf6487b85b621e5d48b314e4abfa",
+        "sliceBytes": 130,
+        "sliceRawSha256": "2a3257cd59303af5b7c2fbb2081311c2d38ebf6487b85b621e5d48b314e4abfa",
+        "sliceRawBytes": 130,
+        "sliceRawStartByte": 842,
+        "sliceRawEndByte": 972,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B006",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Rule Order"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 20,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 23,
+        "endLine": 23,
+        "heading": "Rule Order",
+        "headingLevel": null,
+        "sliceSha256": "916092e9675bade9c51fef6a093c9cfb5d2929c9941aa349b24a8570af4da8c0",
+        "sliceBytes": 34,
+        "sliceRawSha256": "916092e9675bade9c51fef6a093c9cfb5d2929c9941aa349b24a8570af4da8c0",
+        "sliceRawBytes": 34,
+        "sliceRawStartByte": 974,
+        "sliceRawEndByte": 1008,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B007",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Rule Order"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 21,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 25,
+        "endLine": 43,
+        "heading": "Rule Order",
+        "headingLevel": null,
+        "sliceSha256": "104a8c33a4d77e59c61d05506bd1614a0877850507e5356c49d143946cf48b29",
+        "sliceBytes": 343,
+        "sliceRawSha256": "104a8c33a4d77e59c61d05506bd1614a0877850507e5356c49d143946cf48b29",
+        "sliceRawBytes": 343,
+        "sliceRawStartByte": 1010,
+        "sliceRawEndByte": 1353,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B008",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Rule Order"
+        ],
+        "blockType": "code"
+      },
+      {
+        "index": 22,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 45,
+        "endLine": 45,
+        "heading": "Rule Order",
+        "headingLevel": null,
+        "sliceSha256": "322d07e53aff3ad8b77c9e77e81cb72c0c462161865767de7d524385a089aa22",
+        "sliceBytes": 68,
+        "sliceRawSha256": "322d07e53aff3ad8b77c9e77e81cb72c0c462161865767de7d524385a089aa22",
+        "sliceRawBytes": 68,
+        "sliceRawStartByte": 1355,
+        "sliceRawEndByte": 1423,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B009",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Rule Order"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 23,
+        "source": "agent/opencode/policies.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 47,
+        "endLine": 47,
+        "heading": "Rule Order",
+        "headingLevel": null,
+        "sliceSha256": "4ca032bdcd102c5b5846ff18a7145f48e5190d7b684bf3c6f3cb62ce9a081d19",
+        "sliceBytes": 261,
+        "sliceRawSha256": "4ca032bdcd102c5b5846ff18a7145f48e5190d7b684bf3c6f3cb62ce9a081d19",
+        "sliceRawBytes": 261,
+        "sliceRawStartByte": 1425,
+        "sliceRawEndByte": 1686,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S23B010",
+        "headingPath": [
+          "Source: https://opencode.ai/docs/policies",
+          "Rule Order"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/opencode/acp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/agents.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/tools.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B004",
+      "S01B005",
+      "S01B006",
+      "S01B007",
+      "S01B008",
+      "S01B009",
+      "S01B010",
+      "S01B011",
+      "S01B012",
+      "S02B001",
+      "S02B002",
+      "S02B003",
+      "S02B004",
+      "S02B005",
+      "S02B006",
+      "S02B036",
+      "S02B037",
+      "S02B038",
+      "S02B039",
+      "S02B040",
+      "S02B041",
+      "S02B042",
+      "S02B043",
+      "S03B001",
+      "S03B002",
+      "S03B003",
+      "S03B004",
+      "S04B001",
+      "S04B002",
+      "S04B003",
+      "S04B004",
+      "S05B001",
+      "S05B002",
+      "S05B003",
+      "S05B004",
+      "S05B005",
+      "S05B006",
+      "S05B007",
+      "S05B008",
+      "S05B009",
+      "S05B010",
+      "S05B011",
+      "S05B012",
+      "S05B013",
+      "S05B014",
+      "S05B015",
+      "S05B016",
+      "S05B017",
+      "S05B018",
+      "S05B019",
+      "S05B035",
+      "S05B036",
+      "S05B037",
+      "S05B038",
+      "S05B039",
+      "S05B040",
+      "S05B041",
+      "S05B042",
+      "S05B043",
+      "S05B044",
+      "S05B045",
+      "S05B064",
+      "S05B065",
+      "S05B066",
+      "S05B067",
+      "S06B001",
+      "S06B002",
+      "S06B003",
+      "S06B004",
+      "S06B005",
+      "S06B006",
+      "S06B007",
+      "S06B008",
+      "S06B009",
+      "S06B010",
+      "S06B011",
+      "S07B001",
+      "S07B002",
+      "S07B003",
+      "S08B001",
+      "S08B002",
+      "S08B003",
+      "S08B004",
+      "S08B005",
+      "S08B006",
+      "S08B007",
+      "S08B008",
+      "S08B009",
+      "S09B001",
+      "S10B001",
+      "S11B001",
+      "S11B002",
+      "S11B003",
+      "S11B004",
+      "S11B005",
+      "S12B001",
+      "S12B002",
+      "S12B003",
+      "S13B001",
+      "S14B001",
+      "S14B002",
+      "S14B003",
+      "S15B001",
+      "S15B002",
+      "S15B003",
+      "S15B004",
+      "S15B005",
+      "S16B001",
+      "S17B001",
+      "S17B002",
+      "S18B001",
+      "S19B001",
+      "S19B002",
+      "S19B003",
+      "S19B004",
+      "S19B005",
+      "S20B001",
+      "S20B002",
+      "S21B001",
+      "S21B002",
+      "S21B009",
+      "S21B010",
+      "S21B011",
+      "S21B012",
+      "S21B013",
+      "S21B014",
+      "S21B015",
+      "S21B016",
+      "S21B017",
+      "S21B018",
+      "S21B019",
+      "S21B020",
+      "S21B021",
+      "S21B022",
+      "S21B023",
+      "S21B024",
+      "S21B025",
+      "S21B026",
+      "S22B001",
+      "S22B002",
+      "S22B003",
+      "S22B004",
+      "S22B005",
+      "S22B006",
+      "S22B007",
+      "S22B008",
+      "S23B001",
+      "S23B002",
+      "S23B003",
+      "S23B004",
+      "S23B005",
+      "S23B006",
+      "S23B007",
+      "S23B008",
+      "S23B009",
+      "S23B010",
+      "S24B001",
+      "S24B002",
+      "S24B003",
+      "S24B004",
+      "S24B005",
+      "S24B006",
+      "S24B007",
+      "S24B008",
+      "S24B009",
+      "S24B010",
+      "S24B011",
+      "S24B012",
+      "S24B013",
+      "S25B001",
+      "S25B002",
+      "S25B003",
+      "S26B001",
+      "S27B001",
+      "S27B002",
+      "S28B001",
+      "S28B002",
+      "S28B003",
+      "S28B004",
+      "S28B005",
+      "S29B001",
+      "S29B002",
+      "S30B001",
+      "S31B001",
+      "S31B002",
+      "S32B001",
+      "S32B002",
+      "S33B001",
+      "S34B001",
+      "S34B002",
+      "S34B003",
+      "S34B004",
+      "S34B005",
+      "S34B006",
+      "S34B007",
+      "S35B001",
+      "S35B002",
+      "S36B001",
+      "S36B002",
+      "S37B001",
+      "S37B002"
+    ],
+    "count": 204,
+    "sha256": "743b6cc95c511452218b4f1b7dc6c94523c210649b529600cc008d6aec704d7e",
+    "preambleCount": 137,
+    "fineContainedCount": 67,
+    "perSource": [
+      {
+        "source": "agent/opencode/acp.md",
+        "count": 12
+      },
+      {
+        "source": "agent/opencode/agents.md",
+        "count": 14
+      },
+      {
+        "source": "agent/opencode/cli.md",
+        "count": 4
+      },
+      {
+        "source": "agent/opencode/commands.md",
+        "count": 4
+      },
+      {
+        "source": "agent/opencode/config.md",
+        "count": 34
+      },
+      {
+        "source": "agent/opencode/custom-tools.md",
+        "count": 11
+      },
+      {
+        "source": "agent/opencode/ecosystem.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/enterprise.md",
+        "count": 9
+      },
+      {
+        "source": "agent/opencode/formatters.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/github.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/gitlab.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/go.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/ide.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/intro.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/keybinds.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/lsp.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/mcp-servers.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/models.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/network.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/oh-my-opencode-slim/skill.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/permissions.md",
+        "count": 20
+      },
+      {
+        "source": "agent/opencode/plugins.md",
+        "count": 8
+      },
+      {
+        "source": "agent/opencode/policies.md",
+        "count": 10
+      },
+      {
+        "source": "agent/opencode/providers.md",
+        "count": 13
+      },
+      {
+        "source": "agent/opencode/references.md",
+        "count": 3
+      },
+      {
+        "source": "agent/opencode/rules.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/sdk.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/server.md",
+        "count": 5
+      },
+      {
+        "source": "agent/opencode/share.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/skills.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/themes.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/tools.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/troubleshooting.md",
+        "count": 1
+      },
+      {
+        "source": "agent/opencode/tui.md",
+        "count": 7
+      },
+      {
+        "source": "agent/opencode/web.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/windows-wsl.md",
+        "count": 2
+      },
+      {
+        "source": "agent/opencode/zen.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S05B004",
+      "S05B012",
+      "S23B001",
+      "S23B002",
+      "S23B004",
+      "S23B006",
+      "S23B008",
+      "S23B009",
+      "S23B010"
+    ],
+    "count": 9,
+    "denominator": 9
+  },
+  "groupedBlockOrder": [
+    "S05B003",
+    "S05B004",
+    "S05B005",
+    "S05B012",
+    "S05B035",
+    "S05B036",
+    "S21B001",
+    "S21B002",
+    "S21B009",
+    "S21B010",
+    "S21B011",
+    "S21B012",
+    "S21B013",
+    "S21B014",
+    "S21B015",
+    "S23B001",
+    "S23B002",
+    "S23B003",
+    "S23B004",
+    "S23B006",
+    "S23B007",
+    "S23B008",
+    "S23B009",
+    "S23B010"
+  ]
+}

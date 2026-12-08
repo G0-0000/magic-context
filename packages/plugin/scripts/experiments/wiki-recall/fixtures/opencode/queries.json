@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "multi",
+      "query": "我想让 OpenCode 读取 `~/projects/personal/` 的资料但不改动文件，并使用 `--auto`：权限该怎么配，多条规则如何匹配？默认读取对 `.env` 有哪些例外，`edit` 覆盖哪些修改工具，能否据此断言 shell 也不能改文件？旧 `tools` 布尔配置是否已不可用？",
+      "gold": [
+        "agent/opencode/permissions.md",
+        "agent/opencode/tools.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "multi",
+      "query": "全局通过 `experimental.policies` 禁止一个供应商，项目想用同样方式重新放行：普通项目配置与全局配置如何合并？`experimental.policies` 与工具 `permission` 有何区别，策略怎样写通配及例外、未命中时怎样处理、两层相冲突时谁优先？",
+      "gold": [
+        "agent/opencode/config.md",
+        "agent/opencode/policies.md"
+      ]
+    }
+  ]
+}

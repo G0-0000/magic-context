@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T023837Z",
+  "queryId": "ll02",
+  "topicId": "llama-layer-kv-parallel",
+  "status": "error",
+  "error": "[wiki-recall] start_heading must be an H2, H3 or H4; \"Speculative Decoding\" is H1",
+  "startedAt": "2026-11-25T02:38:37.711Z",
+  "finishedAt": "2026-11-25T02:39:03.103Z",
+  "q01RunId": "20261125T023735Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "be81d6e38c7d843794c5cbe2cc4285ed6a3a48f11ac1f84302586099a9138238",
+    "queries.json": "92684118adb5b9affad8d2ca4a077e4e2117e8c5374885fbe8ff9dc50c8beb86",
+    "source-manifest.json": "bb868866bc84480b7f1893ff6abb11e0bef935a741eb80c365640a9446ebdd10",
+    "gold-blocks.json": "4f2cb1c5b2bd81a6f518ef16a902489a6027747998534176b4e9fd432b5b55e0",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "918882e90183269c9c0cfc94561f954e54b444a5abb4a093f70f11d44adcd5b2",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] start_heading must be an H2, H3 or H4; \"Speculative Decoding\" is H1",
+    "httpStatus": 200,
+    "responseSha256": "5acc404ca55da76ad28b7a025649228285616ef65faf7ec547a12ce0e5b104bf",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 26179,
+      "completionTokens": 615,
+      "totalTokens": 26794
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"llama-layer-kv-parallel\",\n  \"slices\": [\n    {\n      \"source\": \"backend/llama.cpp/docs/speculative.md\",\n      \"start_heading\": \"Speculative Decoding\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how speculative decoding accelerates generation by batching draft token verification.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"ll02\"\n      ]\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/speculative.md\",\n      \"start_heading\": \"Backend Sampling\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details the restriction that tensor split mode does not support backend sampling.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"ll02\"\n      ]\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/multi-gpu.md\",\n      \"start_heading\": \"4. Tensor parallelism (experimental)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Lists the hard constraints for tensor parallel mode regarding Flash Attention and non-quantized KV cache types.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"ll02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"backend/llama.cpp/README.md\",\n      \"reason\": \"General project overview and installation instructions, not specific to speculative decoding or tensor parallel constraints.\"\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/backend/cann.md\",\n      \"reason\": \"Specific to Ascend NPU backend, not relevant to general multi-GPU tensor parallelism or speculative decoding mechanics.\"\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/backend/snapdragon/README.md\",\n      \"reason\": \"Specific to Snapdragon/Hexagon backend setup and usage, not relevant to the query.\"\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/backend/snapdragon/developer.md\",\n      \"reason\": \"Developer details for Hexagon backend, not relevant to the query.\"\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/models.md\",\n      \"reason\": \"General model obtaining and quantization guide, not relevant to the query.\"\n    },\n    {\n      \"source\": \"backend/llama.cpp/docs/preset.md\",\n      \"reason\": \"Documentation on INI presets, not relevant to the query.\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

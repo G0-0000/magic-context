@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 9,
+  "total_bytes": 255626,
+  "per_root_counts": {
+    "backend/strata": 9
+  },
+  "missing_roots": [],
+  "duplicate_content_groups": [],
+  "documents": [
+    {
+      "slug": "backend/strata/CONTEXT.md",
+      "source_root": "backend/strata",
+      "bytes": 2578,
+      "sha256": "eacbc4ebdb9fa9c86c1db3e9078d892a9e6afd7a86da944652d7cf7635fbda59"
+    },
+    {
+      "slug": "backend/strata/docs/DETAILS.md",
+      "source_root": "backend/strata",
+      "bytes": 223042,
+      "sha256": "bf04bfe0f4b86aa2b766c415e7f46bc1bd0a99db58292fa11146b6366e376ba7"
+    },
+    {
+      "slug": "backend/strata/docs/HOW_IT_WORKS.md",
+      "source_root": "backend/strata",
+      "bytes": 5544,
+      "sha256": "37d9f240aeee1906156340b1e67b57a58703bdfb40ccc5ef3e8a718faaf882fb"
+    },
+    {
+      "slug": "backend/strata/docs/KV_PREFETCH.md",
+      "source_root": "backend/strata",
+      "bytes": 2934,
+      "sha256": "076388e8b0007300f94934e05ffd9a070ff9d7007bb852770ca1a19e786afcec"
+    },
+    {
+      "slug": "backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md",
+      "source_root": "backend/strata",
+      "bytes": 3535,
+      "sha256": "52abf1f85fd45186fdf43f74b5f23c9331a64e17c926ef78c75c624a125feb76"
+    },
+    {
+      "slug": "backend/strata/docs/PROMPT_CACHE_TAIL.md",
+      "source_root": "backend/strata",
+      "bytes": 2276,
+      "sha256": "a41793c534f951aef2fdcec207fc2cb86c7084d98b9d0d6505a73f805a570511"
+    },
+    {
+      "slug": "backend/strata/docs/RESEARCH_RUNS.md",
+      "source_root": "backend/strata",
+      "bytes": 4295,
+      "sha256": "1ee7b3bd320cc7aa7872b90d0806b894f272ec90d0174b0ea849b7059fe2ed4c"
+    },
+    {
+      "slug": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "source_root": "backend/strata",
+      "bytes": 8018,
+      "sha256": "388cc046737a7c904634775fbe2d854bff8267f273ef160843f6919873a155b2"
+    },
+    {
+      "slug": "backend/strata/strata-readme.md",
+      "source_root": "backend/strata",
+      "bytes": 3404,
+      "sha256": "a44a4c3ed4b765c1eef2eb7324e460aa0254ff7afc5acea93c8de73dedbdcc09"
+    }
+  ]
+}

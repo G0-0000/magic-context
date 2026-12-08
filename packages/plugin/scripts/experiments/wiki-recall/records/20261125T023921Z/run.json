@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T023921Z",
+  "queryId": "st01",
+  "topicId": "strata-tiered-cache-splice-restore",
+  "status": "error",
+  "error": "[wiki-recall] fine omission coverage: omitted 0 lists backend/strata/docs/DETAILS.md, which a slice also selects",
+  "startedAt": "2026-11-25T02:39:21.462Z",
+  "finishedAt": "2026-11-25T02:40:33.726Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "93f12acc945d880a2d5f33d0009d0bda74c997d5f8e3495672fe68ce8765269b",
+    "queries.json": "676b3fb9f935f302f913146c81bda5ffd76d0d1747af598da222d6ad49cc5284",
+    "source-manifest.json": "30a9f11d37ecad6ebe46d99d8470cba8e21c29f498d7171f8a8a4feac63289e8",
+    "gold-blocks.json": "30c7e835153127cd65ed54f84d60dd771d54a321588832bd4f508726f62fb046",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "3450c1c2f12a106a96f063726004c2c76c6ae185c69c2c23e349e95874bb5b8e",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] fine omission coverage: omitted 0 lists backend/strata/docs/DETAILS.md, which a slice also selects",
+    "httpStatus": 200,
+    "responseSha256": "7f547530737f91cb0a55275e8473be8eb91a5a8e10eccb6d1f8cf9981041b07e",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 78910,
+      "completionTokens": 1408,
+      "totalTokens": 80318
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"strata-tiered-cache-splice-restore\",\n  \"slices\": [\n    {\n      \"source\": \"backend/strata/CONTEXT.md\",\n      \"start_heading\": \"七类分类\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Defines the RAM cache categories (current session cache, secondary cache) and their NUMA placement targets.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/DETAILS.md\",\n      \"start_heading\": \"Conversation cache.\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains how the live session and RAM checkpoints reuse prefixes for continuing chats and new chats sharing a system prompt.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/DETAILS.md\",\n      \"start_heading\": \"Disk tier for the parked conversations (opt-in).\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Describes the disk cache for parked conversations, including spill files, metadata sidecars, and prefix entries for shared openings.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/DETAILS.md\",\n      \"start_heading\": \"Session files (disk).\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details the format, limits, and behavior of saving and restoring conversation state to disk files.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/DETAILS.md\",\n      \"start_heading\": \"Repeated reasoning (opt-in, #728).\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the token splice mechanism for recovering from repeated reasoning loops without re-reading the changed prefix.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md\",\n      \"start_heading\": \"Why this helps\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the rationale for saving a checkpoint at the previous turn boundary to handle edits to the final user message.\",\n      \"evidence_type\": \"proposal\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md\",\n      \"start_heading\": \"Use and limits\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Specifies the conditions and limits for the message boundary checkpoint feature.\",\n      \"evidence_type\": \"proposal\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/PROMPT_CACHE_TAIL.md\",\n      \"start_heading\": null,\n      \"end_heading\": null,\n      \"whole_document\": true,\n      \"purpose\": \"Describes the optional checkpoint near the prompt tail and its interaction with periodic checkpoints and chunk boundaries.\",\n      \"evidence_type\": \"proposal\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/RESEARCH_RUNS.md\",\n      \"start_heading\": \"What the engine already did (0.1.40)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Provides runtime observations on prefix reuse for long documents and the impact of checkpoints on time-to-first-token.\",\n      \"evidence_type\": \"runtime-observation\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    },\n    {\n      \"source\": \"backend/strata/docs/RESEARCH_RUNS.md\",\n      \"start_heading\": \"`strata_prefix` (and the engine's `pin=N`)\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details the pinned shared prefix mechanism for reusing long document openings across multiple questions.\",\n      \"evidence_type\": \"runtime-observation\",\n      \"query_hints\": [\n        \"st01\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"backend/strata/docs/DETAILS.md\",\n      \"reason\": \"Other sections cover unrelated features like speed benchmarks, model selection, and general API usage not specific to the cache/splice/restore topic.\"\n    },\n    {\n      \"source\": \"backend/strata/docs/HOW_IT_WORKS.md\",\n      \"reason\": \"Provides a high-level overview of the tiered architecture but lacks the specific details on checkpointing, splicing, and session file formats found in DETAILS.md.\"\n    },\n    {\n      \"source\": \"backend/strata/docs/KV_PREFETCH.md\",\n      \"reason\": \"Focuses on overlapping KV uploads with prefill computation, which is a performance optimization distinct from the cache reuse and restore mechanisms.\"\n    },\n    {\n      \"source\": \"backend/strata/personal/docs/strata-记忆缓存-演进计划.md\",\n      \"reason\": \"A project-specific evolution plan for integrating Strata with a memory context system, not a general description of Strata's core cache/restore features.\"\n    },\n    {\n      \"source\": \"backend/strata/strata-readme.md\",\n      \"reason\": \"Describes V100 and NUMA specific modifications, which are hardware adaptations rather than the core logic of the tiered cache and splice features.\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "tokens": 1967,
+  "source": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/keyword-20261125T125500Z-bf373957/mc01/material.txt",
+  "bytes": 7580,
+  "sha256": "1c336379ce6965fd2d08f3b0b90a96dfeee527aabd4c37a6e77d412fd4b8cfb6",
+  "finishedAt": "2026-11-25T17:05:28.527Z"
+}

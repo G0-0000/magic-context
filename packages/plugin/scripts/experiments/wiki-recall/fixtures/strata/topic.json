@@ -1,0 +1,21 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "strata-tiered-cache-splice-restore",
+      "title": "Strata 分层缓存、splice 与恢复",
+      "user_question_or_scope": "对照文献时点的活动会话、RAM 和磁盘缓存、检查点、前缀复用、拼接、会话文件保存与恢复；区分模型生成与经典检索。",
+      "global_category": "systems",
+      "primary_source_slugs": [
+        "backend/strata/CONTEXT.md",
+        "backend/strata/docs/DETAILS.md",
+        "backend/strata/docs/HOW_IT_WORKS.md",
+        "backend/strata/docs/KV_PREFETCH.md",
+        "backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md",
+        "backend/strata/docs/PROMPT_CACHE_TAIL.md",
+        "backend/strata/docs/RESEARCH_RUNS.md",
+        "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+        "backend/strata/strata-readme.md"
+      ]
+    }
+  ]
+}

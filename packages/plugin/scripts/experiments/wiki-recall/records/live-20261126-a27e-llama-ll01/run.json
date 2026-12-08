@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "runId": "live-20261126-a27e-llama-ll01",
+  "queryId": "ll01",
+  "topicId": "llama-layer-kv-parallel",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-26T15:40:18.603Z",
+  "finishedAt": "2026-11-26T15:40:44.212Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "be81d6e38c7d843794c5cbe2cc4285ed6a3a48f11ac1f84302586099a9138238",
+    "queries.json": "92684118adb5b9affad8d2ca4a077e4e2117e8c5374885fbe8ff9dc50c8beb86",
+    "source-manifest.json": "bb868866bc84480b7f1893ff6abb11e0bef935a741eb80c365640a9446ebdd10",
+    "gold-blocks.json": "4f2cb1c5b2bd81a6f518ef16a902489a6027747998534176b4e9fd432b5b55e0",
+    "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "918882e90183269c9c0cfc94561f954e54b444a5abb4a093f70f11d44adcd5b2",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "b799e8c5c3bb7f7e4573f8095de39c5cfc30fa52fff0e8a3af680fb537b82d3e",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 26867,
+      "completionTokens": 19,
+      "totalTokens": 26886
+    },
+    "rawModelOutput": "{\"ids\":[48,49,54,45,44]}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": "The split modes",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ll01"
+        ],
+        "startLine": 18,
+        "endLine": 32,
+        "heading": "The split modes",
+        "headingLevel": 2,
+        "sliceSha256": "d8757f9ba66beaefec7cb2558fe2387ded5aabcf18ab1330c339cac97f97919e",
+        "sliceBytes": 1923,
+        "sliceRawSha256": "d8757f9ba66beaefec7cb2558fe2387ded5aabcf18ab1330c339cac97f97919e",
+        "sliceRawBytes": 1923,
+        "sliceRawStartByte": 1029,
+        "sliceRawEndByte": 2952,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": "Command-line arguments reference",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ll01"
+        ],
+        "startLine": 33,
+        "endLine": 51,
+        "heading": "Command-line arguments reference",
+        "headingLevel": 2,
+        "sliceSha256": "1aa4028df32ed7a0e34c2eec01730183c4c85260f25459b07b39af20d6bbf8d1",
+        "sliceBytes": 2019,
+        "sliceRawSha256": "1aa4028df32ed7a0e34c2eec01730183c4c85260f25459b07b39af20d6bbf8d1",
+        "sliceRawBytes": 2019,
+        "sliceRawStartByte": 2953,
+        "sliceRawEndByte": 4972,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 2,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": "4. Tensor parallelism (experimental)",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ll01"
+        ],
+        "startLine": 80,
+        "endLine": 94,
+        "heading": "4. Tensor parallelism (experimental)",
+        "headingLevel": 3,
+        "sliceSha256": "7b4db9b8f65f42c1121485c375fdfe533b2afe3095929021a7e51134d1178df5",
+        "sliceBytes": 960,
+        "sliceRawSha256": "7b4db9b8f65f42c1121485c375fdfe533b2afe3095929021a7e51134d1178df5",
+        "sliceRawBytes": 960,
+        "sliceRawStartByte": 5684,
+        "sliceRawEndByte": 6644,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 3,
+        "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "start_heading": "Large model handling",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ll01"
+        ],
+        "startLine": 40,
+        "endLine": 110,
+        "heading": "Large model handling",
+        "headingLevel": 2,
+        "sliceSha256": "4e11aa551cb921548a9d76338b68c3b312ca4aeb41a4ac0f38e3d893708fd1fe",
+        "sliceBytes": 4782,
+        "sliceRawSha256": "4e11aa551cb921548a9d76338b68c3b312ca4aeb41a4ac0f38e3d893708fd1fe",
+        "sliceRawBytes": 4782,
+        "sliceRawStartByte": 1703,
+        "sliceRawEndByte": 6485,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "d37c677dfe0767010e03923a4d348f77de46296f2465e484c23633b619adeee9",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 4,
+        "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "start_heading": "Memory buffers",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "ll01"
+        ],
+        "startLine": 27,
+        "endLine": 39,
+        "heading": "Memory buffers",
+        "headingLevel": 2,
+        "sliceSha256": "09a5dda18faa920b88478c3279dbb7736f74f7b683717b0cf215d564d438b1db",
+        "sliceBytes": 804,
+        "sliceRawSha256": "09a5dda18faa920b88478c3279dbb7736f74f7b683717b0cf215d564d438b1db",
+        "sliceRawBytes": 804,
+        "sliceRawStartByte": 898,
+        "sliceRawEndByte": 1702,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "d37c677dfe0767010e03923a4d348f77de46296f2465e484c23633b619adeee9",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "backend/llama.cpp/README.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/cann.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/snapdragon/README.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "backend/llama.cpp/docs/models.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "backend/llama.cpp/docs/preset.md",
+        "reason": "No passage ID selected for this source."
+      },
+      {
+        "source": "backend/llama.cpp/docs/speculative.md",
+        "reason": "No passage ID selected for this source."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "2a1eabb7f766428f24aa35eafe93f0e5854e3e0fcb05a519fe90a29a53fc083d",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 6631,
+      "completionTokens": 83,
+      "totalTokens": 6714
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"llama-layer-kv-parallel\",\n  \"blocks\": [\n    \"S06B007\",\n    \"S06B008\",\n    \"S06B019\",\n    \"S04B009\",\n    \"S04B010\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 22,
+        "endLine": 27,
+        "heading": "The split modes",
+        "headingLevel": null,
+        "sliceSha256": "5704fbed1c989eee5eb1b465a7941d7df60df63b90564cd35f251e56b34b4480",
+        "sliceBytes": 1325,
+        "sliceRawSha256": "5704fbed1c989eee5eb1b465a7941d7df60df63b90564cd35f251e56b34b4480",
+        "sliceRawBytes": 1325,
+        "sliceRawStartByte": 1083,
+        "sliceRawEndByte": 2408,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S06B007",
+        "headingPath": [
+          "Using multiple GPUs with llama.cpp",
+          "The split modes"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 1,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 29,
+        "endLine": 29,
+        "heading": "The split modes",
+        "headingLevel": null,
+        "sliceSha256": "8ee2570f75ddf31b7e6f144648faf593a2c7a7c19721e3c3d530b880c4bf9c29",
+        "sliceBytes": 536,
+        "sliceRawSha256": "8ee2570f75ddf31b7e6f144648faf593a2c7a7c19721e3c3d530b880c4bf9c29",
+        "sliceRawBytes": 536,
+        "sliceRawStartByte": 2410,
+        "sliceRawEndByte": 2946,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S06B008",
+        "headingPath": [
+          "Using multiple GPUs with llama.cpp",
+          "The split modes"
+        ],
+        "blockType": "blockquote"
+      },
+      {
+        "index": 2,
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 87,
+        "endLine": 87,
+        "heading": "4. Tensor parallelism (experimental)",
+        "headingLevel": null,
+        "sliceSha256": "7df660dbf7548832b542bd88e8efdbf8278245cca64c4233faee51096ee91f07",
+        "sliceBytes": 160,
+        "sliceRawSha256": "7df660dbf7548832b542bd88e8efdbf8278245cca64c4233faee51096ee91f07",
+        "sliceRawBytes": 160,
+        "sliceRawStartByte": 5898,
+        "sliceRawEndByte": 6058,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S06B019",
+        "headingPath": [
+          "Using multiple GPUs with llama.cpp",
+          "Recipes",
+          "4. Tensor parallelism (experimental)"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 3,
+        "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 42,
+        "endLine": 43,
+        "heading": "Large model handling",
+        "headingLevel": null,
+        "sliceSha256": "e640fe2fe54cfd2105b53aa13e04bcd8d03d3915ca136731cb1f73da293c2039",
+        "sliceBytes": 212,
+        "sliceRawSha256": "e640fe2fe54cfd2105b53aa13e04bcd8d03d3915ca136731cb1f73da293c2039",
+        "sliceRawBytes": 212,
+        "sliceRawStartByte": 1728,
+        "sliceRawEndByte": 1940,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "d37c677dfe0767010e03923a4d348f77de46296f2465e484c23633b619adeee9",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S04B009",
+        "headingPath": [
+          "Hexagon backend developer details",
+          "Large model handling"
+        ],
+        "blockType": "paragraph"
+      },
+      {
+        "index": 4,
+        "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 45,
+        "endLine": 47,
+        "heading": "Large model handling",
+        "headingLevel": null,
+        "sliceSha256": "d22865786a7a0aa31bb3cbc9fb154d932502951ef6f697ceaa35c698d2f6fd60",
+        "sliceBytes": 276,
+        "sliceRawSha256": "d22865786a7a0aa31bb3cbc9fb154d932502951ef6f697ceaa35c698d2f6fd60",
+        "sliceRawBytes": 276,
+        "sliceRawStartByte": 1942,
+        "sliceRawEndByte": 2218,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "d37c677dfe0767010e03923a4d348f77de46296f2465e484c23633b619adeee9",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S04B010",
+        "headingPath": [
+          "Hexagon backend developer details",
+          "Large model handling"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "backend/llama.cpp/README.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/cann.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/snapdragon/README.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "backend/llama.cpp/docs/models.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "backend/llama.cpp/docs/preset.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "backend/llama.cpp/docs/speculative.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B004",
+      "S01B005",
+      "S01B006",
+      "S02B001",
+      "S02B002",
+      "S02B003",
+      "S02B004",
+      "S02B005",
+      "S02B006",
+      "S02B007",
+      "S02B008",
+      "S02B009",
+      "S02B010",
+      "S04B006",
+      "S04B007",
+      "S04B008",
+      "S04B009",
+      "S04B010",
+      "S04B011",
+      "S04B012",
+      "S05B001",
+      "S05B002",
+      "S05B003",
+      "S05B004",
+      "S05B005",
+      "S05B006",
+      "S05B007",
+      "S05B008",
+      "S05B009",
+      "S05B010",
+      "S05B011",
+      "S05B012",
+      "S06B001",
+      "S06B002",
+      "S06B006",
+      "S06B007",
+      "S06B008",
+      "S06B009",
+      "S06B010",
+      "S06B017",
+      "S06B018",
+      "S06B019",
+      "S06B020",
+      "S06B021",
+      "S06B022",
+      "S06B023",
+      "S06B024",
+      "S08B001",
+      "S08B002"
+    ],
+    "count": 52,
+    "sha256": "4836f9af5a404924a0079044ce8db784ffedb7934741c107a99d2f17399457a5",
+    "preambleCount": 32,
+    "fineContainedCount": 20,
+    "perSource": [
+      {
+        "source": "backend/llama.cpp/README.md",
+        "count": 6
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/cann.md",
+        "count": 10
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/snapdragon/README.md",
+        "count": 0
+      },
+      {
+        "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "count": 7
+      },
+      {
+        "source": "backend/llama.cpp/docs/models.md",
+        "count": 12
+      },
+      {
+        "source": "backend/llama.cpp/docs/multi-gpu.md",
+        "count": 15
+      },
+      {
+        "source": "backend/llama.cpp/docs/preset.md",
+        "count": 0
+      },
+      {
+        "source": "backend/llama.cpp/docs/speculative.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S04B009",
+      "S04B010",
+      "S06B007"
+    ],
+    "count": 3,
+    "denominator": 3
+  },
+  "groupedBlockOrder": [
+    "S06B007",
+    "S06B008",
+    "S06B019",
+    "S04B009",
+    "S04B010"
+  ]
+}

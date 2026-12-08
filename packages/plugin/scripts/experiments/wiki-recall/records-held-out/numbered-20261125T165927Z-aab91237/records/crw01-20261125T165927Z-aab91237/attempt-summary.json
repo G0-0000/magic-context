@@ -1,0 +1,36 @@
+{
+  "corpus": "crw",
+  "queryId": "crw01",
+  "runId": "crw01-20261125T165927Z-aab91237",
+  "status": "resolved",
+  "error": null,
+  "chatAttempts": 2,
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 18393,
+      "completionTokens": 13,
+      "totalTokens": 18406
+    },
+    "wireSha256": "d6d3f39b0b1cc602e790dc2f742aee9d08b6bdccb5f4deb9252caf46fdf4be15",
+    "responseSha256": "0d217aecb53f2e0ebb7f838428da21421d0d07291520ed58d090314ce1822bc1"
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 3992,
+      "completionTokens": 138,
+      "totalTokens": 4130
+    },
+    "wireSha256": "38b4f6703001102698a3e3f2a323fc893d5b21f17333ad6f5c39db30367514da",
+    "responseSha256": "d983189ea8bdcd26912df966a01ac973bd086cf5d50ce47f4f6d1098713b15d7"
+  }
+}

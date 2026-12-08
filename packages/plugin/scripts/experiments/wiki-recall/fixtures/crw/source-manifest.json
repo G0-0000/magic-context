@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 3,
+  "total_bytes": 49406,
+  "per_root_counts": {
+    "backend/fastcrw": 1,
+    "exp": 1,
+    "infra/crw": 1
+  },
+  "missing_roots": [],
+  "duplicate_content_groups": [],
+  "documents": [
+    {
+      "slug": "backend/fastcrw/vs-9router-compare.md",
+      "source_root": "backend/fastcrw",
+      "bytes": 6650,
+      "sha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324"
+    },
+    {
+      "slug": "exp/infra-crw-webfetch-concurrency.md",
+      "source_root": "exp",
+      "bytes": 25009,
+      "sha256": "194e3e476123505d2aea4f59ffa2b5c6e21da41dcbf38fc1f74effbd5fccd10f"
+    },
+    {
+      "slug": "infra/crw/chrome-renderer-deploy.md",
+      "source_root": "infra/crw",
+      "bytes": 17747,
+      "sha256": "e97a9daa07a3e621f5866eb3aee45257b88f21d26dddf23615e7452d2b693845"
+    }
+  ]
+}

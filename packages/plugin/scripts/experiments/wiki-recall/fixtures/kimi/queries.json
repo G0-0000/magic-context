@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "cross",
+      "query": "从旧版 kimi-cli 迁到新版 Kimi Code CLI，如何启动迁移、哪些数据和授权会或不会迁移，旧数据是否保留？迁移后的会话存在哪里，MCP 配置的用户级和项目级如何覆盖？",
+      "gold": [
+        "agent/kimi/02-cli-migration.md",
+        "agent/kimi/04-cli-sessions.md",
+        "agent/kimi/15-cli-mcp.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "cross",
+      "query": "我想用 Kimi Code CLI 无人值守批量改文件，能否直接照文档示例运行 kimi --yolo -p？非交互模式的权限和拒绝规则怎样生效，依靠 Hook 防止危险操作有哪些限制？请指出资料中的矛盾。",
+      "gold": [
+        "agent/kimi/09-cli-overrides.md",
+        "agent/kimi/11-cli-kimi-command.md",
+        "agent/kimi/18-cli-hooks.md"
+      ]
+    }
+  ]
+}

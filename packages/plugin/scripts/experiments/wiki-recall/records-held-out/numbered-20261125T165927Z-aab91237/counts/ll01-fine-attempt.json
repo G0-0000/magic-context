@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-11-25T17:05:28.495Z",
+  "source": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/numbered-20261125T165927Z-aab91237/records/ll01-20261125T165927Z-aab91237/fine.md",
+  "bytes": 10963,
+  "sha256": "4d0b4da583965a86683d0e5f35505d7672e843572f68f7a70002b33ff90b64f4",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/messages/count_tokens",
+  "packaging": "one user message containing precisely the saved full text; no system"
+}

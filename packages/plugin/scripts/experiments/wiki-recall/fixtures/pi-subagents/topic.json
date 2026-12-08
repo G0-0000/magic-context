@@ -1,0 +1,16 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "pi-subagents-env-restart",
+      "title": "Pi 子代理环境变量隔离与进程重启后的行为",
+      "user_question_or_scope": "Pi 子代理环境变量隔离与进程重启后的行为",
+      "global_category": "agents",
+      "primary_source_slugs": [
+        "agent/pi-subagents/pi-subagent-child-env.md",
+        "agent/pi-subagents/session-start-no-refire.md",
+        "agent/pi-subagents/subagent-child-env-scope.md",
+        "agent/pi-subagents/web-tools-abort-after-restart.md"
+      ]
+    }
+  ]
+}

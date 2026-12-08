@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "blocks": [
+    {
+      "queryId": "models-q01",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "concepts/models/qwen3.8-27b-gptq-int4.md",
+      "headingPath": [
+        "Qwen3.8-27B-GPTQ-Int4（ArkStudioTree）模型卡",
+        "硬件兼容性（核心卖点：能在 V100 老卡上跑）"
+      ],
+      "anchor": "实测验证于 4×V100 16GB，128K 上下文稳定",
+      "note": "量化卡作者的四卡记录，并非本地部署。"
+    },
+    {
+      "queryId": "models-q01",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "concepts/models/qwen3.8-27b.md",
+      "headingPath": [
+        "Qwen3.8-27B 官方基座模型卡",
+        "模型概要"
+      ],
+      "anchor": "Context Length: 262,144（262K）原生",
+      "note": "基座原生上下文。"
+    },
+    {
+      "queryId": "models-q01",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "models/qwen3.8-27b-gptq-int4-ark.md",
+      "headingPath": [
+        "Qwen3.8-27B GPTQ Int4 Ark（在役主力模型）"
+      ],
+      "anchor": "max-model-len 102400",
+      "note": "本地记录的配置，位于首个 H2 之前。"
+    },
+    {
+      "queryId": "models-q02",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "concepts/models/qwen3.8-27b.md",
+      "headingPath": [
+        "Qwen3.8-27B 官方基座模型卡",
+        "能力亮点"
+      ],
+      "anchor": "默认思考模式、可按请求关闭",
+      "note": "基座卡的默认思考与可关闭。"
+    },
+    {
+      "queryId": "models-q02",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "concepts/models/qwen3.8-27b.md",
+      "headingPath": [
+        "Qwen3.8-27B 官方基座模型卡",
+        "部署（Quickstart）",
+        "API 用法要点"
+      ],
+      "anchor": "chat_template_kwargs={\"enable_thinking\": False}",
+      "note": "基座卡关闭思考的具体参数。"
+    },
+    {
+      "queryId": "models-q02",
+      "topicId": "qwen38-27b-architecture-and-deployment",
+      "source": "models/qwen3.8-27b-gptq-int4-ark.md",
+      "headingPath": [
+        "Qwen3.8-27B GPTQ Int4 Ark（在役主力模型）"
+      ],
+      "anchor": "think 默认关、逐请求",
+      "note": "本地记录默认关闭及启用参数；位于首个 H2 之前。"
+    }
+  ]
+}

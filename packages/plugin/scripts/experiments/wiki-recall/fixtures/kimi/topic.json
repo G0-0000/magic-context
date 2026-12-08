@@ -1,0 +1,42 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "kimi-cli-migration-and-unattended-safety",
+      "title": "Kimi Code CLI 迁移与无人值守安全",
+      "user_question_or_scope": "从旧版迁移配置、会话及授权后，如何理解非交互执行的参数和安全边界？",
+      "global_category": "agent",
+      "primary_source_slugs": [
+        "agent/kimi/00-kimi-code-overview.md",
+        "agent/kimi/01-cli-getting-started.md",
+        "agent/kimi/02-cli-migration.md",
+        "agent/kimi/03-cli-ides.md",
+        "agent/kimi/04-cli-sessions.md",
+        "agent/kimi/05-cli-interaction.md",
+        "agent/kimi/06-cli-providers.md",
+        "agent/kimi/07-cli-config-files.md",
+        "agent/kimi/08-cli-env-vars.md",
+        "agent/kimi/09-cli-overrides.md",
+        "agent/kimi/10-cli-data-locations.md",
+        "agent/kimi/11-cli-kimi-command.md",
+        "agent/kimi/12-cli-slash-commands.md",
+        "agent/kimi/13-cli-keyboard.md",
+        "agent/kimi/14-cli-tools.md",
+        "agent/kimi/15-cli-mcp.md",
+        "agent/kimi/16-cli-skills.md",
+        "agent/kimi/17-cli-agents.md",
+        "agent/kimi/18-cli-hooks.md",
+        "agent/kimi/19-cli-plugins.md",
+        "agent/kimi/20-cli-use-cases.md",
+        "agent/kimi/21-cli-goals.md",
+        "agent/kimi/22-cli-themes.md",
+        "agent/kimi/23-cli-kimi-acp.md",
+        "agent/kimi/24-kimi-code-models.md",
+        "agent/kimi/25-kimi-code-membership.md",
+        "agent/kimi/26-kimi-code-faq.md",
+        "agent/kimi/27-kimi-code-error-reference.md",
+        "agent/kimi/28-third-party-claude-code.md",
+        "agent/kimi/29-vscode-getting-started.md"
+      ]
+    }
+  ]
+}

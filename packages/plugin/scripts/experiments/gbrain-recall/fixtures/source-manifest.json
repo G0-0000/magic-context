@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 13,
+  "total_bytes": 135013,
+  "documents": [
+    {
+      "slug": "backend/gbrain/cjk-chunk-overlap-pr-prep.md",
+      "source_root": "backend/gbrain",
+      "bytes": 9356,
+      "sha256": "9ab42030094ba9e3fc64f5a6a5b16843c3bc6a8adcce07f318785d55866f4e73"
+    },
+    {
+      "slug": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "source_root": "backend/gbrain",
+      "bytes": 4646,
+      "sha256": "aa99098cad9de00a53aeddb77e443e49713ff288309ece364767d254025ec8c4"
+    },
+    {
+      "slug": "backend/gbrain/gateway-embed-local-patches.md",
+      "source_root": "backend/gbrain",
+      "bytes": 7576,
+      "sha256": "def17d9c7e04a5eb229210bba48a5bde98d9dd5dc08974c59e989f980e68caff"
+    },
+    {
+      "slug": "backend/gbrain/gateway-local-patches.md",
+      "source_root": "backend/gbrain",
+      "bytes": 10443,
+      "sha256": "ee204c2e6141c81599b470ff4e23e0f409cf938f4f5b9653f6a06938f4775e87"
+    },
+    {
+      "slug": "backend/gbrain/gateway-patch-pr-feasibility.md",
+      "source_root": "backend/gbrain",
+      "bytes": 14628,
+      "sha256": "5b3622d5c5ad968d81abc2f4993f2a292f9b776758bf68c4de96969833fcfb21"
+    },
+    {
+      "slug": "backend/gbrain/gbrain-cjk-chunker-pr-patch.md",
+      "source_root": "backend/gbrain",
+      "bytes": 5096,
+      "sha256": "3460bda77bdcb360ec5487608c777b2179484d6e8dedfb917f28233f962bb581"
+    },
+    {
+      "slug": "backend/gbrain/gbrain-cjk-chunker-pr-submit.md",
+      "source_root": "backend/gbrain",
+      "bytes": 6016,
+      "sha256": "bdd8511ee21c8fc5df49cf809e03eb7b9d8e685c9c1452b00c7209b7a118af4b"
+    },
+    {
+      "slug": "backend/gbrain/gbrain-sweep-issue-4873-submit.md",
+      "source_root": "backend/gbrain",
+      "bytes": 4185,
+      "sha256": "d0f7596f314e88d91d545b2f6899fd404d39886697e315e459499984ad871804"
+    },
+    {
+      "slug": "backend/gbrain/health-score-指标溯源.md",
+      "source_root": "backend/gbrain",
+      "bytes": 7705,
+      "sha256": "256787612bf9a2d5be679834287a79b3414abecb118280a2ab2f2dfa95827059"
+    },
+    {
+      "slug": "backend/gbrain/v0-48-3-0-upstream-migration.md",
+      "source_root": "backend/gbrain",
+      "bytes": 20868,
+      "sha256": "6e74aa904b5aa2dbb36df706afee5f40d473a527b13595587ea6d15b6ac22b9e"
+    },
+    {
+      "slug": "backend/gbrain/v0-48-4-0-upstream-ranker-wave.md",
+      "source_root": "backend/gbrain",
+      "bytes": 19690,
+      "sha256": "3cfce7b42f1e12275c2111eb16d4f0fa959a82e537052ebad61aa0f6869167e0"
+    },
+    {
+      "slug": "backend/gbrain/v0-49-v0-50-release-upgrade.md",
+      "source_root": "backend/gbrain",
+      "bytes": 10174,
+      "sha256": "26e42a1973cacd1141755b48802b31b2d6bf795da5567a347c5110fdba53cf1a"
+    },
+    {
+      "slug": "backend/gbrain/v0483-patch-conflict-check.md",
+      "source_root": "backend/gbrain",
+      "bytes": 14630,
+      "sha256": "1f08dcd57ddf8b34052a1296397b2bbf5d2c396828f581b17cbdce4ab36edcb1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "qwen38-27b-architecture-and-deployment",
+      "title": "Qwen3.8-27B 模型卡与部署记录",
+      "user_question_or_scope": "比较基座模型卡、量化模型卡与本地部署记录中的上下文及思考模式。",
+      "global_category": "models",
+      "primary_source_slugs": [
+        "concepts/models/qwen3.8-27b-gptq-int4.md",
+        "concepts/models/qwen3.8-27b.md",
+        "models/qwen3.8-27b-gptq-int4-ark.md"
+      ]
+    }
+  ]
+}

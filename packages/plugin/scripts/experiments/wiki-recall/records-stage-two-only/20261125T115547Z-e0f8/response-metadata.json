@@ -1,0 +1,10 @@
+{
+  "model": "qwen3.8-flash-next-nvfp4",
+  "finishReason": "stop",
+  "usage": {
+    "promptTokens": 5319,
+    "completionTokens": 119,
+    "totalTokens": 5438
+  },
+  "note": "askModel does not expose raw HTTP response bytes"
+}

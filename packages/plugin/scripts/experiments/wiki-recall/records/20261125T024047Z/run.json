@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T024047Z",
+  "queryId": "vl01",
+  "topicId": "vllm-prefix-caching-kv-offload-distributed-serving",
+  "status": "error",
+  "error": "[wiki-recall] whole_document=true requires start_heading and end_heading to be null",
+  "startedAt": "2026-11-25T02:40:47.717Z",
+  "finishedAt": "2026-11-25T02:41:27.356Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "667f703eb05aaf59eeb4e5bb964d40d918d812e7ade4df66759dfa6e02542bfe",
+    "queries.json": "96bd85f906c37780e3cf38227c61c62f3cfc737ada7e5f10d8a69d6a84da81bf",
+    "source-manifest.json": "75b246439188c4fe9748f3540e17947a0685625a0922c116cabcf2d83fb3190a",
+    "gold-blocks.json": "189c9472f33028c660524c843d9062da10f43ac1883b7f859b3b7b3dc03827f9",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "609336405bbbe060b599e06806bc3ca462c99c61458c90419b7bae7fa0dec203",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] whole_document=true requires start_heading and end_heading to be null",
+    "httpStatus": 200,
+    "responseSha256": "069d194382f43e69fc8e9a45d3d7e631c73e457f3c4edb9fa1cfd2e9abb3178a",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 26930,
+      "completionTokens": 804,
+      "totalTokens": 27734
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"vllm-prefix-caching-kv-offload-distributed-serving\",\n  \"slices\": [\n    {\n      \"source\": \"backend/vllm/design/prefix_caching.md\",\n      \"start_heading\": \"Automatic Prefix Caching\",\n      \"end_heading\": null,\n      \"whole_document\": true,\n      \"purpose\": \"Explains how vLLM V1 prefix caching identifies reusable KV blocks via hashing, isolates caches using salts, and details the v0.11 default hashing algorithm and cross-version reproducibility notes.\",\n      \"evidence_type\": \"version-limited\",\n      \"query_hints\": [\n        \"vl01\"\n      ]\n    },\n    {\n      \"source\": \"backend/vllm/features/automatic_prefix_caching.md\",\n      \"start_heading\": \"Limits\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Clarifies that prefix caching only reduces computation time for the prefilling phase and does not affect the decoding phase.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"vl01\"\n      ]\n    },\n    {\n      \"source\": \"backend/vllm/features/kv_offloading_usage.md\",\n      \"start_heading\": \"Overview\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Describes the data flow for OffloadingConnector, detailing how KV blocks move from GPU to CPU and secondary tiers (like filesystem) and how transfers are staged.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"vl01\"\n      ]\n    },\n    {\n      \"source\": \"backend/vllm/features/kv_offloading_usage.md\",\n      \"start_heading\": \"Cross-Process Sharing\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Specifies the requirement to set PYTHONHASHSEED to a fixed value across processes to ensure consistent block hashing for shared filesystem offloading.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"vl01\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"backend/vllm/features/disagg_prefill.md\",\n      \"reason\": \"General overview of disaggregated prefilling; specific connector details and multi-turn reuse are covered in more specific usage guides.\"\n    },\n    {\n      \"source\": \"backend/vllm/features/nixl_connector_compatibility.md\",\n      \"reason\": \"Focuses on compatibility matrices and configuration constraints for NixlConnector, not the core mechanics of prefix caching or offloading data paths requested.\"\n    },\n    {\n      \"source\": \"backend/vllm/features/nixl_connector_usage.md\",\n      \"reason\": \"Details NixlConnector usage and bidirectional transfer for multi-turn, but the query specifically asks about OffloadingConnector mechanics and general prefix caching isolation/hashing, which are better covered by the selected slices.\"\n    },\n    {\n      \"source\": \"backend/vllm/serving/data_parallel_deployment.md\",\n      \"reason\": \"Covers data parallel deployment strategies and load balancing, which is outside the specific scope of prefix caching mechanics and offloading data paths.\"\n    },\n    {\n      \"source\": \"backend/vllm/serving/parallelism_scaling.md\",\n      \"reason\": \"Covers general parallelism strategies (TP/PP) and Ray setup, not specific to prefix caching or KV offloading internals.\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

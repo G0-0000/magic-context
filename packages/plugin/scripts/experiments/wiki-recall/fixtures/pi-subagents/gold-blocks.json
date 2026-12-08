@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "候选集不受检索限制；锚点是原文唯一子串，分块 ID 由 v1 解析器生成。",
+  "blocks": [
+    {
+      "queryId": "ps01",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/pi-subagent-child-env.md",
+      "headingPath": [
+        "验证报告：PI_SUBAGENT_CHILD 环境变量泄漏回主会话假设",
+        "7. PI_SUBAGENT_CAPABILITY_CEILING_V1 专项"
+      ],
+      "anchor": "该变量名**仅存在于用户自研扩展**",
+      "note": "用户自研守卫与 pi-subagents 区别。"
+    },
+    {
+      "queryId": "ps01",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/pi-subagent-child-env.md",
+      "headingPath": [
+        "验证报告：PI_SUBAGENT_CHILD 环境变量泄漏回主会话假设",
+        "7. PI_SUBAGENT_CAPABILITY_CEILING_V1 专项"
+      ],
+      "anchor": "现行 ceiling 传递机制是进程内经",
+      "note": "当时能力限制的实际传递方式及守卫。"
+    },
+    {
+      "queryId": "ps01",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/session-start-no-refire.md",
+      "headingPath": [
+        "TL;DR"
+      ],
+      "anchor": "前台子会话 session_start 在哪个 host 发射",
+      "note": "每会话事件隔离、后台进程和主会话重发条件。"
+    },
+    {
+      "queryId": "ps01",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/subagent-child-env-scope.md",
+      "headingPath": [
+        "pi-subagents 0.67.0：PI_SUBAGENT_CHILD 环境变量作用域与进程归属验证",
+        "2. 子 agent 运行机制：同进程还是子进程",
+        "路径 A：async（默认）—— 独立 OS 进程"
+      ],
+      "anchor": "runner 进程启动即 import",
+      "note": "异步进程设置变量及不能逆向污染。"
+    },
+    {
+      "queryId": "ps01",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/subagent-child-env-scope.md",
+      "headingPath": [
+        "pi-subagents 0.67.0：PI_SUBAGENT_CHILD 环境变量作用域与进程归属验证",
+        "2. 子 agent 运行机制：同进程还是子进程",
+        "路径 B：foreground（async:false）—— 与主会话同进程"
+      ],
+      "anchor": "此路径全程不设",
+      "note": "前台路径不设置变量。"
+    },
+    {
+      "queryId": "ps02",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/subagent-child-env-scope.md",
+      "headingPath": [
+        "pi-subagents 0.67.0：PI_SUBAGENT_CHILD 环境变量作用域与进程归属验证",
+        "5. 假设推导：何种路径会/不会触发主会话误判"
+      ],
+      "anchor": "Pi 启动环境即带该变量",
+      "note": "启动时继承的假设及持续影响。"
+    },
+    {
+      "queryId": "ps02",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+      "headingPath": [
+        "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+        "背景"
+      ],
+      "anchor": "本次委派目的仅为验证",
+      "note": "复测设计与次数限制。"
+    },
+    {
+      "queryId": "ps02",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+      "headingPath": [
+        "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+        "复测结果"
+      ],
+      "anchor": "短查询 `pi-subagents npm`",
+      "note": "两项各一次复测成功的直接结果。"
+    },
+    {
+      "queryId": "ps02",
+      "topicId": "pi-subagents-env-restart",
+      "source": "agent/pi-subagents/web-tools-abort-after-restart.md",
+      "headingPath": [
+        "pi-subagents 0.70.1 重启后 web_search / web_fetch 复测简报",
+        "结论"
+      ],
+      "anchor": "由此推断：此前的 abort/timeout",
+      "note": "原文推断而非证明，不能跨版本归因。"
+    }
+  ]
+}

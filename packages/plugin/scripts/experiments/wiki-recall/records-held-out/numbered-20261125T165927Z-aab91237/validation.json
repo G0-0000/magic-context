@@ -1,0 +1,124 @@
+{
+  "validatedAt": "2026-11-25T17:05:28.462Z",
+  "note": "Resolved cases verified by the existing replay checker; failed selection rejection replayed offline; keyword stored bytes and SHA-256 checked against status and preflight values.",
+  "cases": [
+    {
+      "id": "crw01",
+      "runId": "crw01-20261125T165927Z-aab91237",
+      "status": "resolved",
+      "fine": "resolved",
+      "block": "resolved",
+      "files": {
+        "fine-request.json": {
+          "bytes": 55207,
+          "sha256": "f0b04d618c35ac7a204020f2b5fba204ddae679844b8b4863043ffe3627e734d"
+        },
+        "fine-wire.json": {
+          "bytes": 55332,
+          "sha256": "d6d3f39b0b1cc602e790dc2f742aee9d08b6bdccb5f4deb9252caf46fdf4be15"
+        },
+        "fine-response.raw.json": {
+          "bytes": 1000,
+          "sha256": "3151f298a558bca8a87f695919295440d4a2da8ad9bb53c76cb082ca8bd214d5"
+        },
+        "block-request.json": {
+          "bytes": 12796,
+          "sha256": "e86e3ce53a71f13e851a5ddf91b7fb070b33ccd999ee262f5c5bb700f6c7300a"
+        },
+        "block-wire.json": {
+          "bytes": 12921,
+          "sha256": "38b4f6703001102698a3e3f2a323fc893d5b21f17333ad6f5c39db30367514da"
+        },
+        "block-response.raw.json": {
+          "bytes": 1316,
+          "sha256": "133c49345e4370230926b1488f1a4a778fe2ee1baf94c232716b16eed414e77c"
+        },
+        "fine.md": {
+          "bytes": 4119,
+          "sha256": "249c5e703133daad14cdde53c43c1766fda4eb4c794e5dda50b8e333fcea3ce3"
+        },
+        "grouped.md": {
+          "bytes": 3128,
+          "sha256": "51fa2f1bb0be898b95d2afe69f0860d13b7a57da29d877981157a880a73dc7a1"
+        }
+      },
+      "keyword": {
+        "path": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/keyword-20261125T125500Z-bf373957/crw01/material.txt",
+        "bytes": 8012,
+        "sha256": "cc1a46ef96c2953eec789c55fefae5b38ff3efaeff394bb347e936f45dbc72e8"
+      }
+    },
+    {
+      "id": "ll01",
+      "runId": "ll01-20261125T165927Z-aab91237",
+      "status": "resolved",
+      "fine": "resolved",
+      "block": "resolved",
+      "files": {
+        "fine-request.json": {
+          "bytes": 87732,
+          "sha256": "7e42d497ac4ade5e0b7ee265dd752bd531e92f70ac388343c596397d1555b205"
+        },
+        "fine-wire.json": {
+          "bytes": 87857,
+          "sha256": "04b77cc4c520f72b114da9f3a25476fb2b81dcef3970dda65899f57915b867a0"
+        },
+        "fine-response.raw.json": {
+          "bytes": 1008,
+          "sha256": "4e56b23c0361352dbdc0916f3e6e438355a9c903aaf8f0045937d41bdf053926"
+        },
+        "block-request.json": {
+          "bytes": 21692,
+          "sha256": "cb577ca6a5b532373c23293cfc2a5aafa8bd876bedd1cc249003d64f01142893"
+        },
+        "block-wire.json": {
+          "bytes": 21817,
+          "sha256": "081753f97e9a7f33eb299ce0eb0517ce7648d4875e51b5d4c57ecc1b86c97f1b"
+        },
+        "block-response.raw.json": {
+          "bytes": 1184,
+          "sha256": "72e1ff2529ea6f7af08c00e6ba1010d76a58582a3616ccda4c9a46bcfb5089e3"
+        },
+        "fine.md": {
+          "bytes": 10963,
+          "sha256": "4d0b4da583965a86683d0e5f35505d7672e843572f68f7a70002b33ff90b64f4"
+        },
+        "grouped.md": {
+          "bytes": 3051,
+          "sha256": "dc54741641fa8ada78f98de8d465744ba25327649abc7c1daba1fc70d9946310"
+        }
+      },
+      "keyword": {
+        "path": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/keyword-20261125T125500Z-bf373957/ll01/material.txt",
+        "bytes": 7880,
+        "sha256": "be9491815bae4cd74686dde9a40bd1e07266de89279fedb153e14db2ec59976c"
+      }
+    },
+    {
+      "id": "mc01",
+      "runId": "mc01-20261125T165927Z-aab91237",
+      "status": "error",
+      "fine": "error",
+      "block": "pending",
+      "files": {
+        "fine-request.json": {
+          "bytes": 102286,
+          "sha256": "44a1dc732da070162fed27aa2b3189500f7de159bb6bc5bf39fa07dea7784a82"
+        },
+        "fine-wire.json": {
+          "bytes": 102411,
+          "sha256": "46cf2d7b5cb45cde0b0307b6ffcaa1b3dd8256f0a3456db3306a6516bcc9bd0a"
+        },
+        "fine-response.raw.json": {
+          "bytes": 1444,
+          "sha256": "77bbef9fc746a6566efb77eab113c3e19e1b10df7ee9333c343130dc8e9beec7"
+        }
+      },
+      "keyword": {
+        "path": "/var/lib/docker/pr-workspaces/magic-context/magic-context/packages/plugin/scripts/experiments/wiki-recall/records-held-out/keyword-20261125T125500Z-bf373957/mc01/material.txt",
+        "bytes": 7580,
+        "sha256": "1c336379ce6965fd2d08f3b0b90a96dfeee527aabd4c37a6e77d412fd4b8cfb6"
+      }
+    }
+  ]
+}

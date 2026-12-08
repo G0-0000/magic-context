@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T023330Z",
+  "queryId": "mc02",
+  "topicId": "magic-context-memory-categories-history",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T02:33:30.641Z",
+  "finishedAt": "2026-11-25T02:34:09.723Z",
+  "q01RunId": "20261125T023213Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "42c1056f72c48c37210fa5f3cb6adf3ac74c4dbc5b3798bb3f4af8b56e5f350f",
+    "queries.json": "d926af8f99feabc80c5bcc775c58d3cf9803983a13a35efba5fcb711c53fa9bf",
+    "source-manifest.json": "edc7f9ba796faa48e3590cdb8eaac5c5296458fd2b0de1c3de98fb5d530618c2",
+    "gold-blocks.json": "9767c1ed4802894c0b1cd5f31d418f1bdacc28d37d24885ad640a58deff9dd76",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "ce8f124a3147a5cbd904d172813624e5a30649f56a40bcab0a3262c0a2c14c8f",
+  "inventoryOnly": [
+    "backend/magic-context/mc-两issue投递.md",
+    "infra/magic-context/concepts/cache-architecture.md",
+    "infra/magic-context/concepts/context-reduction.md",
+    "infra/magic-context/concepts/historian.md",
+    "infra/magic-context/concepts/mural.md",
+    "infra/magic-context/concepts/overview.md",
+    "infra/magic-context/concepts/session-modes.md",
+    "infra/magic-context/getting-started/first-session.md",
+    "infra/magic-context/getting-started/installation.md",
+    "infra/magic-context/getting-started/introduction.md",
+    "infra/magic-context/getting-started/migrating-between-harnesses.md",
+    "infra/magic-context/help/compatibility.md",
+    "infra/magic-context/help/faq.md",
+    "infra/magic-context/help/troubleshooting.md",
+    "infra/magic-context/index.md",
+    "infra/magic-context/index.mdx",
+    "infra/magic-context/reference/commands.md",
+    "infra/magic-context/reference/configuration.md",
+    "infra/magic-context/reference/dashboard.md",
+    "infra/magic-context/reference/tui-sidebar.md",
+    "infra/magic-context/rerank.md",
+    "plugin/magic-context/created-at-schema-units.md",
+    "plugin/magic-context/subagent-inject-review.md"
+  ],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "81fe21fde87219e54511f7e6aa4b414471bbe535182debf6a2a461d4e754e123",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 31000,
+      "completionTokens": 633,
+      "totalTokens": 31633
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"magic-context-memory-categories-history\",\n  \"slices\": [\n    {\n      \"source\": \"plugin/magic-context/ctx-memory-update-category-upstream.md\",\n      \"start_heading\": \"结论\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"记录 2026-09-11 发现的 ctx_memory update 无法修改 category 的故障及 issue-first 处理策略\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"mc02\"\n      ]\n    },\n    {\n      \"source\": \"backend/magic-context/upstream-contribution-process.md\",\n      \"start_heading\": \"3. 我方 issue / PR 记录与维护者偏好\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"提供 #436 和 #438 的具体处理结果（#436 closed via #438，#438 merged）\",\n      \"evidence_type\": \"runtime-observation\",\n      \"query_hints\": [\n        \"mc02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"agent/magic-context/classify-memories-status.md\",\n      \"reason\": \"主要关注 classify-memories 任务状态及六类落地情况，未包含 #436/#438 的具体处理结果\"\n    },\n    {\n      \"source\": \"infra/magic-context/concepts/dreamer.md\",\n      \"reason\": \"通用概念文档，无特定故障历史或 issue 处理记录\"\n    },\n    {\n      \"source\": \"infra/magic-context/concepts/memory.md\",\n      \"reason\": \"通用概念文档，无特定故障历史或 issue 处理记录\"\n    },\n    {\n      \"source\": \"infra/magic-context/reference/tools.md\",\n      \"reason\": \"工具参考文档，无特定故障历史或 issue 处理记录\"\n    },\n    {\n      \"source\": \"plugin/magic-context/context-db-archive-onboarding-verify.md\",\n      \"reason\": \"关于 #394 归档和 #416 新建的验收报告，与 #436/#438 无关\"\n    },\n    {\n      \"source\": \"plugin/magic-context/memory-mess-diagnosis.md\",\n      \"reason\": \"关于记忆分类分布和排名机制的诊断，未涉及 #436/#438 的具体处理结果\"\n    },\n    {\n      \"source\": \"plugin/magic-context/six-category-prompt-locations.md\",\n      \"reason\": \"关于 prompt 代码位置的定位，未涉及 #436/#438 的具体处理结果\"\n    }\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+        "start_heading": "结论",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "记录 2026-09-11 发现的 ctx_memory update 无法修改 category 的故障及 issue-first 处理策略",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "mc02"
+        ],
+        "startLine": 19,
+        "endLine": 26,
+        "heading": "结论",
+        "headingLevel": 2,
+        "sliceSha256": "1d15bdfd0902481ccb32ccf71b38b2c1d9baf25e7deb76911fee49124d8b9859",
+        "sliceBytes": 828,
+        "sliceRawSha256": "1d15bdfd0902481ccb32ccf71b38b2c1d9baf25e7deb76911fee49124d8b9859",
+        "sliceRawBytes": 828,
+        "sliceRawStartByte": 413,
+        "sliceRawEndByte": 1241,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "85565ed08ab7e053ea1a7c26efe02dd1a8380afae5fdb2233f39044e3f93860f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "backend/magic-context/upstream-contribution-process.md",
+        "start_heading": "3. 我方 issue / PR 记录与维护者偏好",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "提供 #436 和 #438 的具体处理结果（#436 closed via #438，#438 merged）",
+        "evidence_type": "runtime-observation",
+        "query_hints": [
+          "mc02"
+        ],
+        "startLine": 127,
+        "endLine": 158,
+        "heading": "3. 我方 issue / PR 记录与维护者偏好",
+        "headingLevel": 3,
+        "sliceSha256": "0b3e172b985378b01abb53d0f2f064a29b9027472d9de7872316f864d2806e1b",
+        "sliceBytes": 3557,
+        "sliceRawSha256": "0b3e172b985378b01abb53d0f2f064a29b9027472d9de7872316f864d2806e1b",
+        "sliceRawBytes": 3557,
+        "sliceRawStartByte": 10836,
+        "sliceRawEndByte": 14393,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "fe29bbec90eeae1b379c6d15a4097114c049e8dce3f5a4e58889e9d9918227d8",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/magic-context/classify-memories-status.md",
+        "reason": "主要关注 classify-memories 任务状态及六类落地情况，未包含 #436/#438 的具体处理结果"
+      },
+      {
+        "source": "infra/magic-context/concepts/dreamer.md",
+        "reason": "通用概念文档，无特定故障历史或 issue 处理记录"
+      },
+      {
+        "source": "infra/magic-context/concepts/memory.md",
+        "reason": "通用概念文档，无特定故障历史或 issue 处理记录"
+      },
+      {
+        "source": "infra/magic-context/reference/tools.md",
+        "reason": "工具参考文档，无特定故障历史或 issue 处理记录"
+      },
+      {
+        "source": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+        "reason": "关于 #394 归档和 #416 新建的验收报告，与 #436/#438 无关"
+      },
+      {
+        "source": "plugin/magic-context/memory-mess-diagnosis.md",
+        "reason": "关于记忆分类分布和排名机制的诊断，未涉及 #436/#438 的具体处理结果"
+      },
+      {
+        "source": "plugin/magic-context/six-category-prompt-locations.md",
+        "reason": "关于 prompt 代码位置的定位，未涉及 #436/#438 的具体处理结果"
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "37918b10b2701ef6a3a95033454b9fda4d3170b004ad6cbb97302d8ed33151f2",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 4045,
+      "completionTokens": 48,
+      "totalTokens": 4093
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"magic-context-memory-categories-history\",\n  \"blocks\": [\n    \"S02B061\",\n    \"S07B001\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "backend/magic-context/upstream-contribution-process.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 131,
+        "endLine": 139,
+        "heading": "3. 我方 issue / PR 记录与维护者偏好",
+        "headingLevel": null,
+        "sliceSha256": "b72a0e6bdc20c75772405c15938bfa2fb4cbb0c23617ae347a5755d989ff18dd",
+        "sliceBytes": 1462,
+        "sliceRawSha256": "b72a0e6bdc20c75772405c15938bfa2fb4cbb0c23617ae347a5755d989ff18dd",
+        "sliceRawBytes": 1462,
+        "sliceRawStartByte": 11023,
+        "sliceRawEndByte": 12485,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "fe29bbec90eeae1b379c6d15a4097114c049e8dce3f5a4e58889e9d9918227d8",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B061",
+        "headingPath": [
+          "调研：magic-context 上游贡献流程（issue + PR 准备）",
+          "发现",
+          "3. 我方 issue / PR 记录与维护者偏好"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 1,
+        "source": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 21,
+        "endLine": 21,
+        "heading": "结论",
+        "headingLevel": null,
+        "sliceSha256": "4094e1417571708bba13cf4dec7d7a564dbdac3ac5b10a3ae95e17e08ee17858",
+        "sliceBytes": 313,
+        "sliceRawSha256": "4094e1417571708bba13cf4dec7d7a564dbdac3ac5b10a3ae95e17e08ee17858",
+        "sliceRawBytes": 313,
+        "sliceRawStartByte": 424,
+        "sliceRawEndByte": 737,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "85565ed08ab7e053ea1a7c26efe02dd1a8380afae5fdb2233f39044e3f93860f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S07B001",
+        "headingPath": [
+          "Magic Context：ctx_memory update 改分类的上游 issue/PR 准备",
+          "结论"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "agent/magic-context/classify-memories-status.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "infra/magic-context/concepts/dreamer.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "infra/magic-context/concepts/memory.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "infra/magic-context/reference/tools.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "plugin/magic-context/memory-mess-diagnosis.md",
+        "reason": "program-derived: no block selected"
+      },
+      {
+        "source": "plugin/magic-context/six-category-prompt-locations.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B004",
+      "S02B001",
+      "S02B060",
+      "S02B061",
+      "S02B062",
+      "S02B063",
+      "S02B064",
+      "S02B065",
+      "S02B066",
+      "S02B067",
+      "S02B068",
+      "S02B069",
+      "S02B070",
+      "S02B071",
+      "S02B072",
+      "S02B073",
+      "S02B074",
+      "S03B001",
+      "S04B001",
+      "S05B001",
+      "S05B002",
+      "S06B001",
+      "S06B002",
+      "S06B003",
+      "S07B001",
+      "S07B002",
+      "S07B003",
+      "S08B001",
+      "S08B002",
+      "S08B003",
+      "S08B004",
+      "S09B001",
+      "S09B002",
+      "S09B003",
+      "S09B004"
+    ],
+    "count": 38,
+    "sha256": "4c9b2891d258b2aff2a29fc0061bad4c81d85040d8d63b0b7edac94e97f1ab26",
+    "preambleCount": 20,
+    "fineContainedCount": 18,
+    "perSource": [
+      {
+        "source": "agent/magic-context/classify-memories-status.md",
+        "count": 4
+      },
+      {
+        "source": "backend/magic-context/upstream-contribution-process.md",
+        "count": 16
+      },
+      {
+        "source": "infra/magic-context/concepts/dreamer.md",
+        "count": 1
+      },
+      {
+        "source": "infra/magic-context/concepts/memory.md",
+        "count": 1
+      },
+      {
+        "source": "infra/magic-context/reference/tools.md",
+        "count": 2
+      },
+      {
+        "source": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+        "count": 3
+      },
+      {
+        "source": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+        "count": 3
+      },
+      {
+        "source": "plugin/magic-context/memory-mess-diagnosis.md",
+        "count": 4
+      },
+      {
+        "source": "plugin/magic-context/six-category-prompt-locations.md",
+        "count": 4
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S02B061",
+      "S07B001"
+    ],
+    "count": 2,
+    "denominator": 2
+  },
+  "groupedBlockOrder": [
+    "S02B061",
+    "S07B001"
+  ]
+}

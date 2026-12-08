@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "models-q01",
+      "kind": "cross",
+      "query": "Qwen3.8-27B 的原生上下文是多少，Ark 量化版的四卡 V100 记录和本地部署分别使用多长上下文？",
+      "gold": [
+        "concepts/models/qwen3.8-27b-gptq-int4.md",
+        "concepts/models/qwen3.8-27b.md",
+        "models/qwen3.8-27b-gptq-int4-ark.md"
+      ]
+    },
+    {
+      "id": "models-q02",
+      "kind": "cross",
+      "query": "Qwen3.8-27B 基座模型卡与 Ark 本地部署对思考模式的默认设置有什么不同，分别怎样切换？",
+      "gold": [
+        "concepts/models/qwen3.8-27b.md",
+        "models/qwen3.8-27b-gptq-int4-ark.md"
+      ]
+    }
+  ]
+}

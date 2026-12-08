@@ -1,0 +1,20 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "vllm-prefix-caching-kv-offload-distributed-serving",
+      "title": "vLLM prefix caching、KV offload 与分布式服务",
+      "user_question_or_scope": "vLLM prefix caching、KV offload 与分布式服务：以前缀复用、CPU/文件系统卸载、数据并行与 NixlConnector P/D 多轮复用为界；以本地标为 v0.27.1 的文档快照为准。",
+      "global_category": "backend",
+      "primary_source_slugs": [
+        "backend/vllm/design/prefix_caching.md",
+        "backend/vllm/features/automatic_prefix_caching.md",
+        "backend/vllm/features/disagg_prefill.md",
+        "backend/vllm/features/kv_offloading_usage.md",
+        "backend/vllm/features/nixl_connector_compatibility.md",
+        "backend/vllm/features/nixl_connector_usage.md",
+        "backend/vllm/serving/data_parallel_deployment.md",
+        "backend/vllm/serving/parallelism_scaling.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "ps01",
+      "kind": "multi",
+      "query": "pi-subagents 0.67.0 前后台子代理如何隔离 PI_SUBAGENT_CHILD 和 session_start，用户自研 ceiling 扩展的环境变量又是否是子代理能力限制的传递机制？",
+      "gold": [
+        "agent/pi-subagents/pi-subagent-child-env.md",
+        "agent/pi-subagents/session-start-no-refire.md",
+        "agent/pi-subagents/subagent-child-env-scope.md"
+      ]
+    },
+    {
+      "id": "ps02",
+      "kind": "multi",
+      "query": "重启或新开 Pi 后，启动环境残留 PI_SUBAGENT_CHILD 可能怎样影响扩展加载？另一次 web_search、web_fetch 重启复测实际证明了什么，能否据此断定失败根因？",
+      "gold": [
+        "agent/pi-subagents/subagent-child-env-scope.md",
+        "agent/pi-subagents/web-tools-abort-after-restart.md"
+      ]
+    }
+  ]
+}

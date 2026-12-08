@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "runId": "live-20261126-a27e-models-q02",
+  "queryId": "models-q02",
+  "topicId": "qwen38-27b-architecture-and-deployment",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-26T15:16:47.424Z",
+  "finishedAt": "2026-11-26T15:17:00.395Z",
+  "q01RunId": "live-20261126-a27e-models-q01",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "1358ec26f4bd4d6f43ea748ab66c4790b215fe0cac5837896c52f2f9cdc35c0f",
+    "queries.json": "e2146479ee3114d396a3925e09c42f6c3a15dc44149955482b99d42b1c76e8f8",
+    "source-manifest.json": "20e7526d0b463863ae24a53ec90ebd52e47d994ee8ee032ce77a7a8712ac1a35",
+    "gold-blocks.json": "61de87a365ffe9bb51fc955699ad94e158929ff6b179526b9027383c657e7ad1",
+    "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "669c33c27521440b8ac63177ad1d0e46300c6fbd6f93dc8e31ca3ea8e62908aa",
+  "inventoryOnly": [
+    "concepts/models/ornith-1.5-35b-a3b.md",
+    "models/agents-a1-35b.md",
+    "models/bonsai-8b.md",
+    "models/gemma4-12b.md",
+    "models/gemma4-26b-a4b.md",
+    "models/gpt-oss-20b.md",
+    "models/jina-reranker-v3.5.md",
+    "models/laya.md",
+    "models/lfm25-8b-a1b.md",
+    "models/minicpm5-fable5.md",
+    "models/north-mini-code.md",
+    "models/ornith-1.5-35b-a3b-model-card.md",
+    "models/ornith-1.5-35b-a3b.md",
+    "models/ornith-35b.md",
+    "models/qwen3-asr-1.7b.md",
+    "models/qwen3-embedding-4b.md",
+    "models/qwen3-reranker-4b.md",
+    "models/qwen3-tts-0.6b.md",
+    "models/qwopus-35b-a3b.md",
+    "models/qwythos-9b.md",
+    "models/ternary-bonsai-27b.md"
+  ],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "e51e3a88509b9563e27c246751641aa323bb9a7ff7d426c0cc27b636e4e5469d",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 6347,
+      "completionTokens": 10,
+      "totalTokens": 6357
+    },
+    "rawModelOutput": "{\"ids\":[19,23]}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "concepts/models/qwen3.8-27b.md",
+        "start_heading": "API 用法要点",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "models-q02"
+        ],
+        "startLine": 99,
+        "endLine": 107,
+        "heading": "API 用法要点",
+        "headingLevel": 3,
+        "sliceSha256": "6c3bc8c07fa300b4f3656d9edd6069b7b3119411a61f3de6727e65b9922a3613",
+        "sliceBytes": 1153,
+        "sliceRawSha256": "6c3bc8c07fa300b4f3656d9edd6069b7b3119411a61f3de6727e65b9922a3613",
+        "sliceRawBytes": 1153,
+        "sliceRawStartByte": 4745,
+        "sliceRawEndByte": 5898,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "387e4b677d6bb2852bdde99142c787f262f4c0b86ac0a26e6c891b7d90fe6014",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "models/qwen3.8-27b-gptq-int4-ark.md",
+        "start_heading": "Timeline",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "Program-selected passage; evidence_type is a schema placeholder.",
+        "evidence_type": "hypothesis",
+        "query_hints": [
+          "models-q02"
+        ],
+        "startLine": 9,
+        "endLine": 13,
+        "heading": "Timeline",
+        "headingLevel": 2,
+        "sliceSha256": "11bdd8b788d1613e8117633e78974af206ce2933bc15a0d1f5206878ddd2e466",
+        "sliceBytes": 428,
+        "sliceRawSha256": "11bdd8b788d1613e8117633e78974af206ce2933bc15a0d1f5206878ddd2e466",
+        "sliceRawBytes": 428,
+        "sliceRawStartByte": 466,
+        "sliceRawEndByte": 894,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "f448b316a0d2fe56caf164b5caecaad60b409ea0c31558126cfb1879c493866b",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "concepts/models/qwen3.8-27b-gptq-int4.md",
+        "reason": "No passage ID selected for this source."
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "3fb560651fa3128bd9fbad06507a8e242b7cc3ab3434e63f95672e2c3b4fac2b",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 1922,
+      "completionTokens": 67,
+      "totalTokens": 1989
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"qwen38-27b-architecture-and-deployment\",\n  \"blocks\": [\n    \"S02B032\",\n    \"S02B033\",\n    \"S03B001\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "concepts/models/qwen3.8-27b.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 101,
+        "endLine": 101,
+        "heading": "API 用法要点",
+        "headingLevel": null,
+        "sliceSha256": "1674370dbbb70fe84c5361243f6c4b3a4ecb23462d81e73f2dfc61f9305de141",
+        "sliceBytes": 123,
+        "sliceRawSha256": "1674370dbbb70fe84c5361243f6c4b3a4ecb23462d81e73f2dfc61f9305de141",
+        "sliceRawBytes": 123,
+        "sliceRawStartByte": 4767,
+        "sliceRawEndByte": 4890,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "387e4b677d6bb2852bdde99142c787f262f4c0b86ac0a26e6c891b7d90fe6014",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B032",
+        "headingPath": [
+          "Qwen3.8-27B 官方基座模型卡",
+          "部署（Quickstart）",
+          "API 用法要点"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 1,
+        "source": "concepts/models/qwen3.8-27b.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 102,
+        "endLine": 102,
+        "heading": "API 用法要点",
+        "headingLevel": null,
+        "sliceSha256": "85874647b4f6deb9ea368ec6ce52c5abb0d7336e922f8e097a94a644b15c3cc7",
+        "sliceBytes": 278,
+        "sliceRawSha256": "85874647b4f6deb9ea368ec6ce52c5abb0d7336e922f8e097a94a644b15c3cc7",
+        "sliceRawBytes": 278,
+        "sliceRawStartByte": 4891,
+        "sliceRawEndByte": 5169,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "387e4b677d6bb2852bdde99142c787f262f4c0b86ac0a26e6c891b7d90fe6014",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B033",
+        "headingPath": [
+          "Qwen3.8-27B 官方基座模型卡",
+          "部署（Quickstart）",
+          "API 用法要点"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 2,
+        "source": "models/qwen3.8-27b-gptq-int4-ark.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 7,
+        "endLine": 7,
+        "heading": "Qwen3.8-27B GPTQ Int4 Ark（在役主力模型）",
+        "headingLevel": null,
+        "sliceSha256": "3a51ef95c2ed85fdbedcf91058829bf4fafc6f4e7d5c9588c058cda6beb697dc",
+        "sliceBytes": 390,
+        "sliceRawSha256": "3a51ef95c2ed85fdbedcf91058829bf4fafc6f4e7d5c9588c058cda6beb697dc",
+        "sliceRawBytes": 390,
+        "sliceRawStartByte": 74,
+        "sliceRawEndByte": 464,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "f448b316a0d2fe56caf164b5caecaad60b409ea0c31558126cfb1879c493866b",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S03B001",
+        "headingPath": [
+          "Qwen3.8-27B GPTQ Int4 Ark（在役主力模型）"
+        ],
+        "blockType": "paragraph"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "concepts/models/qwen3.8-27b-gptq-int4.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S02B001",
+      "S02B032",
+      "S02B033",
+      "S02B034",
+      "S02B035",
+      "S02B036",
+      "S02B037",
+      "S03B001",
+      "S03B002",
+      "S03B003",
+      "S03B004"
+    ],
+    "count": 12,
+    "sha256": "9920885c0a41843a8995df7d29f6167e23b851215d59986358bdf9aadda09031",
+    "preambleCount": 3,
+    "fineContainedCount": 9,
+    "perSource": [
+      {
+        "source": "concepts/models/qwen3.8-27b-gptq-int4.md",
+        "count": 1
+      },
+      {
+        "source": "concepts/models/qwen3.8-27b.md",
+        "count": 7
+      },
+      {
+        "source": "models/qwen3.8-27b-gptq-int4-ark.md",
+        "count": 4
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S02B033",
+      "S03B001"
+    ],
+    "count": 2,
+    "denominator": 3
+  },
+  "groupedBlockOrder": [
+    "S02B032",
+    "S02B033",
+    "S03B001"
+  ]
+}

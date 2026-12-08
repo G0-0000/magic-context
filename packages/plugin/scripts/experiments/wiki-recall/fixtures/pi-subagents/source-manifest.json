@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 4,
+  "total_bytes": 48424,
+  "per_root_counts": {
+    "agent/pi-subagents": 4
+  },
+  "missing_roots": [],
+  "duplicate_content_groups": [],
+  "documents": [
+    {
+      "slug": "agent/pi-subagents/pi-subagent-child-env.md",
+      "source_root": "agent/pi-subagents",
+      "bytes": 19084,
+      "sha256": "1899e06271d7b6635ed4544269d8380cfb93efdccfa45c9b4c1ba7cacc79caf6"
+    },
+    {
+      "slug": "agent/pi-subagents/session-start-no-refire.md",
+      "source_root": "agent/pi-subagents",
+      "bytes": 12288,
+      "sha256": "ea1dd4acbe7424a52a87b4729ec9f693951c9f9c69fa1bbd6fa914f41ec0ca0d"
+    },
+    {
+      "slug": "agent/pi-subagents/subagent-child-env-scope.md",
+      "source_root": "agent/pi-subagents",
+      "bytes": 14853,
+      "sha256": "264874db5245c5cceae3d0721f55113bc8d31a0448f4ccc9561169145e1891ae"
+    },
+    {
+      "slug": "agent/pi-subagents/web-tools-abort-after-restart.md",
+      "source_root": "agent/pi-subagents",
+      "bytes": 2199,
+      "sha256": "9856608a8c3456f5c8f433ca407c04a1bd032b49ceda05ed4ecb93ce5fef4133"
+    }
+  ]
+}

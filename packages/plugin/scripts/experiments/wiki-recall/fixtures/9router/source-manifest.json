@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 9,
+  "total_bytes": 144398,
+  "documents": [
+    {
+      "slug": "infra/9router/README.md",
+      "source_root": "infra/9router",
+      "bytes": 57840,
+      "sha256": "0e13841a8a0a3b1510005c04151a706d66f24ca9c07e455ab4b24086ad466279"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/faq.md",
+      "source_root": "infra/9router",
+      "bytes": 9531,
+      "sha256": "f646a246ef07f4b895033f921a37d3756f28c59d737512a0b968c65cac97328c"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/features/combos.md",
+      "source_root": "infra/9router",
+      "bytes": 10537,
+      "sha256": "57d149c84261d2b65ae260233df50820645d3903beac8bf034774e3106b03637"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/features/quota-tracking.md",
+      "source_root": "infra/9router",
+      "bytes": 14956,
+      "sha256": "26d4e35ee5a3267855a9adb3fc28b1cd8a002dd68a65a2bcef93f8af663316a8"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/features/smart-routing.md",
+      "source_root": "infra/9router",
+      "bytes": 8906,
+      "sha256": "17487906b61471a0548a211a101d3dc161653c4f3e95441ab884426ab0cc7773"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/providers/cheap.md",
+      "source_root": "infra/9router",
+      "bytes": 9181,
+      "sha256": "c041db5babf711539f47c492924dd1bf949ce4f3e7ffd2155bdddc2edaf6530d"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/providers/free.md",
+      "source_root": "infra/9router",
+      "bytes": 9398,
+      "sha256": "88d27a9c07652babc35d9fc2cd42930842328787b730f48a737ca7f45068432b"
+    },
+    {
+      "slug": "infra/9router/gitbook/en/providers/subscription.md",
+      "source_root": "infra/9router",
+      "bytes": 9720,
+      "sha256": "66017a492955ac0dfa0834c948a148bc066efb3e3eb02432144306ad6f9d9da0"
+    },
+    {
+      "slug": "infra/9router/prompt-cache-affinity.md",
+      "source_root": "infra/9router",
+      "bytes": 14329,
+      "sha256": "3baf917f8416be2f9dffd7a5c53973f0165aafdc02b2d5ec11988ae317cde11f"
+    }
+  ]
+}

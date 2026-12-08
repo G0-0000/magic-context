@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 8,
+  "total_bytes": 99520,
+  "per_root_counts": {
+    "backend/vllm": 8
+  },
+  "missing_roots": [],
+  "duplicate_content_groups": [],
+  "documents": [
+    {
+      "slug": "backend/vllm/design/prefix_caching.md",
+      "source_root": "backend/vllm",
+      "bytes": 13916,
+      "sha256": "67ee4e2b7bc23d40e9b366e4a9053ae4ecd0925ddef51f412ac5c16b9dc83a61"
+    },
+    {
+      "slug": "backend/vllm/features/automatic_prefix_caching.md",
+      "source_root": "backend/vllm",
+      "bytes": 2169,
+      "sha256": "20f69d906f052b6971404f55ca76145bfea35e1fc9bff0d69007007fe378e6bb"
+    },
+    {
+      "slug": "backend/vllm/features/disagg_prefill.md",
+      "source_root": "backend/vllm",
+      "bytes": 9299,
+      "sha256": "71e238d0815d2df4e3bf2508446eab529b8e62443bc27193752c530703262073"
+    },
+    {
+      "slug": "backend/vllm/features/kv_offloading_usage.md",
+      "source_root": "backend/vllm",
+      "bytes": 24016,
+      "sha256": "4321db82d43680025c84b9fd5cb64ec74e6737e3cf9d36a954f4b08d546fac82"
+    },
+    {
+      "slug": "backend/vllm/features/nixl_connector_compatibility.md",
+      "source_root": "backend/vllm",
+      "bytes": 5455,
+      "sha256": "262bcc65bd96f86baf52ef690996ebc62b98829d9b48fdfd823ec07564f51056"
+    },
+    {
+      "slug": "backend/vllm/features/nixl_connector_usage.md",
+      "source_root": "backend/vllm",
+      "bytes": 23054,
+      "sha256": "3e3aff3195ba627eff5b455d6cdb6dbe970fb61bea96b77bbeb36894a29dfafd"
+    },
+    {
+      "slug": "backend/vllm/serving/data_parallel_deployment.md",
+      "source_root": "backend/vllm",
+      "bytes": 9489,
+      "sha256": "bb4f301d950b3f19127be7c93dcbe2033cc75859a998586782dd1ca0ee52749c"
+    },
+    {
+      "slug": "backend/vllm/serving/parallelism_scaling.md",
+      "source_root": "backend/vllm",
+      "bytes": 12122,
+      "sha256": "edd3998246b0060e3183bc3e8e782ed38ac780e8cd6b76c7e80d213a8d2ab153"
+    }
+  ]
+}

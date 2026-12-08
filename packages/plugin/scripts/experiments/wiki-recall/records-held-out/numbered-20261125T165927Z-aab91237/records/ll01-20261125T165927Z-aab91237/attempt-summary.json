@@ -1,0 +1,36 @@
+{
+  "corpus": "llama.cpp",
+  "queryId": "ll01",
+  "runId": "ll01-20261125T165927Z-aab91237",
+  "status": "resolved",
+  "error": null,
+  "chatAttempts": 2,
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 26867,
+      "completionTokens": 19,
+      "totalTokens": 26886
+    },
+    "wireSha256": "04b77cc4c520f72b114da9f3a25476fb2b81dcef3970dda65899f57915b867a0",
+    "responseSha256": "96fca31f62a7f9d014176557cbbeacaef040a0146ae157d7cbbdfe51fd828259"
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 6631,
+      "completionTokens": 83,
+      "totalTokens": 6714
+    },
+    "wireSha256": "081753f97e9a7f33eb299ce0eb0517ce7648d4875e51b5d4c57ecc1b86c97f1b",
+    "responseSha256": "67ad32cbdbdd9e053cab3b223b4c4328c929eb20ad2b9dab3451cb37c4ad863b"
+  }
+}

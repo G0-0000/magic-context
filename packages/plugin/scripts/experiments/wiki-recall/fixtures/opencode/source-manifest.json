@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-11-25",
+  "total_documents": 37,
+  "total_bytes": 196600,
+  "documents": [
+    {
+      "slug": "agent/opencode/acp.md",
+      "source_root": "agent/opencode",
+      "bytes": 1684,
+      "sha256": "88147553fb3ce056497efcd5c59b8f7ff1fa7f0751922e51d1ad450123cd0f74"
+    },
+    {
+      "slug": "agent/opencode/agents.md",
+      "source_root": "agent/opencode",
+      "bytes": 8321,
+      "sha256": "5f257265e7bded04d3bbc5bef643c349b107fe5658b46683653b17a3fdc49baa"
+    },
+    {
+      "slug": "agent/opencode/cli.md",
+      "source_root": "agent/opencode",
+      "bytes": 14195,
+      "sha256": "98046bbb26debae2411b5a5805793647ff4a84268dbb13ab7828452e967e1b48"
+    },
+    {
+      "slug": "agent/opencode/commands.md",
+      "source_root": "agent/opencode",
+      "bytes": 3355,
+      "sha256": "56633362e1f59e19f94809d700f24f54145095dab040d1fccb1392b9dcd9da14"
+    },
+    {
+      "slug": "agent/opencode/config.md",
+      "source_root": "agent/opencode",
+      "bytes": 11906,
+      "sha256": "e87ca8338d371f2107f29c42b7925c9f2995fce27324b70d5e0b5b118334d80e"
+    },
+    {
+      "slug": "agent/opencode/custom-tools.md",
+      "source_root": "agent/opencode",
+      "bytes": 2569,
+      "sha256": "d8f3d9bf8868efc21f03d0e2f8897cc6a2e07e562cef07e96f8d392780a4edcb"
+    },
+    {
+      "slug": "agent/opencode/ecosystem.md",
+      "source_root": "agent/opencode",
+      "bytes": 2502,
+      "sha256": "3d9bdecc2e141e64eb76e8161e8ead2ed0faffa91e837295ff2f4d6a3a8ab979"
+    },
+    {
+      "slug": "agent/opencode/enterprise.md",
+      "source_root": "agent/opencode",
+      "bytes": 1704,
+      "sha256": "3593117c7599034f1a7d9981ff568ffaf208dd5e3bd9a4b2cc8e202ec6e18436"
+    },
+    {
+      "slug": "agent/opencode/formatters.md",
+      "source_root": "agent/opencode",
+      "bytes": 1049,
+      "sha256": "2ba5bc1779ebbc6ce5c1587fd571b27309e42662145ed64cbd8516de5c462844"
+    },
+    {
+      "slug": "agent/opencode/github.md",
+      "source_root": "agent/opencode",
+      "bytes": 3306,
+      "sha256": "6cf07deb2c512d76fed29f3d95809865ab9cba4924725e2b2e9cf91be0eb66fa"
+    },
+    {
+      "slug": "agent/opencode/gitlab.md",
+      "source_root": "agent/opencode",
+      "bytes": 4406,
+      "sha256": "789077178f152bd453848b90e8ad3e4d8844f1db29b30235d0a4f41bdbdc6720"
+    },
+    {
+      "slug": "agent/opencode/go.md",
+      "source_root": "agent/opencode",
+      "bytes": 6303,
+      "sha256": "1bba8dcc5988b7755da2e11e3c0b495f733ee00760d5e07dcd6b3345f0fd8fd4"
+    },
+    {
+      "slug": "agent/opencode/ide.md",
+      "source_root": "agent/opencode",
+      "bytes": 1108,
+      "sha256": "641894299d7eceb2e16849de452538f318904a8249cb4291d05f3225515e1178"
+    },
+    {
+      "slug": "agent/opencode/intro.md",
+      "source_root": "agent/opencode",
+      "bytes": 3996,
+      "sha256": "5284447958008e3dda4d8996c67422a2f467c19c6b8188e7a19db147741db232"
+    },
+    {
+      "slug": "agent/opencode/keybinds.md",
+      "source_root": "agent/opencode",
+      "bytes": 8001,
+      "sha256": "39283cf57ee0315ca92bf45c0066962db367fdc4c4753ffe24bc259b6b3b9a60"
+    },
+    {
+      "slug": "agent/opencode/lsp.md",
+      "source_root": "agent/opencode",
+      "bytes": 2518,
+      "sha256": "3b444595d1bbba4d8f01a917fd536e7ec49eb48679512388ce156b6deea8b7ca"
+    },
+    {
+      "slug": "agent/opencode/mcp-servers.md",
+      "source_root": "agent/opencode",
+      "bytes": 5730,
+      "sha256": "0739de11564ee8c4454c641e6ad157174c299e2f1110bb0d44715876887b8b41"
+    },
+    {
+      "slug": "agent/opencode/models.md",
+      "source_root": "agent/opencode",
+      "bytes": 2306,
+      "sha256": "68c5e2d4a9181961f31c71a8769639548a33b97f9e322a4e47e4262dda69a584"
+    },
+    {
+      "slug": "agent/opencode/network.md",
+      "source_root": "agent/opencode",
+      "bytes": 580,
+      "sha256": "93e24aa319f1c0c4f82253a061016b3e27d30d51d038f6754331839c3198afd0"
+    },
+    {
+      "slug": "agent/opencode/oh-my-opencode-slim/skill.md",
+      "source_root": "agent/opencode",
+      "bytes": 11818,
+      "sha256": "845dbd127f1e18d0115a44f3aeba9c70cddcfea5b5863e6feb5f9e2097cff849"
+    },
+    {
+      "slug": "agent/opencode/permissions.md",
+      "source_root": "agent/opencode",
+      "bytes": 5290,
+      "sha256": "3b0fe2e6938c901484772919c3803014e0caadae2663b2a8fb93e7b134743dbf"
+    },
+    {
+      "slug": "agent/opencode/plugins.md",
+      "source_root": "agent/opencode",
+      "bytes": 4039,
+      "sha256": "6acf08e3f8d044216c70563667667b6b3ed08d301a85e5b2459cc0067443e45e"
+    },
+    {
+      "slug": "agent/opencode/policies.md",
+      "source_root": "agent/opencode",
+      "bytes": 1688,
+      "sha256": "52a070856401b8cbbbef209d58df410ffc848e5ac0a8699a1e6480eddcc3c9e0"
+    },
+    {
+      "slug": "agent/opencode/providers.md",
+      "source_root": "agent/opencode",
+      "bytes": 31438,
+      "sha256": "1840d4a22b4f4479cd4549d90d948cf9a2b5c2ef31022af895158a0dd8c73db9"
+    },
+    {
+      "slug": "agent/opencode/references.md",
+      "source_root": "agent/opencode",
+      "bytes": 2719,
+      "sha256": "b2a3f003652a4584eabf62deb52b4caefb5da6dc274824362ec0b4b3db253fe2"
+    },
+    {
+      "slug": "agent/opencode/rules.md",
+      "source_root": "agent/opencode",
+      "bytes": 3757,
+      "sha256": "fee3becb850668da660d057fea1ac1df714ab04eff18912922abb1aeb538ffad"
+    },
+    {
+      "slug": "agent/opencode/sdk.md",
+      "source_root": "agent/opencode",
+      "bytes": 15302,
+      "sha256": "e62b20080dd3950bbd2e7bcf1b8dd8ac3cbccb673a79be36b68323fa1ea98b3b"
+    },
+    {
+      "slug": "agent/opencode/server.md",
+      "source_root": "agent/opencode",
+      "bytes": 8018,
+      "sha256": "04849b6a4b486b9d7dd0ac3048e880e3f76dd12b929a7cad2105d2182438baeb"
+    },
+    {
+      "slug": "agent/opencode/share.md",
+      "source_root": "agent/opencode",
+      "bytes": 1415,
+      "sha256": "c743396fd73d6b4a5c9f7c02e94e495a114ad23dd2a489f2362d12a1eab8295a"
+    },
+    {
+      "slug": "agent/opencode/skills.md",
+      "source_root": "agent/opencode",
+      "bytes": 2398,
+      "sha256": "a0cd70eb933fefb8e055d0da6d8423e6694fb55012521c8e7b1f3763a531dd27"
+    },
+    {
+      "slug": "agent/opencode/themes.md",
+      "source_root": "agent/opencode",
+      "bytes": 3270,
+      "sha256": "75284358403d0a6859e114e88327b3bd8a97d9085881ef7c36b4ade3af8b3294"
+    },
+    {
+      "slug": "agent/opencode/tools.md",
+      "source_root": "agent/opencode",
+      "bytes": 4129,
+      "sha256": "93959914fc41464a4f3b528e475fd8c509a0e6040a0182ea4610dd89d8e590f7"
+    },
+    {
+      "slug": "agent/opencode/troubleshooting.md",
+      "source_root": "agent/opencode",
+      "bytes": 4243,
+      "sha256": "fcbef1491735627dd9ab13ce5503442c54e2feab40b7a91eb72a962b2e02dbc7"
+    },
+    {
+      "slug": "agent/opencode/tui.md",
+      "source_root": "agent/opencode",
+      "bytes": 5518,
+      "sha256": "997eab6b9e8d6a2a31a5b3996014a0f633c84728a688ecc02754904065ca7628"
+    },
+    {
+      "slug": "agent/opencode/web.md",
+      "source_root": "agent/opencode",
+      "bytes": 1560,
+      "sha256": "84f4d79ff458060af830d6b07eea3e63d5d244a26a6d409a23bb9374dd5a2a10"
+    },
+    {
+      "slug": "agent/opencode/windows-wsl.md",
+      "source_root": "agent/opencode",
+      "bytes": 1537,
+      "sha256": "a5433e2d393694a14dbc7f0a2849e4ac2eccfe221a94b659ea4dfce0cb0a9688"
+    },
+    {
+      "slug": "agent/opencode/zen.md",
+      "source_root": "agent/opencode",
+      "bytes": 2922,
+      "sha256": "5db8dfdcb1bd02ab674b601a03446f6358bd6c4112cf386ea87bf9a1f67e118f"
+    }
+  ]
+}

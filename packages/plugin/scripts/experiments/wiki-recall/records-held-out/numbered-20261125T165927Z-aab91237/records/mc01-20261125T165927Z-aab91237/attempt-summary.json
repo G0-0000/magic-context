@@ -1,0 +1,32 @@
+{
+  "corpus": "magic-context",
+  "queryId": "mc01",
+  "runId": "mc01-20261125T165927Z-aab91237",
+  "status": "error",
+  "error": "[wiki-recall] fine output must contain only ids as positive integer literals",
+  "chatAttempts": 1,
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] fine output must contain only ids as positive integer literals",
+    "httpStatus": 200,
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 31669,
+      "completionTokens": 347,
+      "totalTokens": 32016
+    },
+    "wireSha256": "46cf2d7b5cb45cde0b0307b6ffcaa1b3dd8256f0a3456db3306a6516bcc9bd0a",
+    "responseSha256": "a148a3551bdab164efdb0d3a68ebd1086fab6ced0f83334cd5fca81fc266b390"
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "wireSha256": null,
+    "responseSha256": null
+  }
+}

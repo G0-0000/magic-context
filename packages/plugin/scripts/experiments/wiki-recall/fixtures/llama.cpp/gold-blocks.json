@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "候选不限于既有 gold；按全部选定来源 v1 块冻结，anchor 由源文逐字选定。",
+  "blocks": [
+    {
+      "queryId": "ll01",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+      "headingPath": [
+        "Hexagon backend developer details",
+        "Large model handling"
+      ],
+      "anchor": "Hexagon NPU session (aka Process Domain (PD)",
+      "note": "Hexagon 每个会话约 3.5GB 且映射一个设备。"
+    },
+    {
+      "queryId": "ll01",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+      "headingPath": [
+        "Hexagon backend developer details",
+        "Large model handling"
+      ],
+      "anchor": "In order to map models larger than 3.5GB",
+      "note": "超过单会话映射上限时多设备按层拆分。"
+    },
+    {
+      "queryId": "ll01",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/multi-gpu.md",
+      "headingPath": [
+        "Using multiple GPUs with llama.cpp",
+        "The split modes"
+      ],
+      "anchor": "| `layer` (**default**) | Pipeline parallelism.",
+      "note": "原子表同时载明 layer 与实验性 tensor 的权重、KV 分布与适用条件。"
+    },
+    {
+      "queryId": "ll02",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/speculative.md",
+      "headingPath": [
+        "Speculative Decoding"
+      ],
+      "anchor": "By generating draft tokens quickly and then verifying them with the target model in a single batch",
+      "note": "草稿批量校验原理和接受率条件。"
+    },
+    {
+      "queryId": "ll02",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/multi-gpu.md",
+      "headingPath": [
+        "Using multiple GPUs with llama.cpp",
+        "The split modes"
+      ],
+      "anchor": "| `layer` (**default**) | Pipeline parallelism.",
+      "note": "明确 tensor 仍属实验性及 CUDA 硬件限定。"
+    },
+    {
+      "queryId": "ll02",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/multi-gpu.md",
+      "headingPath": [
+        "Using multiple GPUs with llama.cpp",
+        "Troubleshooting"
+      ],
+      "anchor": "simultaneous use of SPLIT_MODE_TENSOR and KV cache quantization not implemented",
+      "note": "同一原子表包含 tensor 不支持 KV 量化及要求 Flash Attention。"
+    },
+    {
+      "queryId": "ll02",
+      "topicId": "llama-layer-kv-parallel",
+      "source": "backend/llama.cpp/docs/speculative.md",
+      "headingPath": [
+        "Speculative Decoding",
+        "Command-Line Options",
+        "Backend Sampling"
+      ],
+      "anchor": "Tensor split mode does not support backend sampling.",
+      "note": "tensor 模式不支持后端采样。"
+    }
+  ]
+}

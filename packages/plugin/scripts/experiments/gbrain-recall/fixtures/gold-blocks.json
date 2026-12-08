@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "Candidate-unrestricted gold frozen before any model run. Anchors are unique verbatim substrings; resolve block IDs with v1 against the frozen source order and manifest.",
+  "blocks": [
+    {
+      "queryId": "q01",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/v0-48-3-0-upstream-migration.md",
+      "headingPath": [
+        "gbrain v0.48.3.0 上游变更与迁移调研",
+        "2. 迁移文档全文（skills/migrations/v0.48.3.0.md）"
+      ],
+      "anchor": "既有 chunks 在用修正后的 indexer 重建前，被排除在 chunk 型远程检索之外",
+      "note": "v0.48.3 的安全迁移另需重建才可远程 chunk 检索；不可误说 CJK 修复自身会自动重切或否认其他重建原因。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/v0-48-4-0-upstream-ranker-wave.md",
+      "headingPath": [
+        "gbrain v0.48.4.0 上游调研（ranker wave）"
+      ],
+      "anchor": "旧补丁⑤（`recursive.ts` cjk-chunk-overlap）已整项退役、不再回贴",
+      "note": "2026-09-08、v0.48.5.0：#4871 被 #4954 吸收，旧补丁退役；#4874 未吸收、仍须回贴；存量 CJK 等待 chunker 版本 bump。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/v0-48-4-0-upstream-ranker-wave.md",
+      "headingPath": [
+        "gbrain v0.48.4.0 上游调研（ranker wave）",
+        "发现",
+        "5. PR #4871 与 #4874 状态（GitHub REST，等价 `gh pr view --json state,mergedAt`）"
+      ],
+      "anchor": "CJK overlap 与 `countCJKAwareWords` 同单位",
+      "note": "区分两项提案：CJK 重叠单位、句界及代理对，与 llama-server 每批 token 参数；3→4 是当时提案而非生产升级实际 bump。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/v0-49-v0-50-release-upgrade.md",
+      "headingPath": [
+        "gbrain v0.49 / v0.50 release notes 与升级影响",
+        "概要"
+      ],
+      "anchor": "llama-server.ts 上游字节未变，须原样回贴",
+      "note": "v0.49 / v0.50 记录补丁文件未变，batch 补丁仍回贴；不是当前机器已升级的证明。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/v0-49-v0-50-release-upgrade.md",
+      "headingPath": [
+        "gbrain v0.49 / v0.50 release notes 与升级影响",
+        "本地补丁 vs 上游（blob SHA 对照）"
+      ],
+      "anchor": "CJK chunk overlap 仍是 0.48.5 的「仅新页」行为，本两版未再动",
+      "note": "v0.49 / v0.50 延续新页行为；旧页不会因本修复自动重切。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "headingPath": [
+        "gbrain PR #4874 —— llama-server CJK 批量 token 上限（已关闭）",
+        "一、PR 概况"
+      ],
+      "anchor": "主张补 `max_batch_tokens: 4096` + `chars_per_token: 1`",
+      "note": "#4874 的每批 token 预算、CJK 密度估算与参数；文中“整批不切”仅为原主张，必须结合维护者反驳块。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "headingPath": [
+        "gbrain PR #4874 —— llama-server CJK 批量 token 上限（已关闭）",
+        "二、时间线"
+      ],
+      "anchor": "2026-09-15 19:38:39 UTC",
+      "note": "记录 #4874 于该时间关闭且未合并，与另一源文仍 Open 的记录并列，不推断当前状态。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "headingPath": [
+        "gbrain PR #4874 —— llama-server CJK 批量 token 上限（已关闭）",
+        "三、维护者驳回的三条理由"
+      ],
+      "anchor": "llama-server 已按 `max_batch_items: 32` 每请求预切 32 条",
+      "note": "维护者反驳整批完全不切：已有每次最多 32 项的限制，但这不是批次 token 预算。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "headingPath": [
+        "gbrain PR #4874 —— llama-server CJK 批量 token 上限（已关闭）",
+        "三、维护者驳回的三条理由"
+      ],
+      "anchor": "recipe 声明的 `max_batch_tokens` 永远压过 `GBRAIN_EMBED_MAX_BATCH_TOKENS` 环境变量",
+      "note": "配方字段优先于 env；记录 #3622 经 #4650 上游实现、密度估算代价及 4096×0.8 预算。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/embed-max-batch-tokens-cjk.md",
+      "headingPath": [
+        "gbrain PR #4874 —— llama-server CJK 批量 token 上限（已关闭）",
+        "三、维护者驳回的三条理由"
+      ],
+      "anchor": "`splitByTokenBudget` 从不拆分单条文本",
+      "note": "批次预算不能裁剪单个超长输入；独立单输入 -ub 限制不可与字符上限或批次上限混同。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/gateway-embed-local-patches.md",
+      "headingPath": [
+        "gbrain gateway.ts 三处本地补丁只读核查",
+        "补丁 ①：GBRAIN_EMBED_MAX_CHARS（gateway.ts L105）"
+      ],
+      "anchor": "**ingest 文档侧与查询侧一概生效**",
+      "note": "本地 MAX_CHARS 作用于 embed 入参，文档侧和查询侧在 provider 前按 UTF-8 截断。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/gateway-embed-local-patches.md",
+      "headingPath": [
+        "gbrain gateway.ts 三处本地补丁只读核查",
+        "补丁 ①：GBRAIN_EMBED_MAX_CHARS（gateway.ts L105）"
+      ],
+      "anchor": "`GBRAIN_EMBED_MAX_CHARS=2000` 降上限解决超时",
+      "note": "历史实证：默认 8000 字符导致本地嵌入长文本超时，可设 2000；记录覆盖版本至 v0.48.5.0。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/gateway-patch-pr-feasibility.md",
+      "headingPath": [
+        "调研：gbrain 上游对 gateway.ts 三处本地补丁的 PR 可行性",
+        "发现",
+        "0. 上游对「本地嵌入适配」env 的态度（#3622）"
+      ],
+      "anchor": "方向被吸收进 v0.46.35.0 wave-k maintainer train",
+      "note": "#3622 原 PR 关闭并获致谢，方向由 #4650 重写进入 v0.46.35.0；不是原 PR 直接合并。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/gateway-patch-pr-feasibility.md",
+      "headingPath": [
+        "调研：gbrain 上游对 gateway.ts 三处本地补丁的 PR 可行性",
+        "发现",
+        "0. 上游对「本地嵌入适配」env 的态度（#3622）"
+      ],
+      "anchor": "本机已提且仍 **Open** 的 [#4874]",
+      "note": "同一 #4874 的另一原文记录仍 Open、2026-09-05 待人工；与已关闭记录并存。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "gbrain-patch-lifecycle-and-embed-limits",
+      "source": "backend/gbrain/gateway-patch-pr-feasibility.md",
+      "headingPath": [
+        "调研：gbrain 上游对 gateway.ts 三处本地补丁的 PR 可行性",
+        "发现",
+        "1. 补丁 A：`GBRAIN_EMBED_MAX_CHARS`（embed 输入字符上限）"
+      ],
+      "anchor": "他们修的是截断正确性，不是把上限做成可配",
+      "note": "#4529 的 UTF-8 安全截断已纳入 v0.46.29.0；与本地将字符上限改为可配置不是同一补丁。"
+    }
+  ]
+}

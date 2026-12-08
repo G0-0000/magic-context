@@ -1,0 +1,14 @@
+# Numbered a27e final retrieval-material counts
+
+Method bound to earlier successful count-only reference `numbered-a27e-material-counts.md`: exact persisted UTF-8 material text, one user message, POST `http://127.0.0.1:8080/v1/messages/count_tokens`, Anthropic version `2023-06-01`, bearer auth from the active local `strata.service` process environment (never recorded), requested/verified configured model `qwen3.8-flash-next-nvfp4`; numeric `input_tokens` only. No generation. Each request has a 15-second wall deadline; overall command is bounded to 150 seconds; sequential, at most one request per file, stop on first error.
+
+| Case | Variant | Path | Bytes | SHA-256 | Method/model | Input tokens |
+|---|---|---|---:|---|---|---:|
+| `opencode-q01` | `fine.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-opencode-q01/fine.md` | 12467 | `9807e4e8502fc1a33fc353699d10db8ca0b426646dba673bd1dd4a6a51270ee6` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 3235 |
+| `opencode-q01` | `grouped.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-opencode-q01/grouped.md` | 7022 | `9b2e7cb644682d361c941d086d202a408eaafcccd3e763cc8286a0ac1aa79965` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 2255 |
+| `opencode-q02` | `fine.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-opencode-q02/fine.md` | 10251 | `872c7cc6f5fa2e5f2df4dd2b4491555b1b14a462d14f8995c6bab5a268257d91` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 2678 |
+| `opencode-q02` | `grouped.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-opencode-q02/grouped.md` | 5337 | `39d2df092706e651fbc375e809973b6e91f4b31225c28c978146dbe9136fe7d3` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 1576 |
+| `llama-ll01` | `fine.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-llama-ll01/fine.md` | 10963 | `4d0b4da583965a86683d0e5f35505d7672e843572f68f7a70002b33ff90b64f4` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 3527 |
+| `llama-ll01` | `grouped.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-llama-ll01/grouped.md` | 3051 | `dc54741641fa8ada78f98de8d465744ba25327649abc7c1daba1fc70d9946310` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 805 |
+| `llama-ll02` | `fine.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-llama-ll02/fine.md` | 11010 | `eb6470d48aa302d9dd1e94cfea3b0837ffb3841757146b1c15c8aa3434351f18` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 3303 |
+| `llama-ll02` | `grouped.md` | `packages/plugin/scripts/experiments/wiki-recall/records/live-20261126-a27e-llama-ll02/grouped.md` | 1578 | `68fbd5c6b6ca93e9c1ceee50e1937506454269cde0fccf0777e2bfee89637cc9` | POST count_tokens / `qwen3.8-flash-next-nvfp4` | 437 |

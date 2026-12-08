@@ -1,0 +1,23 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "crw-workflow-and-integration",
+      "title": "CRW 抓取工作流与接入条件",
+      "user_question_or_scope": "CRW 抓取接入、输出截断、渲染故障验证及本机代理配置，按记录日期区分历史状态。",
+      "global_category": "services",
+      "primary_source_slugs": [
+        "backend/fastcrw/vs-9router-compare.md",
+        "exp/infra-crw-webfetch-concurrency.md",
+        "infra/crw/chrome-renderer-deploy.md"
+      ],
+      "related_topic_ids": [],
+      "grouping_rationale": "同一 CRW 项目的抓取服务、调用方与渲染配置。",
+      "important_exact_identifiers": [
+        "fastCRW",
+        "/v1/scrape",
+        "crawler.proxy",
+        "--profile heavy"
+      ]
+    }
+  ]
+}
