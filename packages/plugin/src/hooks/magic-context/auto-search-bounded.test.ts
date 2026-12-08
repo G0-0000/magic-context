@@ -159,7 +159,7 @@ test("worker hint bytes match the original search and the pre-change golden payl
         },
     );
     const golden =
-        "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- historian cache wiring details\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>";
+        "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- historian cache wiring details\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>";
     expect(`\n\n${buildAutoSearchHint(original)}`).toBe(golden);
     const wire = messages();
     const prompt = wire[0].parts[0].text;

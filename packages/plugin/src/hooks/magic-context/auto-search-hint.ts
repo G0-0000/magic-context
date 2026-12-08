@@ -163,7 +163,7 @@ export function buildAutoSearchHint(
             ? "Your memory may contain 1 related fragment:"
             : `Your memory may contain ${lines.length} related fragments:`;
     const footer =
-        "If the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.";
+        "If the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.";
     const body = [header, ...lines, footer].join("\n");
     const wrapped = `<ctx-search-hint>\n${body}\n</ctx-search-hint>`;
 
