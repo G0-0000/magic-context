@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "v1 候选不受限制的最小充分证据；blockId 由程序解析，不写入 fixture。",
+  "blocks": [
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "exp/infra-crw-webfetch-concurrency.md",
+      "headingPath": [
+        "web_fetch 并发失败取证：crw 渲染层与 30s 超时",
+        "7. 后续实测与根治（2026-09-25 当晚，补记）",
+        "7.1 并发压测：假设 ② 被否证，假设 ① 被坐实"
+      ],
+      "anchor": "对 crw",
+      "note": "18 请求阶梯，说明实验范围。"
+    },
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "exp/infra-crw-webfetch-concurrency.md",
+      "headingPath": [
+        "web_fetch 并发失败取证：crw 渲染层与 30s 超时",
+        "7. 后续实测与根治（2026-09-25 当晚，补记）",
+        "7.1 并发压测：假设 ② 被否证，假设 ① 被坐实"
+      ],
+      "anchor": "②「30s 超时 vs crw 92.5s deadline 剪刀差」",
+      "note": "该次压测零超时未支持剪刀差；同表复现 JS 失败链。"
+    },
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "infra/crw/chrome-renderer-deploy.md",
+      "headingPath": [
+        "crw（us/crw，Firecrawl 兼容，Rust）启用 chrome 渲染器官方正法与本机落地",
+        "七、本机落地实录（2026-09-25）",
+        "7.2 代理接法：用 `--proxy-server` flag，不走 `crawler.proxy`"
+      ],
+      "anchor": "官方文档只给了",
+      "note": "官方代理会跳过 LightPanda；本机方案实测但未获官方背书。"
+    },
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "infra/crw/chrome-renderer-deploy.md",
+      "headingPath": [
+        "crw（us/crw，Firecrawl 兼容，Rust）启用 chrome 渲染器官方正法与本机落地",
+        "七、本机落地实录（2026-09-25）",
+        "7.2 代理接法：用 `--proxy-server` flag，不走 `crawler.proxy`"
+      ],
+      "anchor": "crw 侧不改",
+      "note": "crw 容器原有代理环境保留，LightPanda 层保留。"
+    },
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "infra/crw/chrome-renderer-deploy.md",
+      "headingPath": [
+        "crw（us/crw，Firecrawl 兼容，Rust）启用 chrome 渲染器官方正法与本机落地",
+        "七、本机落地实录（2026-09-25）",
+        "7.2 代理接法：用 `--proxy-server` flag，不走 `crawler.proxy`"
+      ],
+      "anchor": "--proxy-server=http://<出网代理主机>:<端口>",
+      "note": "Chrome override 用代理启动参数，并列原有四个参数。"
+    },
+    {
+      "queryId": "crw01",
+      "topicId": "crw-workflow-and-integration",
+      "source": "infra/crw/chrome-renderer-deploy.md",
+      "headingPath": [
+        "crw（us/crw，Firecrawl 兼容，Rust）启用 chrome 渲染器官方正法与本机落地",
+        "七、本机落地实录（2026-09-25）",
+        "7.2 代理接法：用 `--proxy-server` flag，不走 `crawler.proxy`"
+      ],
+      "anchor": "是整体替换",
+      "note": "覆盖而非追加，必须保留四个原参数。"
+    },
+    {
+      "queryId": "crw02",
+      "topicId": "crw-workflow-and-integration",
+      "source": "backend/fastcrw/vs-9router-compare.md",
+      "headingPath": [
+        "fastCRW 复核与 9router 同题对比（只读核查）",
+        "第二部分·同题对比（与基线完全同题，curl -w time_total）",
+        "scrape 3 个 GitHub 项目网页（POST /v1/scrape，formats=[\"markdown\"]）"
+      ],
+      "anchor": "58685 | 74 | 42 | 118",
+      "note": "9 月 10 日 9router 仓库页直接抓取结果为 58685 字、未截断。"
+    },
+    {
+      "queryId": "crw02",
+      "topicId": "crw-workflow-and-integration",
+      "source": "exp/infra-crw-webfetch-concurrency.md",
+      "headingPath": [
+        "web_fetch 并发失败取证：crw 渲染层与 30s 超时",
+        "1. web_fetch 的接入方式（定论）",
+        "实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）"
+      ],
+      "anchor": "本地默认截断 5000 字符",
+      "note": "9 月 25 日取证时的 web_fetch 本地处理；该表注明后续改造覆盖，不推断当前状态。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "multi",
+      "query": "GBrain 升级后，中文切块重叠补丁和 llama-server 嵌入批次补丁分别还要不要回贴？旧中文页面会自动重新切块吗？",
+      "gold": [
+        "backend/gbrain/v0-48-3-0-upstream-migration.md",
+        "backend/gbrain/v0-48-4-0-upstream-ranker-wave.md",
+        "backend/gbrain/v0-49-v0-50-release-upgrade.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "multi",
+      "query": "中文文本嵌入发生超时或批次超限时，本地字符上限和批次 token 上限各解决什么问题？相关上游提案的状态是否一致？",
+      "gold": [
+        "backend/gbrain/embed-max-batch-tokens-cjk.md",
+        "backend/gbrain/gateway-embed-local-patches.md",
+        "backend/gbrain/gateway-patch-pr-feasibility.md"
+      ]
+    }
+  ]
+}

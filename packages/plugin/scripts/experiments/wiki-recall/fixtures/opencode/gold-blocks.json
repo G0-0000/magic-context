@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "Candidate-unrestricted gold frozen before any model call. Anchors are unique verbatim substrings; resolve block IDs with v1 against the frozen source order and manifest.",
+  "blocks": [
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions"
+      ],
+      "anchor": "As of `v1.1.1`",
+      "note": "历史版本界限：旧 tools 布尔项已弃用但仍兼容，不是不可用。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Auto mode"
+      ],
+      "anchor": "rules are still enforced. Auto mode only changes requests",
+      "note": "--auto 只改变本需询问的请求，明确 deny 仍执行。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Granular Rules (Object Syntax)"
+      ],
+      "anchor": "Rules are evaluated by pattern match",
+      "note": "输入匹配按顺序，最后匹配的规则胜出。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Granular Rules (Object Syntax)",
+        "External Directories"
+      ],
+      "anchor": "Use `external_directory` to allow tool calls",
+      "note": "外部目录许可作用于路径型工具，许多 bash 命令也涉及路径。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Granular Rules (Object Syntax)",
+        "External Directories"
+      ],
+      "anchor": "Any directory allowed here inherits the same defaults",
+      "note": "放行目录继承工作区默认值，read 通常允许且可额外限制。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Granular Rules (Object Syntax)",
+        "External Directories"
+      ],
+      "anchor": "personal/**\": \"deny",
+      "note": "同一配置示例放行目标外部目录而拒绝该目录 edit。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Granular Rules (Object Syntax)",
+        "External Directories"
+      ],
+      "anchor": "layer extra allow or deny rules as needed for other tools",
+      "note": "另给 bash 等工具配置规则；不能据 edit 拒绝断言任何 shell 都无法写入。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Defaults"
+      ],
+      "anchor": "but `.env` files are denied by default",
+      "note": "read 默认允许但 env 文件有默认拒绝。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/permissions.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/permissions",
+        "Defaults"
+      ],
+      "anchor": "*.env.example",
+      "note": "默认 read 的 *.env、*.env.* 与 *.env.example 例外精确模式。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/tools.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/tools",
+        "Built-in",
+        "apply_patch"
+      ],
+      "anchor": "The `apply_patch` tool is controlled by the `edit` permission",
+      "note": "edit 权限涵盖 edit、write、apply_patch；不等于限制 bash。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/config.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/config",
+        "Locations"
+      ],
+      "anchor": "Later configs override earlier ones only for conflicting keys.",
+      "note": "常规配置合并而非替换，冲突键由后者覆盖，非冲突键保留。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/config.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/config",
+        "Locations",
+        "Per project"
+      ],
+      "anchor": "Project config has the highest precedence among standard config files",
+      "note": "一般标准配置中项目覆盖全局，须与策略的特例并列。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies"
+      ],
+      "anchor": "This feature is experimental",
+      "note": "策略为实验功能，位置是 experimental.policies。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies"
+      ],
+      "anchor": "Policies are separate from [permissions]",
+      "note": "策略约束资源如供应商，permission 约束会话工具，两者不同。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies",
+        "Available Policies"
+      ],
+      "anchor": "`provider.use` | Provider ID",
+      "note": "文档列出的当前策略动作、资源及允许/拒绝效果。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies",
+        "Rule Order"
+      ],
+      "anchor": "When multiple statements match, the last matching statement wins.",
+      "note": "同一策略规则顺序：宽规则在前，例外在后，最后匹配生效。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies",
+        "Rule Order"
+      ],
+      "anchor": "resource\": \"anthropic",
+      "note": "可核对的通配 deny 后接 anthropic allow 配置例子。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies",
+        "Rule Order"
+      ],
+      "anchor": "If no policy matches a provider",
+      "note": "供应商没有匹配策略时默认为允许。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "opencode-permissions-and-policies",
+      "source": "agent/opencode/policies.md",
+      "headingPath": [
+        "Source: https://opencode.ai/docs/policies",
+        "Rule Order"
+      ],
+      "anchor": "your global policy takes priority over the project policy",
+      "note": "全局与项目策略同时命中时全局优先，不能把常规项目优先套入策略。"
+    }
+  ]
+}

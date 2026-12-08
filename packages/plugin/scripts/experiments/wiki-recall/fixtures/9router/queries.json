@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "cross",
+      "query": "按这批 9router 文档，模型组合和同一供应商多账号分别怎样回退？配额耗尽、限流、供应商故障以及关闭自动回退时会怎样？把免费层当作永不失败的兜底有什么文档内风险，请指出新旧记载的冲突。",
+      "gold": [
+        "infra/9router/README.md",
+        "infra/9router/gitbook/en/features/combos.md",
+        "infra/9router/gitbook/en/features/smart-routing.md",
+        "infra/9router/gitbook/en/providers/free.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "cross",
+      "query": "多账号轮询或优先级路由为什么可能影响上游提示缓存？历史调研提出怎样兼顾账号粘性与故障回退，客户端和缓存字段还需注意什么？哪些说法只是当时的推论或尚未验证？",
+      "gold": [
+        "infra/9router/README.md",
+        "infra/9router/prompt-cache-affinity.md"
+      ]
+    }
+  ]
+}

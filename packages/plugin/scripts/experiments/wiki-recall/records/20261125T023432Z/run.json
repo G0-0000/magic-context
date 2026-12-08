@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T023432Z",
+  "queryId": "q01",
+  "topicId": "9router-routing-fallback-cache-affinity",
+  "status": "error",
+  "error": "[wiki-recall] fine omission coverage: omitted 5 lists infra/9router/prompt-cache-affinity.md, which a slice also selects",
+  "startedAt": "2026-11-25T02:34:32.360Z",
+  "finishedAt": "2026-11-25T02:35:24.699Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "06403b2409e852ce9edb3ec753367f21cce3fde82d66f9fb1120e785719380c9",
+    "queries.json": "e540fa70dd4e9cc49a47219db27597d5f391475f481ec257bef5282abb8b46c0",
+    "source-manifest.json": "d04d0e52bab2f982911f6e498b110822f364f46971936c43257daf4c35c9c480",
+    "gold-blocks.json": "7dda0c485498d95bb06a8b2c6aa2246a63ee83d0a6ac1977f2d51d84cfa23656",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "0d2d5cba2bd64f2b458ff5fdfcefb2e5e1b2aeed2c94216c503f418387731e1c",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] fine omission coverage: omitted 5 lists infra/9router/prompt-cache-affinity.md, which a slice also selects",
+    "httpStatus": 200,
+    "responseSha256": "6f903c9ec481c068631e289055a2dbb644e628d7d8b5c4a8996ea28fca6a9ad0",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 48224,
+      "completionTokens": 1295,
+      "totalTokens": 49519
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"9router-routing-fallback-cache-affinity\",\n  \"slices\": [\n    {\n      \"source\": \"infra/9router/README.md\",\n      \"start_heading\": \"🎯 Smart 3-Tier Fallback\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the 3-tier fallback mechanism (Subscription -> Cheap -> Free) and how it handles quota exhaustion and errors.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/README.md\",\n      \"start_heading\": \"👥 Multi-Account Support\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Describes multi-account routing (round-robin/priority) and fallback to the next account when one hits quota.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/README.md\",\n      \"start_heading\": \"🆓 Free Providers\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details the current free tier constraints (Kiro 50 credits, OpenCode fluctuating, Vertex $300 credits) and notes on discontinued free tiers (iFlow, Qwen, Gemini CLI).\",\n      \"evidence_type\": \"version-limited\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/features/smart-routing.md\",\n      \"start_heading\": \"Configuration Options\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the behavior when Auto Fallback is disabled (Strict mode returns error) and budget limit handling.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/features/smart-routing.md\",\n      \"start_heading\": \"Automatic Switching\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Details specific fallback scenarios for quota exhaustion, rate limiting, and provider unavailability.\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/faq.md\",\n      \"start_heading\": \"How does pricing work?\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Provides older documentation listing iFlow, Qwen, and Gemini CLI as free/unlimited tiers, conflicting with the newer README which marks them as discontinued.\",\n      \"evidence_type\": \"version-limited\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/prompt-cache-affinity.md\",\n      \"start_heading\": \"一、病根：上游缓存按账号隔离，多账号轮转＝换缓存池\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Explains the root cause of cache affinity issues: upstream caches are isolated by account, so multi-account round-robin causes cache pool switching and hit rate collapse.\",\n      \"evidence_type\": \"hypothesis\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    },\n    {\n      \"source\": \"infra/9router/prompt-cache-affinity.md\",\n      \"start_heading\": \"五、修法蓝图（litellm 机制可全数抄为 9router 改造蓝本，不必迁其服务）\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"Proposes mitigation strategies for cache affinity, including account-level stickiness with health-based re-hashing and preserving cache fields.\",\n      \"evidence_type\": \"proposal\",\n      \"query_hints\": [\n        \"q01\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"infra/9router/gitbook/en/features/combos.md\",\n      \"reason\": \"Covers combo creation and examples, but the specific fallback logic and account routing details are better covered by smart-routing.md and README.md.\"\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/features/quota-tracking.md\",\n      \"reason\": \"Focuses on monitoring and dashboard features, not the routing/fallback logic itself.\"\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/providers/cheap.md\",\n      \"reason\": \"Provider-specific pricing and setup, not the general routing/fallback mechanism.\"\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/providers/free.md\",\n      \"reason\": \"Provider-specific free tier details, but the conflict with newer docs is best highlighted by comparing README.md and faq.md directly.\"\n    },\n    {\n      \"source\": \"infra/9router/gitbook/en/providers/subscription.md\",\n      \"reason\": \"Provider-specific subscription details, not the general routing/fallback mechanism.\"\n    },\n    {\n      \"source\": \"infra/9router/prompt-cache-affinity.md\",\n      \"reason\": \"Sections II, III, IV, and the 'Rejected Solution' section are too detailed or tangential to the core question of how fallback works and the specific cache affinity mitigation proposals.\"\n    }\n  ]\n}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}

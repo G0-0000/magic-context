@@ -1,0 +1,21 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "9router-routing-fallback-cache-affinity",
+      "title": "9router 路由、回退与缓存亲和",
+      "user_question_or_scope": "根据文档快照理解模型与账号回退、历史免费层约束，以及多账号路由对上游提示缓存的影响和缓解方案。",
+      "global_category": "infra",
+      "primary_source_slugs": [
+        "infra/9router/README.md",
+        "infra/9router/gitbook/en/faq.md",
+        "infra/9router/gitbook/en/features/combos.md",
+        "infra/9router/gitbook/en/features/quota-tracking.md",
+        "infra/9router/gitbook/en/features/smart-routing.md",
+        "infra/9router/gitbook/en/providers/cheap.md",
+        "infra/9router/gitbook/en/providers/free.md",
+        "infra/9router/gitbook/en/providers/subscription.md",
+        "infra/9router/prompt-cache-affinity.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "gbrain-patch-lifecycle-and-embed-limits",
+      "title": "GBrain 补丁生命周期与嵌入限制",
+      "user_question_or_scope": "GBrain 中文切块重叠与 llama-server 嵌入批次补丁的升级生命周期、存量页面重切、本地字符与批次 token 上限及上游提案的历史状态。",
+      "global_category": "backend",
+      "primary_source_slugs": [
+        "backend/gbrain/cjk-chunk-overlap-pr-prep.md",
+        "backend/gbrain/embed-max-batch-tokens-cjk.md",
+        "backend/gbrain/gateway-embed-local-patches.md",
+        "backend/gbrain/gateway-local-patches.md",
+        "backend/gbrain/gateway-patch-pr-feasibility.md",
+        "backend/gbrain/gbrain-cjk-chunker-pr-patch.md",
+        "backend/gbrain/gbrain-cjk-chunker-pr-submit.md",
+        "backend/gbrain/gbrain-sweep-issue-4873-submit.md",
+        "backend/gbrain/health-score-指标溯源.md",
+        "backend/gbrain/v0-48-3-0-upstream-migration.md",
+        "backend/gbrain/v0-48-4-0-upstream-ranker-wave.md",
+        "backend/gbrain/v0-49-v0-50-release-upgrade.md",
+        "backend/gbrain/v0483-patch-conflict-check.md"
+      ]
+    }
+  ]
+}

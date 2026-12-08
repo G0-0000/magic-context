@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T031249Z",
+  "queryId": "crw02",
+  "topicId": "crw-workflow-and-integration",
+  "status": "resolved",
+  "error": null,
+  "startedAt": "2026-11-25T03:12:49.035Z",
+  "finishedAt": "2026-11-25T03:13:17.983Z",
+  "q01RunId": "20261125T031151Z",
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "356a485fc73c0abaec010e75e1196310477b50ffc7a284478639c74c81bb38fb",
+    "queries.json": "5578ca96345db7d16d9480ea0383b77d657466025259567f776295906110e99b",
+    "source-manifest.json": "6442a525059fdc4a5071697f742d225671bc1a42313d94fcae6d4cef3929c0c7",
+    "gold-blocks.json": "c614dec45b2dd36776b96ed1793baaeb1c449f6269c9a73c5cef70324d3307ed",
+    "fine-prompt": "84934927c01ccffe6e4a5b7ab9254fe3f4487d11d2cd44b22d1c2fd53c37780c",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "2135855727941469137dc91031dd4ee0dad326d2ba2b4a2618749621f062a375",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "6989bbde6b489f838793060cb9bde8177b6eb934fb78ee024b1bb950d36fed11",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 18146,
+      "completionTokens": 387,
+      "totalTokens": 18533
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"crw-workflow-and-integration\",\n  \"slices\": [\n    {\n      \"source\": \"backend/fastcrw/vs-9router-compare.md\",\n      \"start_heading\": \"第二部分·同题对比（与基线完全同题，curl -w time_total）\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"提供2026年9月10日直接调用fastCRW抓取9router仓库页的实测数据，证明正文完整无5000字截断。\",\n      \"evidence_type\": \"runtime-observation\",\n      \"query_hints\": [\n        \"crw02\"\n      ]\n    },\n    {\n      \"source\": \"exp/infra-crw-webfetch-concurrency.md\",\n      \"start_heading\": \"实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）\",\n      \"end_heading\": null,\n      \"whole_document\": false,\n      \"purpose\": \"解释web_fetch调用方在本地处理阶段存在默认5000字符截断逻辑，说明服务端返回完整不等于调用方拿到完整正文的原因。\",\n      \"evidence_type\": \"source-code\",\n      \"query_hints\": [\n        \"crw02\"\n      ]\n    }\n  ],\n  \"omitted\": [\n    {\n      \"source\": \"infra/crw/chrome-renderer-deploy.md\",\n      \"reason\": \"该文档主要涉及chrome渲染器的部署配置与代理接法，未包含关于9月10日抓取长度、截断现象或web_fetch本地处理逻辑的具体数据。\"\n    }\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "backend/fastcrw/vs-9router-compare.md",
+        "start_heading": "第二部分·同题对比（与基线完全同题，curl -w time_total）",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "提供2026年9月10日直接调用fastCRW抓取9router仓库页的实测数据，证明正文完整无5000字截断。",
+        "evidence_type": "runtime-observation",
+        "query_hints": [
+          "crw02"
+        ],
+        "startLine": 36,
+        "endLine": 63,
+        "heading": "第二部分·同题对比（与基线完全同题，curl -w time_total）",
+        "headingLevel": 2,
+        "sliceSha256": "be77d516c2badad78af33ff69d30363aa54b96b9337b3cb4b76cff36f28bd5ad",
+        "sliceBytes": 2584,
+        "sliceRawSha256": "be77d516c2badad78af33ff69d30363aa54b96b9337b3cb4b76cff36f28bd5ad",
+        "sliceRawBytes": 2584,
+        "sliceRawStartByte": 1830,
+        "sliceRawEndByte": 4414,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      },
+      {
+        "index": 1,
+        "source": "exp/infra-crw-webfetch-concurrency.md",
+        "start_heading": "实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）",
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "解释web_fetch调用方在本地处理阶段存在默认5000字符截断逻辑，说明服务端返回完整不等于调用方拿到完整正文的原因。",
+        "evidence_type": "source-code",
+        "query_hints": [
+          "crw02"
+        ],
+        "startLine": 41,
+        "endLine": 53,
+        "heading": "实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）",
+        "headingLevel": 3,
+        "sliceSha256": "73c4e8534c847b7b990e72fc4f0427160b10305c7b011a71e9d7bda2f5061c7e",
+        "sliceBytes": 931,
+        "sliceRawSha256": "73c4e8534c847b7b990e72fc4f0427160b10305c7b011a71e9d7bda2f5061c7e",
+        "sliceRawBytes": 931,
+        "sliceRawStartByte": 2642,
+        "sliceRawEndByte": 3573,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "194e3e476123505d2aea4f59ffa2b5c6e21da41dcbf38fc1f74effbd5fccd10f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": []
+      }
+    ],
+    "omitted": [
+      {
+        "source": "infra/crw/chrome-renderer-deploy.md",
+        "reason": "该文档主要涉及chrome渲染器的部署配置与代理接法，未包含关于9月10日抓取长度、截断现象或web_fetch本地处理逻辑的具体数据。"
+      }
+    ]
+  },
+  "block": {
+    "status": "resolved",
+    "error": null,
+    "httpStatus": 200,
+    "responseSha256": "0a2e7e03a09e5236eb5a9327add9f4cad0cb23d54246932012faff00fe49b00d",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 3659,
+      "completionTokens": 83,
+      "totalTokens": 3742
+    },
+    "rawModelOutput": "{\n  \"topic_id\": \"crw-workflow-and-integration\",\n  \"blocks\": [\n    \"S01B001\",\n    \"S01B006\",\n    \"S01B008\",\n    \"S02B001\",\n    \"S02B011\"\n  ]\n}",
+    "slices": [
+      {
+        "index": 0,
+        "source": "backend/fastcrw/vs-9router-compare.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 20,
+        "endLine": 20,
+        "heading": "fastCRW 复核与 9router 同题对比（只读核查）",
+        "headingLevel": null,
+        "sliceSha256": "4b3719399f042cf7b41509e7eac6b3e5680629c9fe0c124e610d47eede17b2b4",
+        "sliceBytes": 21,
+        "sliceRawSha256": "4b3719399f042cf7b41509e7eac6b3e5680629c9fe0c124e610d47eede17b2b4",
+        "sliceRawBytes": 21,
+        "sliceRawStartByte": 398,
+        "sliceRawEndByte": 419,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S01B001",
+        "headingPath": [
+          "fastCRW 复核与 9router 同题对比（只读核查）"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 1,
+        "source": "backend/fastcrw/vs-9router-compare.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 40,
+        "endLine": 44,
+        "heading": "scrape 3 个 GitHub 项目网页（POST /v1/scrape，formats=[\"markdown\"]）",
+        "headingLevel": null,
+        "sliceSha256": "05df13a4f4f9133f0c6caa69b83fdd21fd47dd783ea97796e512a43d866fd6e9",
+        "sliceBytes": 497,
+        "sliceRawSha256": "05df13a4f4f9133f0c6caa69b83fdd21fd47dd783ea97796e512a43d866fd6e9",
+        "sliceRawBytes": 497,
+        "sliceRawStartByte": 1991,
+        "sliceRawEndByte": 2488,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S01B006",
+        "headingPath": [
+          "fastCRW 复核与 9router 同题对比（只读核查）",
+          "第二部分·同题对比（与基线完全同题，curl -w time_total）",
+          "scrape 3 个 GitHub 项目网页（POST /v1/scrape，formats=[\"markdown\"]）"
+        ],
+        "blockType": "table"
+      },
+      {
+        "index": 2,
+        "source": "backend/fastcrw/vs-9router-compare.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 47,
+        "endLine": 47,
+        "heading": "scrape 3 个 GitHub 项目网页（POST /v1/scrape，formats=[\"markdown\"]）",
+        "headingLevel": null,
+        "sliceSha256": "7bf65184807916c3406416c1ed5bea27b0d0bd861a89ce8c10d1f804f01c63b6",
+        "sliceBytes": 164,
+        "sliceRawSha256": "7bf65184807916c3406416c1ed5bea27b0d0bd861a89ce8c10d1f804f01c63b6",
+        "sliceRawBytes": 164,
+        "sliceRawStartByte": 2535,
+        "sliceRawEndByte": 2699,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S01B008",
+        "headingPath": [
+          "fastCRW 复核与 9router 同题对比（只读核查）",
+          "第二部分·同题对比（与基线完全同题，curl -w time_total）",
+          "scrape 3 个 GitHub 项目网页（POST /v1/scrape，formats=[\"markdown\"]）"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 3,
+        "source": "exp/infra-crw-webfetch-concurrency.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 26,
+        "endLine": 26,
+        "heading": "web_fetch 并发失败取证：crw 渲染层与 30s 超时",
+        "headingLevel": null,
+        "sliceSha256": "287460d16adf71fd8b19e61d50ce9e1bbcf92ba99b31642618220283a5ef4423",
+        "sliceBytes": 21,
+        "sliceRawSha256": "287460d16adf71fd8b19e61d50ce9e1bbcf92ba99b31642618220283a5ef4423",
+        "sliceRawBytes": 21,
+        "sliceRawStartByte": 460,
+        "sliceRawEndByte": 481,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "194e3e476123505d2aea4f59ffa2b5c6e21da41dcbf38fc1f74effbd5fccd10f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B001",
+        "headingPath": [
+          "web_fetch 并发失败取证：crw 渲染层与 30s 超时"
+        ],
+        "blockType": "list-item"
+      },
+      {
+        "index": 4,
+        "source": "exp/infra-crw-webfetch-concurrency.md",
+        "start_heading": null,
+        "end_heading": null,
+        "whole_document": false,
+        "purpose": "",
+        "evidence_type": "",
+        "query_hints": [],
+        "startLine": 43,
+        "endLine": 50,
+        "heading": "实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）",
+        "headingLevel": null,
+        "sliceSha256": "042ffad83d7c595e69246af2993a4e4d453d6a5398c51104c16f12997e5a9708",
+        "sliceBytes": 537,
+        "sliceRawSha256": "042ffad83d7c595e69246af2993a4e4d453d6a5398c51104c16f12997e5a9708",
+        "sliceRawBytes": 537,
+        "sliceRawStartByte": 2726,
+        "sliceRawEndByte": 3263,
+        "sliceRawMatchesText": true,
+        "sourceFileSha256": "194e3e476123505d2aea4f59ffa2b5c6e21da41dcbf38fc1f74effbd5fccd10f",
+        "productionBounds": null,
+        "reconciled": false,
+        "reconciliationNotes": [],
+        "blockId": "S02B011",
+        "headingPath": [
+          "web_fetch 并发失败取证：crw 渲染层与 30s 超时",
+          "1. web_fetch 的接入方式（定论）",
+          "实现要点（websearch.ts，取证时点；已被 §8/§9 的改造覆盖）"
+        ],
+        "blockType": "table"
+      }
+    ],
+    "omitted": [
+      {
+        "source": "infra/crw/chrome-renderer-deploy.md",
+        "reason": "program-derived: no block selected"
+      }
+    ]
+  },
+  "candidates": {
+    "ids": [
+      "S01B001",
+      "S01B002",
+      "S01B003",
+      "S01B004",
+      "S01B006",
+      "S01B007",
+      "S01B008",
+      "S01B009",
+      "S01B010",
+      "S01B011",
+      "S01B012",
+      "S01B013",
+      "S01B014",
+      "S02B001",
+      "S02B002",
+      "S02B003",
+      "S02B004",
+      "S02B005",
+      "S02B006",
+      "S02B007",
+      "S02B011",
+      "S02B012",
+      "S03B001",
+      "S03B002"
+    ],
+    "count": 24,
+    "sha256": "465bab53d0bb70722523179dd2a5448ab84ff52048a41f50db311f9036ef23cd",
+    "preambleCount": 13,
+    "fineContainedCount": 11,
+    "perSource": [
+      {
+        "source": "backend/fastcrw/vs-9router-compare.md",
+        "count": 13
+      },
+      {
+        "source": "exp/infra-crw-webfetch-concurrency.md",
+        "count": 9
+      },
+      {
+        "source": "infra/crw/chrome-renderer-deploy.md",
+        "count": 2
+      }
+    ]
+  },
+  "goldAccessibility": {
+    "ids": [
+      "S01B006",
+      "S02B011"
+    ],
+    "count": 2,
+    "denominator": 2
+  },
+  "groupedBlockOrder": [
+    "S01B001",
+    "S01B006",
+    "S01B008",
+    "S02B001",
+    "S02B011"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "llama-layer-kv-parallel",
+      "title": "llama.cpp 分层加载、KV 缓存与并行解码",
+      "user_question_or_scope": "模型加载和分层卸载、多设备并行中的 KV 布局与约束、推测解码",
+      "global_category": "backend",
+      "primary_source_slugs": [
+        "backend/llama.cpp/README.md",
+        "backend/llama.cpp/docs/backend/cann.md",
+        "backend/llama.cpp/docs/backend/snapdragon/README.md",
+        "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+        "backend/llama.cpp/docs/models.md",
+        "backend/llama.cpp/docs/multi-gpu.md",
+        "backend/llama.cpp/docs/preset.md",
+        "backend/llama.cpp/docs/speculative.md"
+      ]
+    }
+  ]
+}

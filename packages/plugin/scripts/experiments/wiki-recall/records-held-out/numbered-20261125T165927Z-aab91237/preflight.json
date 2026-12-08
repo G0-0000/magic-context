@@ -1,0 +1,164 @@
+{
+  "checkedAt": "2026-11-25T17:01:07.601Z",
+  "origin": "/home/g0/ttt/测试数据/报告/scout-20261125-5c74-held-out-wiki-comparison-wiki.md",
+  "sourceCount": 20,
+  "harnessSha256": "7067adc6d4d0c93c1912d4943db12ddf3b50c115fb3a9423d96208e61f7b622d",
+  "helperSha256": "4eb013f9bfaed743106a7adb349700809e0836d48aa6fe6d2dc64af55d59b12c",
+  "runnerSha256": "39903053d2746854a4468d814b333a8f22e1da9e63c5fcfd9b5478d568b116f4",
+  "cases": [
+    {
+      "corpus": "crw",
+      "queryId": "crw01",
+      "inputs": {
+        "topic.json": "356a485fc73c0abaec010e75e1196310477b50ffc7a284478639c74c81bb38fb",
+        "queries.json": "5578ca96345db7d16d9480ea0383b77d657466025259567f776295906110e99b",
+        "source-manifest.json": "6442a525059fdc4a5071697f742d225671bc1a42313d94fcae6d4cef3929c0c7",
+        "gold-blocks.json": "c614dec45b2dd36776b96ed1793baaeb1c449f6269c9a73c5cef70324d3307ed",
+        "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+        "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+      },
+      "blockMapSha256": "2135855727941469137dc91031dd4ee0dad326d2ba2b4a2618749621f062a375",
+      "firstSystemSha256": "76b5e84b625aaa09c6fc7a96cb6668571ca248ad2a50fc7d9a81de67bcb8b850",
+      "firstUserSha256": "84137b18ce2b5dea1219e35543f6823238cd2f0e5d234ad58aea2c11adfb75c9",
+      "firstUserBytes": 53630,
+      "sources": [
+        {
+          "path": "backend/fastcrw/vs-9router-compare.md",
+          "sha256": "66c6397e3ae3bb852c848d9ff521df24574e4797958345137fd5605e602c5324",
+          "bytes": 6650
+        },
+        {
+          "path": "exp/infra-crw-webfetch-concurrency.md",
+          "sha256": "194e3e476123505d2aea4f59ffa2b5c6e21da41dcbf38fc1f74effbd5fccd10f",
+          "bytes": 25009
+        },
+        {
+          "path": "infra/crw/chrome-renderer-deploy.md",
+          "sha256": "e97a9daa07a3e621f5866eb3aee45257b88f21d26dddf23615e7452d2b693845",
+          "bytes": 17747
+        }
+      ]
+    },
+    {
+      "corpus": "llama.cpp",
+      "queryId": "ll01",
+      "inputs": {
+        "topic.json": "be81d6e38c7d843794c5cbe2cc4285ed6a3a48f11ac1f84302586099a9138238",
+        "queries.json": "92684118adb5b9affad8d2ca4a077e4e2117e8c5374885fbe8ff9dc50c8beb86",
+        "source-manifest.json": "bb868866bc84480b7f1893ff6abb11e0bef935a741eb80c365640a9446ebdd10",
+        "gold-blocks.json": "4f2cb1c5b2bd81a6f518ef16a902489a6027747998534176b4e9fd432b5b55e0",
+        "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+        "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+      },
+      "blockMapSha256": "918882e90183269c9c0cfc94561f954e54b444a5abb4a093f70f11d44adcd5b2",
+      "firstSystemSha256": "76b5e84b625aaa09c6fc7a96cb6668571ca248ad2a50fc7d9a81de67bcb8b850",
+      "firstUserSha256": "dee744774819442564943660b069ef43745f1b32d819e4c1c98707dbeb44cb87",
+      "firstUserBytes": 85054,
+      "sources": [
+        {
+          "path": "backend/llama.cpp/README.md",
+          "sha256": "c65738f44172822a09bf0a6cdc72fee0099ddf8ae734687d7c50f9e863c0b191",
+          "bytes": 7049
+        },
+        {
+          "path": "backend/llama.cpp/docs/backend/cann.md",
+          "sha256": "2eaabd7f90a49bf84f674081ea68361fb3673e2eff311f3e1e44c2f645140b2c",
+          "bytes": 14060
+        },
+        {
+          "path": "backend/llama.cpp/docs/backend/snapdragon/README.md",
+          "sha256": "1acc48a6de2ecfc9729a2d6d450a4eec25b41c2092b004ac00b7c3a8007f35a4",
+          "bytes": 13840
+        },
+        {
+          "path": "backend/llama.cpp/docs/backend/snapdragon/developer.md",
+          "sha256": "d37c677dfe0767010e03923a4d348f77de46296f2465e484c23633b619adeee9",
+          "bytes": 6485
+        },
+        {
+          "path": "backend/llama.cpp/docs/models.md",
+          "sha256": "aaa614d738bedabed1e748b901476e45eb228fbcf6b50d5880eafceccdea8e86",
+          "bytes": 1991
+        },
+        {
+          "path": "backend/llama.cpp/docs/multi-gpu.md",
+          "sha256": "08508e676483fb40fdb67730f1787255d4d992599a8c9fd067cf2e1b35b5bad5",
+          "bytes": 10148
+        },
+        {
+          "path": "backend/llama.cpp/docs/preset.md",
+          "sha256": "3e6643541e12ff3dfee2a23c23a57357403bf4500beced780f010eaebbbdfe13",
+          "bytes": 4090
+        },
+        {
+          "path": "backend/llama.cpp/docs/speculative.md",
+          "sha256": "0983aa1e725075228cc82eafb068856d72519e76aab9c84cd7a244f8bb20a7d7",
+          "bytes": 22641
+        }
+      ]
+    },
+    {
+      "corpus": "magic-context",
+      "queryId": "mc01",
+      "inputs": {
+        "topic.json": "42c1056f72c48c37210fa5f3cb6adf3ac74c4dbc5b3798bb3f4af8b56e5f350f",
+        "queries.json": "d926af8f99feabc80c5bcc775c58d3cf9803983a13a35efba5fcb711c53fa9bf",
+        "source-manifest.json": "edc7f9ba796faa48e3590cdb8eaac5c5296458fd2b0de1c3de98fb5d530618c2",
+        "gold-blocks.json": "9767c1ed4802894c0b1cd5f31d418f1bdacc28d37d24885ad640a58deff9dd76",
+        "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+        "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+      },
+      "blockMapSha256": "ce8f124a3147a5cbd904d172813624e5a30649f56a40bcab0a3262c0a2c14c8f",
+      "firstSystemSha256": "76b5e84b625aaa09c6fc7a96cb6668571ca248ad2a50fc7d9a81de67bcb8b850",
+      "firstUserSha256": "983ffa345ccf2e0175b11562f1bc6ad0853f5788144b1c3359a64fbe1018e54d",
+      "firstUserBytes": 99527,
+      "sources": [
+        {
+          "path": "agent/magic-context/classify-memories-status.md",
+          "sha256": "5f67eb1acff337acb4faa67329d911e0cf660e9f6f5300b87102c94b1cd6fe28",
+          "bytes": 8682
+        },
+        {
+          "path": "backend/magic-context/upstream-contribution-process.md",
+          "sha256": "fe29bbec90eeae1b379c6d15a4097114c049e8dce3f5a4e58889e9d9918227d8",
+          "bytes": 19858
+        },
+        {
+          "path": "infra/magic-context/concepts/dreamer.md",
+          "sha256": "ab94c11f58f5f281a6b892cda61cf5e24e3afc1a0180c4a59ac8f62db30acff5",
+          "bytes": 6923
+        },
+        {
+          "path": "infra/magic-context/concepts/memory.md",
+          "sha256": "f5600132b6965af19b4fd228450542a5831c570f71370b8ca2042f734256ca83",
+          "bytes": 5808
+        },
+        {
+          "path": "infra/magic-context/reference/tools.md",
+          "sha256": "a153159923fa363aef0694ca50f484b882264baa0945aa9c1b96e763c727150d",
+          "bytes": 7580
+        },
+        {
+          "path": "plugin/magic-context/context-db-archive-onboarding-verify.md",
+          "sha256": "77a4e42dfc4f772196207c5d6c7e2115cca369a1a1ea23ab80908b8140e3d2ae",
+          "bytes": 3151
+        },
+        {
+          "path": "plugin/magic-context/ctx-memory-update-category-upstream.md",
+          "sha256": "85565ed08ab7e053ea1a7c26efe02dd1a8380afae5fdb2233f39044e3f93860f",
+          "bytes": 5386
+        },
+        {
+          "path": "plugin/magic-context/memory-mess-diagnosis.md",
+          "sha256": "a4ccceb5999ddc2fbdd8d6826d048a4bdd75e80b9ac83b836debf3838b9ff1ef",
+          "bytes": 13450
+        },
+        {
+          "path": "plugin/magic-context/six-category-prompt-locations.md",
+          "sha256": "cb35d6c4259df6df67b07553417744abb59d474e808632c75a9780496f9dc54f",
+          "bytes": 22767
+        }
+      ]
+    }
+  ]
+}

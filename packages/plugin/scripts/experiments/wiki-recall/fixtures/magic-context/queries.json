@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "mc01",
+      "kind": "cross",
+      "query": "2026 年 9 月 11 日那次记忆库调查中，旧五类的现役数量分别是多少？到 9 月 16 日的记录，最近七天新建现役记忆中六类写入占多少，classify-memories 会不会修改 category？",
+      "gold": [
+        "plugin/magic-context/context-db-archive-onboarding-verify.md",
+        "plugin/magic-context/memory-mess-diagnosis.md"
+      ]
+    },
+    {
+      "id": "mc02",
+      "kind": "cross",
+      "query": "2026 年 9 月 11 日记录的 ctx_memory update 改分类故障具体发生在哪里，后来 #436 和 #438 分别是什么处理结果？",
+      "gold": [
+        "backend/magic-context/upstream-contribution-process.md",
+        "plugin/magic-context/ctx-memory-update-category-upstream.md"
+      ]
+    }
+  ]
+}

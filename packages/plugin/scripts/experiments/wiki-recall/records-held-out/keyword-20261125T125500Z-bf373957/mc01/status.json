@@ -1,0 +1,114 @@
+{
+  "runId": "20261125T125500Z-bf373957",
+  "corpus": "magic-context",
+  "fixtureId": "mc01",
+  "status": "fallback_materialized",
+  "fallback": {
+    "reached": true,
+    "fallbackGrepCalls": 1,
+    "fallbackWikiHitsReturned": 3,
+    "fallbackMaterialized": true
+  },
+  "wiki": {
+    "enabled": true,
+    "root": "/home/g0/wiki-sources",
+    "returnedWikiHitCount": 3,
+    "returnedHits": [
+      {
+        "path": "infra/gbrain/changelog/v0.11.md",
+        "line": 8,
+        "sectionStartLine": 8,
+        "sectionEndLine": 70,
+        "wasFallbackHit": true
+      },
+      {
+        "path": "infra/gbrain/changelog/v0.11.md",
+        "line": 71,
+        "sectionStartLine": 71,
+        "sectionEndLine": 115,
+        "wasFallbackHit": true
+      },
+      {
+        "path": "infra/gbrain/changelog/v0.1.md",
+        "line": 8,
+        "sectionStartLine": 8,
+        "sectionEndLine": 31,
+        "wasFallbackHit": true
+      }
+    ],
+    "diagnostics": {
+      "unavailable": null,
+      "partial": true
+    },
+    "finderCreate": [
+      {
+        "basePath": "/home/g0/wiki-sources",
+        "aiMode": true,
+        "frecencyDbPathSupplied": false,
+        "historyDbPathSupplied": false,
+        "logFilePathSupplied": false,
+        "disableMmapCacheSupplied": false,
+        "disableContentIndexingSupplied": false,
+        "disableWatchSupplied": false
+      }
+    ],
+    "scan": [
+      {
+        "timeoutMs": 15000,
+        "elapsedMs": 51,
+        "ok": true,
+        "completed": true
+      }
+    ],
+    "grepCalls": [
+      {
+        "role": "literal_exact",
+        "patternCount": 1,
+        "timeBudgetMs": 2000
+      },
+      {
+        "role": "bounded_term_fallback",
+        "patternCount": 6,
+        "timeBudgetMs": 2000
+      }
+    ]
+  },
+  "material": {
+    "builder": "buildTransientMaterial",
+    "budgetTokens": 2000,
+    "included": 1,
+    "truncated": true,
+    "bytes": 7580,
+    "sha256": "1c336379ce6965fd2d08f3b0b90a96dfeee527aabd4c37a6e77d412fd4b8cfb6",
+    "path": "material.txt",
+    "sections": [
+      {
+        "path": "infra/gbrain/changelog/v0.11.md",
+        "startLine": 8,
+        "endLine": 70
+      }
+    ]
+  },
+  "execution": {
+    "runtime": "1.4.5",
+    "selectedFffRuntime": "fff-node",
+    "searchLimit": 10,
+    "sourcesArgumentOmitted": true,
+    "wikiFallback": true,
+    "memoryGateOnly": true,
+    "memoryEnabled": true,
+    "embeddingEnabled": false,
+    "rerankClientInjectedNullToAvoidNetworkCalls": true,
+    "countRetrievals": false,
+    "measurementDisabled": true,
+    "searchElapsedMs": 127,
+    "scratchDatabase": "fresh temporary context.db; no live DB path resolution",
+    "sessionIdentitySynthetic": true,
+    "projectIdentitySynthetic": true
+  },
+  "failures": {
+    "search": null,
+    "wiki": null,
+    "materialization": null
+  }
+}

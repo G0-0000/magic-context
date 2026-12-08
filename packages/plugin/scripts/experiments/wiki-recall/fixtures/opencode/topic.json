@@ -1,0 +1,49 @@
+{
+  "canonical_topics": [
+    {
+      "topic_id": "opencode-permissions-and-policies",
+      "title": "OpenCode 权限与供应商策略",
+      "user_question_or_scope": "OpenCode 配置合并、目录与工具权限、自动批准、旧工具配置，以及供应商策略与全局项目优先级。",
+      "global_category": "agent",
+      "primary_source_slugs": [
+        "agent/opencode/acp.md",
+        "agent/opencode/agents.md",
+        "agent/opencode/cli.md",
+        "agent/opencode/commands.md",
+        "agent/opencode/config.md",
+        "agent/opencode/custom-tools.md",
+        "agent/opencode/ecosystem.md",
+        "agent/opencode/enterprise.md",
+        "agent/opencode/formatters.md",
+        "agent/opencode/github.md",
+        "agent/opencode/gitlab.md",
+        "agent/opencode/go.md",
+        "agent/opencode/ide.md",
+        "agent/opencode/intro.md",
+        "agent/opencode/keybinds.md",
+        "agent/opencode/lsp.md",
+        "agent/opencode/mcp-servers.md",
+        "agent/opencode/models.md",
+        "agent/opencode/network.md",
+        "agent/opencode/oh-my-opencode-slim/skill.md",
+        "agent/opencode/permissions.md",
+        "agent/opencode/plugins.md",
+        "agent/opencode/policies.md",
+        "agent/opencode/providers.md",
+        "agent/opencode/references.md",
+        "agent/opencode/rules.md",
+        "agent/opencode/sdk.md",
+        "agent/opencode/server.md",
+        "agent/opencode/share.md",
+        "agent/opencode/skills.md",
+        "agent/opencode/themes.md",
+        "agent/opencode/tools.md",
+        "agent/opencode/troubleshooting.md",
+        "agent/opencode/tui.md",
+        "agent/opencode/web.md",
+        "agent/opencode/windows-wsl.md",
+        "agent/opencode/zen.md"
+      ]
+    }
+  ]
+}

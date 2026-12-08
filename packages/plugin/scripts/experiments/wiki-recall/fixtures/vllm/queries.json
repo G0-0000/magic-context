@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "vl01",
+      "kind": "cross",
+      "query": "按本地标为 v0.27.1 的文档快照，vLLM V1 的自动前缀缓存怎样判断和隔离可复用的 KV 块，只能省掉哪一阶段的计算？用 OffloadingConnector 把缓存扩到共享文件系统时，数据经过哪些层、跨进程要保持什么一致，v0.11 起默认哈希及跨版本使用有什么注意？",
+      "gold": [
+        "backend/vllm/design/prefix_caching.md",
+        "backend/vllm/features/automatic_prefix_caching.md",
+        "backend/vllm/features/kv_offloading_usage.md"
+      ]
+    },
+    {
+      "id": "vl02",
+      "kind": "cross",
+      "query": "按本地标为 v0.27.1 的文档快照，在线多轮对话同时用数据并行和 NixlConnector 分离预填充与解码时，内部负载均衡会自动按 KV 缓存路由吗？跨轮双向复用如何启用并传递缓存，P/D 握手必须匹配什么，有哪些设备与模型边界，分离预填充是否承诺提高吞吐？",
+      "gold": [
+        "backend/vllm/features/disagg_prefill.md",
+        "backend/vllm/features/nixl_connector_compatibility.md",
+        "backend/vllm/features/nixl_connector_usage.md",
+        "backend/vllm/serving/data_parallel_deployment.md"
+      ]
+    }
+  ]
+}

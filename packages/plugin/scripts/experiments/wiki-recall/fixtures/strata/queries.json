@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "id": "st01",
+      "kind": "multi",
+      "query": "Strata 的当前会话缓存、RAM 二级缓存和磁盘专用缓存，在旧会话续问和新会话共享开头时分别怎样复用前缀？改写末尾消息时，消息边界检查点和 prompt-cache-tail 有何限制；推理循环恢复的 token splice 是否代表改过的前缀无需重读？",
+      "gold": [
+        "backend/strata/CONTEXT.md",
+        "backend/strata/docs/DETAILS.md",
+        "backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md",
+        "backend/strata/docs/PROMPT_CACHE_TAIL.md"
+      ]
+    },
+    {
+      "id": "st02",
+      "kind": "multi",
+      "query": "历史上用 Strata 会话档做项目记忆问答时，档案如何建立和更新、合成回答与经典检索有什么区别？后台重建有哪些待选触发方式；恢复前为什么要确认实例无并发会话；比较耗时时如何分清新建或覆盖写档、恢复读档和模型生成？",
+      "gold": [
+        "backend/strata/docs/DETAILS.md",
+        "backend/strata/personal/docs/strata-记忆缓存-演进计划.md"
+      ]
+    }
+  ]
+}

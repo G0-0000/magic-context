@@ -1,0 +1,13 @@
+{
+  "topic_id": "kimi-cli-migration-and-unattended-safety",
+  "blocks": [
+    "S03B007",
+    "S03B008",
+    "S03B009",
+    "S03B010",
+    "S03B011",
+    "S03B012",
+    "S05B002",
+    "S16B006"
+  ]
+}

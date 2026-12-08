@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "候选集不经 gold 过滤；锚点唯一并由 v1 分块器解析，ID 不写入金标文件。历史资料不能证明现役状态。",
+  "blocks": [
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/CONTEXT.md",
+      "headingPath": [
+        "Strata RAM 监控语境",
+        "Language",
+        "七类分类"
+      ],
+      "anchor": "正在生成的会话在 RAM 侧的权威状态副本及其存档点",
+      "note": "固定术语「当前会话缓存」：正在生成会话的 RAM 状态及检查点。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/CONTEXT.md",
+      "headingPath": [
+        "Strata RAM 监控语境",
+        "Language",
+        "七类分类"
+      ],
+      "anchor": "RAM 中停靠的闲置会话状态",
+      "note": "固定术语「二级缓存」：RAM 中的闲置会话，配置上限不等于占用。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "a splice of",
+      "note": "循环恢复中拼接 token id；修改过的前缀仍需重读。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "**Conversation cache.** A request that continues a chat",
+      "note": "活动状态与检查点供旧会话续问和匹配的新会话复用，token 与图像须匹配。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "No client session",
+      "note": "RAM 二级缓存须启用且匹配 token、图像和 steering；不等于并发执行。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "A new conversation that starts with a",
+      "note": "新会话借用停靠条目的内部检查点，旧会话匹配最新状态时取回整条。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "The conversation cache on disk only",
+      "note": "磁盘专用模式切换时写档、旧会话恢复读档，而同会话续问不写档。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "Disk-only mode also keeps **prefix entries**",
+      "note": "磁盘专用模式另存共享开头，使相同开头的新会话可从磁盘前缀恢复。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md",
+      "headingPath": [
+        "Reuse long chat history when the last user message is edited",
+        "Why this helps"
+      ],
+      "anchor": "This opt-in change saves one checkpoint at the previous turn boundary",
+      "note": "消息边界方案在最后短消息前保存一次检查点，并保留正常前缀校验。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/MESSAGE_BOUNDARY_CACHE.md",
+      "headingPath": [
+        "Reuse long chat history when the last user message is edited",
+        "Use and limits"
+      ],
+      "anchor": "STRATA_CACHE_MESSAGE_BOUNDARY=1",
+      "note": "消息边界方案默认关闭、前缀及尾长门槛和多 GPU 限制；可能拆 chunk。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/PROMPT_CACHE_TAIL.md",
+      "headingPath": [
+        "Optional checkpoint near the prompt tail"
+      ],
+      "anchor": "--prompt-cache-tail",
+      "note": "尾部检查点使用已有批处理边界，默认关闭且要求单 GPU 及缓存参数。"
+    },
+    {
+      "queryId": "st01",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/PROMPT_CACHE_TAIL.md",
+      "headingPath": [
+        "Optional checkpoint near the prompt tail"
+      ],
+      "anchor": "The option does not split prefill chunks",
+      "note": "尾部方案不拆 chunk、不变更周期检查点安排；与消息边界方案区分。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "A save or restore waits for the running request",
+      "note": "文件操作等运行中请求、之后续问可复用；排队不等于会话未占用。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "A restore does not park the outgoing session.",
+      "note": "文件 restore 不停放当前会话；设备写入后传输失败为致命错误。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/docs/DETAILS.md",
+      "headingPath": [
+        "Strata - the details",
+        "Using it"
+      ],
+      "anchor": "0.59-0.61 s replacing one file",
+      "note": "同一历史实验区分旧文件覆盖写、新文件写、恢复读和恢复后的续问时间。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划"
+      ],
+      "anchor": "> 立：2026-10-29。状态",
+      "note": "方案日期和阶段记录，避免把历史计划当现况；此块位于首个 H2 之前。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第〇章 · 现状总结（已竟）"
+      ],
+      "anchor": "strata 会话文件缓存（手动 save/restore 之档）实测可行",
+      "note": "当时裸问先得模型合成答，无或失败回经典检索；带参走经典。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第〇章 · 现状总结（已竟）"
+      ],
+      "anchor": "生成 ~50t/s",
+      "note": "历史冷读、restore、暖 prompt、生成和重建分别记账，勿混为检索耗时。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第一章 · 档之生命周期：增长、更新、分片",
+        "1.1 更新（近期必办）"
+      ],
+      "anchor": "**现状**：手动重建",
+      "note": "历史重建步骤是导出、重建前缀、save、回读自检。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第一章 · 档之生命周期：增长、更新、分片",
+        "1.1 更新（近期必办）"
+      ],
+      "anchor": "hook `ctx_memory` 写操作",
+      "note": "列出待选的写入事件防抖与 dreamer 水位周期触发，不称为现已启用。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第一章 · 档之生命周期：增长、更新、分片",
+        "1.1 更新（近期必办）"
+      ],
+      "anchor": "档与 prefix **成对重建**",
+      "note": "档案与 prefix 必须成对，避免前缀不匹配。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第二章 · 逐步替代路线",
+        "阶段 4 · 多项目与错峰（远景）"
+      ],
+      "anchor": "restore 顶会话之险的正式解",
+      "note": "历史计划明确 restore 顶会话风险，建议隔离实例或先确认无并发会话。"
+    },
+    {
+      "queryId": "st02",
+      "topicId": "strata-tiered-cache-splice-restore",
+      "source": "backend/strata/personal/docs/strata-记忆缓存-演进计划.md",
+      "headingPath": [
+        "strata 记忆缓存接入演进计划",
+        "第三章 · 未验项与风险登记"
+      ],
+      "anchor": "跨进程 slot 竞争",
+      "note": "历史上仅进程内排队，跨进程无，且重启恢复未实证。"
+    }
+  ]
+}

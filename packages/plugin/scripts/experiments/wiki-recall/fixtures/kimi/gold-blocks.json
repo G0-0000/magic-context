@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "segmentationVersion": 1,
+  "frozenAt": "2026-11-25",
+  "note": "逐条人工确定；唯一原文锚点在完整候选集中解析，ID 为派生值。",
+  "blocks": [
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移"
+      ],
+      "anchor": "Kimi Code CLI 已完成重大版本升级",
+      "note": "明确旧版与 Node.js 新版的历史边界。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "如何迁移"
+      ],
+      "anchor": "第一次运行 `kimi`",
+      "note": "首次运行自动检测并提示迁移。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "如何迁移"
+      ],
+      "anchor": "kimi migrate",
+      "note": "随时手动启动迁移的命令。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "如何迁移"
+      ],
+      "anchor": "Config only",
+      "note": "配置单独迁移或选择会话的条件。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "迁移会发生什么"
+      ],
+      "anchor": "**会被迁移**",
+      "note": "配置、MCP、输入历史和选中的会话。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "迁移会发生什么"
+      ],
+      "anchor": "**不会被迁移**",
+      "note": "OAuth 与 MCP 授权须重做，插件不迁移。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/02-cli-migration.md",
+      "headingPath": [
+        "从 kimi-cli 迁移",
+        "迁移会发生什么"
+      ],
+      "anchor": "迁移**不会改动或删除**",
+      "note": "旧数据保留，可重复迁移，导入会话标记。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/04-cli-sessions.md",
+      "headingPath": [
+        "会话与上下文"
+      ],
+      "anchor": "所有会话保存在",
+      "note": "新版会话位置、环境变量和按目录分组。"
+    },
+    {
+      "queryId": "q01",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/15-cli-mcp.md",
+      "headingPath": [
+        "MCP（Model Context Protocol）",
+        "配置"
+      ],
+      "anchor": "`mcp.json` 分两层",
+      "note": "用户和项目两层及同名覆盖关系。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/09-cli-overrides.md",
+      "headingPath": [
+        "配置覆盖（Overrides）",
+        "典型场景"
+      ],
+      "anchor": "kimi --yolo -p",
+      "note": "原文实例与互斥规则相冲突，须原样记录。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/11-cli-kimi-command.md",
+      "headingPath": [
+        "kimi 命令参考",
+        "主命令选项",
+        "flag 冲突规则"
+      ],
+      "anchor": "`--prompt` 不能配",
+      "note": "明确 prompt 与 yolo、auto、plan 的互斥及固定权限模式。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/11-cli-kimi-command.md",
+      "headingPath": [
+        "kimi 命令参考",
+        "非交互执行（`-p`）"
+      ],
+      "anchor": "`-p` 模式不请求人工审批",
+      "note": "非交互自动策略与静态 deny 仍生效。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/18-cli-hooks.md",
+      "headingPath": [
+        "Hooks（钩子）",
+        "工作原理"
+      ],
+      "anchor": "| `0` | 放行",
+      "note": "退出码 2 阻断，异常和其他非零默认放行。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/18-cli-hooks.md",
+      "headingPath": [
+        "Hooks（钩子）",
+        "工作原理"
+      ],
+      "anchor": "只有**可阻断事件**",
+      "note": "只有指定事件能影响主流程。"
+    },
+    {
+      "queryId": "q02",
+      "topicId": "kimi-cli-migration-and-unattended-safety",
+      "source": "agent/kimi/18-cli-hooks.md",
+      "headingPath": [
+        "Hooks（钩子）",
+        "示例：阻断危险 Shell 命令"
+      ],
+      "anchor": "因 fail-open 设计",
+      "note": "不能把 hook 当唯一安全防线。"
+    }
+  ]
+}

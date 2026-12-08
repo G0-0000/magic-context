@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261125T105636Z",
+  "queryId": "q01",
+  "topicId": "9router-routing-fallback-cache-affinity",
+  "status": "error",
+  "error": "[wiki-recall] duplicate fine ID",
+  "startedAt": "2026-11-25T10:56:36.397Z",
+  "finishedAt": "2026-11-25T10:57:10.692Z",
+  "q01RunId": null,
+  "model": "qwen3.8-flash-next-nvfp4",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "temperature": 0,
+  "maxOutputTokens": 4096,
+  "inputDigests": {
+    "topic.json": "06403b2409e852ce9edb3ec753367f21cce3fde82d66f9fb1120e785719380c9",
+    "queries.json": "e540fa70dd4e9cc49a47219db27597d5f391475f481ec257bef5282abb8b46c0",
+    "source-manifest.json": "d04d0e52bab2f982911f6e498b110822f364f46971936c43257daf4c35c9c480",
+    "gold-blocks.json": "7dda0c485498d95bb06a8b2c6aa2246a63ee83d0a6ac1977f2d51d84cfa23656",
+    "fine-prompt": "a7dc5169ede0bf8ad3929d13d97e9c00410726320500a6fb28e19785cefefb5f",
+    "block-prompt": "456ea13c2c020cbf6ad6c8f094cef6ed8a641285adfe9b82aaac831bfffbb40d"
+  },
+  "blockMapSha256": "0d2d5cba2bd64f2b458ff5fdfcefb2e5e1b2aeed2c94216c503f418387731e1c",
+  "inventoryOnly": [],
+  "fine": {
+    "status": "error",
+    "error": "[wiki-recall] duplicate fine ID",
+    "httpStatus": 200,
+    "responseSha256": "dc9a794e9eba495dd09f4b87d8aaa7125860f3a513b1bcecba48537ca025249b",
+    "responseModel": "qwen3.8-flash-next-nvfp4",
+    "finishReason": "stop",
+    "usage": {
+      "promptTokens": 52315,
+      "completionTokens": 147,
+      "totalTokens": 52462
+    },
+    "rawModelOutput": "{\"ids\":[15,18,167,169,175,180,316,320,321,322,8,77,272,273,236,241,246,258,268,270,271,312,314,192,130,165,57,33,73,77,235,255,257,262,266,267,272,273]}",
+    "slices": [],
+    "omitted": []
+  },
+  "block": {
+    "status": "pending",
+    "error": null,
+    "httpStatus": null,
+    "responseSha256": null,
+    "responseModel": null,
+    "finishReason": null,
+    "usage": null,
+    "rawModelOutput": null,
+    "slices": [],
+    "omitted": []
+  },
+  "candidates": null,
+  "goldAccessibility": null,
+  "groupedBlockOrder": null
+}
