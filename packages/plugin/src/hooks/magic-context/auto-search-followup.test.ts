@@ -375,7 +375,7 @@ test("golden hybrid hint matches master's search for the same stored-vector snap
         expect(worker).toEqual(master);
         expect(worker[0]?.source === "memory" && worker[0].matchType).toBe("hybrid");
         const golden =
-            "<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- historian cache wiring details\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>";
+            "<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- historian cache wiring details\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>";
         expect(buildAutoSearchHint(master)).toBe(golden);
         expect(buildAutoSearchHint(worker)).toBe(golden);
         expect(batch).toHaveBeenCalledTimes(0);

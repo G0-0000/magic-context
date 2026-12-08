@@ -113,22 +113,24 @@ const ParamsSchema = Type.Object(
 		query: Type.Optional(
 			Type.String({
 				description:
-					"A natural-language question carrying the exact terms you expect in the answer.",
+					'A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
 			}),
 		),
 		limit: Type.Optional(
 			Type.Number({
-				description: "Maximum results (default 10).",
+				description:
+					"Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
 			}),
 		),
 		from: Type.Optional(
 			Type.String({
-				description: "Earliest date, YYYY-MM-DD (inclusive).",
+				description:
+					"Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval.",
 			}),
 		),
 		to: Type.Optional(
 			Type.String({
-				description: "Latest date, YYYY-MM-DD (inclusive; default open).",
+				description: "Latest date, YYYY-MM-DD (UTC, inclusive; default open).",
 			}),
 		),
 		sources: Type.Optional(
@@ -143,7 +145,7 @@ const ParamsSchema = Type.Object(
 				]),
 				{
 					description:
-						"Restrict to these sources; omitting it or passing [] searches every enabled source.",
+						'Restrict to these sources; omit for default synthesized recall across all enabled sources (with automatic wiki fallback), pass [] for classic raw hits across all enabled sources, or exclude "memory" (e.g. ["message"], ["wiki"]) for raw non-memory hits.',
 				},
 			),
 		),

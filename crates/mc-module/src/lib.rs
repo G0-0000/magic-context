@@ -18998,22 +18998,31 @@ Examples: category="CONFIG_VALUES", content="OpenCode source is at ~/Work/OSS/op
 }
 
 fn ctx_search_description() -> String {
-    r#"Search the archive — everything that ever happened in this project, not just what is on your desk.
+    r#"Ask the archive a question — everything recorded in this project (memories, compacted conversation, git commits, primers, notes) plus the cross-project wiki.
 
-Retrieval matches meaning and exact words and fuses them, so phrase `query` as a natural-language question that still carries the exact terms you expect in the answer (paths, symbols, config keys, error strings); a bare keyword stack finds less.
-- "where is the opencode source code path?"  (a location you once knew)
-- "why did we choose SQLite over postgres?"  (a decision and its reasons)
-- "how does the dreamer lease work?"  (a mechanism discussed or implemented earlier)
-- Not: "upload client retry backoff config"
+How to write `query` (required):
+Write ONE complete natural-language question (prefer English) that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.
+- Good: "How are retry_backoff_ms and max_retries configured for the upload client?"
+  Bad:  "upload client retry backoff config"
+- Good: "Why did we choose SQLite over Postgres for local storage?"
+  Bad:  "SQLite Postgres storage decision"
+- Good: "Where is the opencode source code path on this machine?"
+  Bad:  "opencode source code path"
+- Exception: memory IDs alone (`#7234`, `12, 34`) resolve directly.
 
-Results only contain what you CANNOT currently see — memories already in <project-memory> and the live tail are filtered out. A query that is just memory ids (`#7234`, `12, 34`) resolves them directly.
+How results work:
+- Default (omit `sources`, `from`, `to`): returns a synthesized answer grounded in project memories (citing `#id`, including memories already in `<project-memory>`) and recent non-memory hits, with automatic fallback to `wiki` when the project archive has no match. Use `ctx_memory(action="get", ids=[...])` for exact memory wording, or `ctx_expand` for full conversation turns.
+- `sources: ["memory"]` (without `from`/`to`): answers from project memories only.
+- Raw ranked excerpts (filters out memories already in `<project-memory>` and the live tail): exclude `"memory"` from `sources` (e.g. `["message"]`, `["git_commit"]`, `["wiki"]`), pass `sources: []`, or set `from`/`to`.
 
-Sources (omit for all):
-- memory — rules, constraints, conventions; "what's our convention for X"
-- message — the raw conversation behind compacted history; "did we discuss this"; hits carry ordinals for ctx_expand(start=N-10, end=N+5)
-- git_commit — commit history; "when did this change" (pair with message for regression hunts)
-- note — parked follow-ups with their recorded text; "did we leave a follow-up"
-Use from/to to restrict every source to an inclusive UTC date range."#.to_string()
+Sources (omit for default):
+- memory — durable project rules, decisions, config, and constraints; cited as `#id`
+- message — raw conversation behind compacted history; hits carry ordinals for `ctx_expand(start=N-10, end=N+5)`
+- git_commit — commit history; pair with `message` for regression hunts
+- primer — reusable project Q&A distilled from recurring questions
+- note — parked follow-ups with their recorded text
+- wiki — cross-project Markdown knowledge base (hybrid lexical + semantic search; automatic fallback on default calls when project sources miss, or queried directly with `sources: ["wiki"]`)
+Use `from`/`to` (inclusive UTC `YYYY-MM-DD`) to restrict raw retrieval by date."#.to_string()
 }
 
 fn ctx_expand_description() -> String {
@@ -19111,22 +19120,22 @@ fn ctx_search_schema() -> Value {
             "query": {
                 "type": "string",
                 "maxLength": 1024,
-                "description": "A natural-language question carrying the exact terms you expect in the answer."
+                "description": "A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly."
             },
             "limit": {
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 25,
                 "default": 8,
-                "description": "Maximum results (default 10)."
+                "description": "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers."
             },
             "from": {
                 "type": "string",
-                "description": "Earliest date, YYYY-MM-DD (inclusive)."
+                "description": "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval."
             },
             "to": {
                 "type": "string",
-                "description": "Latest date, YYYY-MM-DD (inclusive; default open)."
+                "description": "Latest date, YYYY-MM-DD (UTC, inclusive; default open)."
             },
         }
     })

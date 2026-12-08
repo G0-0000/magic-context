@@ -1,6 +1,6 @@
 {
-  "generation": "b6559101525ea51d66f6b37fe8eda61ae2588c6d98121d845fa8c1fa679e5dc0",
-  "catalog_digest": "b6559101525ea51d66f6b37fe8eda61ae2588c6d98121d845fa8c1fa679e5dc0",
+  "generation": "e57c48d29eba244800965289de20b87c54180806a80b9a53da2252eb06910c1f",
+  "catalog_digest": "e57c48d29eba244800965289de20b87c54180806a80b9a53da2252eb06910c1f",
   "composition_digest": "4f419cf9a5a1a35380ef9ce2dbf1452e9e1f8f137218053ac076174a389df77e",
   "tools": [
     {
@@ -148,29 +148,29 @@
       "capabilities": [
         "magic-context:archive.search/v1"
       ],
-      "description": "Search the archive — everything that ever happened here that is not on your desk: memories not in <project-memory>, compacted conversation, commits, notes. Phrase query as a natural-language question carrying the exact terms you expect (\"where is the opencode source code path?\", \"why did we choose SQLite over postgres?\", \"how does the dreamer lease work?\") — a keyword stack finds less. Sources (omit for all): memory (rules, conventions), message (compacted conversation; hits carry ordinals for ctx_expand), git_commit (when did this change), primer (reusable project Q&A the dreamer distils from recurring questions), note (parked follow-ups), wiki (global read-only Markdown corpus, when enabled in user config). Memory ids alone (`#7234`) resolve directly. from/to restrict every source to an inclusive UTC date range.",
+      "description": "Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: \"How are retry_backoff_ms and max_retries configured?\"; Bad: \"upload client retry backoff config\"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: [\"memory\"]` answers from project memories only; exclude `\"memory\"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates.",
       "input_schema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
             "maxLength": 1024,
-            "description": "A natural-language question carrying the exact terms you expect in the answer."
+            "description": "Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 25,
             "default": 10,
-            "description": "Maximum results (default 10)."
+            "description": "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers."
           },
           "from": {
             "type": "string",
-            "description": "Earliest date, YYYY-MM-DD (inclusive)."
+            "description": "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval."
           },
           "to": {
             "type": "string",
-            "description": "Latest date, YYYY-MM-DD (inclusive; default open)."
+            "description": "Latest date, YYYY-MM-DD (UTC, inclusive; default open)."
           },
           "sources": {
             "type": "array",
@@ -184,7 +184,7 @@
                 "note"
               ]
             },
-            "description": "Restrict to these sources; omit or [] for all enabled."
+            "description": "Restrict sources; omit for default synthesized recall, pass [] for classic raw search across all enabled sources, or exclude \"memory\" for raw non-memory hits."
           }
         },
         "required": [
@@ -195,9 +195,9 @@
     }
   ],
   "system_text": {
-    "text": "## Magic Context\n\n`ctx_search` searches this project's archive — what earlier sessions said and decided, commits and notes; ask it before asking the user anything that may already be recorded, phrased as a question with the exact names in it. `ctx_memory` pins facts that stay true for the months this work lasts, for you and every agent on the project: what must not have to be found again, especially what cost you turns. They are not shown to you automatically; recall them with `ctx_search`. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note; \"take a note\" from the user always goes there.",
-    "item_digest": "7ab356879bd31a5af7b0899ff5c41c2d85ea663f35ec05f032a94db23e934726",
-    "preflight_digest": "664275b6dd932a286d6fcbb7629a381b7c9778dc873906000748c1626af11e41",
+    "text": "## Magic Context\n\n`ctx_search` searches this project's archive — what earlier sessions said and decided, commits and notes; ask it before asking the user anything that may already be recorded, phrased as a complete question (prefer English) with 2–3 exact anchor terms, never bare keywords. `ctx_memory` pins facts that stay true for the months this work lasts, for you and every agent on the project: what must not have to be found again, especially what cost you turns. They are not shown to you automatically; recall them with `ctx_search`. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note; \"take a note\" from the user always goes there.",
+    "item_digest": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8",
+    "preflight_digest": "85d7b8b4aaedf8557ee458f0aee1b0a3ca7c69ca1c9d23bb7792f3e4f4361a96",
     "tool_names": [
       "ctx_memory",
       "ctx_note",
