@@ -30,7 +30,7 @@ const TOOL_LIGHT_DESCRIPTIONS: Option<&[(&str, &str)]> = Some(&[
     ),
     (
         "ctx_search",
-        r#"Search the archive — everything that ever happened here that is not on your desk: memories not in <project-memory>, compacted conversation, commits, notes. Phrase query as a natural-language question carrying the exact terms you expect ("where is the opencode source code path?", "why did we choose SQLite over postgres?", "how does the dreamer lease work?") — a keyword stack finds less. Sources (omit for all): memory (rules, conventions), message (compacted conversation; hits carry ordinals for ctx_expand), git_commit (when did this change), primer (reusable project Q&A the dreamer distils from recurring questions), note (parked follow-ups). Memory ids alone (`#7234`) resolve directly. from/to restrict every source to an inclusive UTC date range."#,
+        r#"Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: "How are retry_backoff_ms and max_retries configured?"; Bad: "upload client retry backoff config"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: ["memory"]` answers from project memories only; exclude `"memory"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates."#,
     ),
     (
         "ctx_expand",
@@ -83,10 +83,10 @@ fn schema_with_preset_descriptions(
             ("reason", "Why it is archived (optional)."),
         ],
         "ctx_search" => &[
-            ("query", "A natural-language question carrying the exact terms you expect in the answer."),
-            ("limit", "Maximum results (default 10)."),
-            ("from", "Earliest date, YYYY-MM-DD (inclusive)."),
-            ("to", "Latest date, YYYY-MM-DD (inclusive; default open)."),
+            ("query", "Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."),
+            ("limit", "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers."),
+            ("from", "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval."),
+            ("to", "Latest date, YYYY-MM-DD (UTC, inclusive; default open)."),
         ],
         _ => &[],
     };
@@ -538,11 +538,7 @@ mod tests {
         assert_eq!(light_tools.len(), full_tools.len());
         for (light, full) in light_tools.iter().zip(full_tools) {
             assert_eq!(light.name, full.name);
-            if light.name == "ctx_search" {
-                assert_eq!(light.schema, full.schema);
-            } else {
-                assert_ne!(light.schema, full.schema);
-            }
+            assert_ne!(light.schema, full.schema);
             assert_eq!(
                 without_descriptions(light.schema.clone()),
                 without_descriptions(full.schema.clone())

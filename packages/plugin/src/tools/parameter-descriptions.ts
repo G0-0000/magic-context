@@ -36,12 +36,12 @@ export const FULL_PARAMETER_DESCRIPTIONS = {
         reason: "Why it is being archived (optional).",
     },
     ctx_search: {
-        query: "A natural-language question carrying the exact terms you expect in the answer.",
-        limit: "Maximum results (default 10).",
+        query: 'A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
+        limit: "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
         sources:
-            "Restrict to these sources; omitting it or passing [] searches every enabled source.",
-        from: "Earliest date, YYYY-MM-DD (inclusive).",
-        to: "Latest date, YYYY-MM-DD (inclusive; default open).",
+            'Restrict to these sources; omit for default synthesized recall across all enabled sources (with automatic wiki fallback), pass [] for classic raw hits across all enabled sources, or exclude "memory" (e.g. ["message"], ["wiki"]) for raw non-memory hits.',
+        from: "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval.",
+        to: "Latest date, YYYY-MM-DD (UTC, inclusive; default open).",
     },
 } as const;
 
@@ -78,11 +78,12 @@ export const LIGHT_PARAMETER_DESCRIPTIONS = {
         reason: "Why it is archived (optional).",
     },
     ctx_search: {
-        query: "A natural-language question carrying the exact terms you expect in the answer.",
-        limit: "Maximum results (default 10).",
-        sources: "Restrict to these sources; omit or [] for all enabled.",
-        from: "Earliest date, YYYY-MM-DD (inclusive).",
-        to: "Latest date, YYYY-MM-DD (inclusive; default open).",
+        query: 'Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: "How is retry_backoff_ms configured?"; Bad: "retry backoff config"). Memory IDs alone ("#7234") resolve directly.',
+        limit: "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
+        sources:
+            'Restrict sources; omit for default synthesized recall, pass [] for classic raw search across all enabled sources, or exclude "memory" for raw non-memory hits.',
+        from: "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval.",
+        to: "Latest date, YYYY-MM-DD (UTC, inclusive; default open).",
     },
 } as const;
 

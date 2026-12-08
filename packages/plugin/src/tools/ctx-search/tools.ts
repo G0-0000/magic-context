@@ -83,18 +83,30 @@ const ctxSearchArgsShape = {
     query: tool.schema
         .string()
         .optional()
-        .describe("A natural-language question carrying the exact terms you expect in the answer."),
-    limit: tool.schema.number().optional().describe("Maximum results (default 10)."),
-    from: tool.schema.string().optional().describe("Earliest date, YYYY-MM-DD (inclusive)."),
+        .describe(
+            'A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
+        ),
+    limit: tool.schema
+        .number()
+        .optional()
+        .describe(
+            "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
+        ),
+    from: tool.schema
+        .string()
+        .optional()
+        .describe(
+            "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval.",
+        ),
     to: tool.schema
         .string()
         .optional()
-        .describe("Latest date, YYYY-MM-DD (inclusive; default open)."),
+        .describe("Latest date, YYYY-MM-DD (UTC, inclusive; default open)."),
     sources: tool.schema
         .array(tool.schema.enum(["memory", "message", "git_commit", "primer", "note", "wiki"]))
         .optional()
         .describe(
-            "Restrict to these sources; omitting it or passing [] searches every enabled source.",
+            'Restrict to these sources; omit for default synthesized recall across all enabled sources (with automatic wiki fallback), pass [] for classic raw hits across all enabled sources, or exclude "memory" (e.g. ["message"], ["wiki"]) for raw non-memory hits.',
         ),
 };
 // The tool definition exposes only the documented argument shape to the model

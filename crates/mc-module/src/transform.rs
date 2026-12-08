@@ -12894,7 +12894,7 @@ fn render_user_hint(
     } else {
         format!("Your memory may contain {} related fragments:", lines.len())
     };
-    let footer = "If the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.";
+    let footer = "If the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.";
     let body = [header, lines.join("\n"), footer.to_string()].join("\n");
     let wrapped = format!("<ctx-search-hint>\n{body}\n</ctx-search-hint>");
     // Native search returns memory and compartment results only, so it does not emit commit
@@ -38354,7 +38354,7 @@ pub(crate) mod tests {
         assert_eq!(bullets.len(), 3);
         assert!(bullets.iter().all(|line| line.chars().count() <= 82));
         assert!(hint.contains("Your memory may contain 3 related fragments:"));
-        assert!(hint.contains("If the fragments above seem relevant to the current request"));
+        assert!(hint.contains("If the fragments above seem relevant, ask ctx_search"));
         assert!(hint.chars().count() <= USER_HINT_TOTAL_CHAR_CAP + 2);
 
         let golden = render_user_hint(
@@ -38416,7 +38416,7 @@ pub(crate) mod tests {
         .unwrap();
         assert_eq!(
             golden,
-            "\n\n<ctx-search-hint>\nYour memory may contain 3 related fragments:\n- alpha\n- beta\n- gamma\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>"
+            "\n\n<ctx-search-hint>\nYour memory may contain 3 related fragments:\n- alpha\n- beta\n- gamma\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>"
         );
 
         let capped = truncate_hint_to_total_cap(
@@ -38737,7 +38737,7 @@ pub(crate) mod tests {
             let request = active_cc_req("user-hint", "cfg0", messages.clone());
             run(&s, &request, &spine());
             let first = run(&s, &request, &spine());
-            let expected_hint = "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership uses borrowing safely\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>";
+            let expected_hint = "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership uses borrowing safely\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>";
             assert_eq!(
                 tail_bytes(&first, "m1"),
                 format!("§1§ rust ownership{expected_hint}")
@@ -38794,7 +38794,7 @@ pub(crate) mod tests {
                 ],
             );
             let low_pressure = with_usage(request.clone(), 10, 100);
-            let expected_hint = "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership beta durable context\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>";
+            let expected_hint = "\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership beta durable context\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>";
 
             let first_defer = transform(&s, &low_pressure, &ctx).unwrap();
             assert_eq!(first_defer.action, "SOFT+");
@@ -38874,7 +38874,7 @@ pub(crate) mod tests {
             assert_eq!(bust.action, "HARD");
             assert_eq!(
                 tail_bytes(&bust, "m1"),
-                "rust ownership beta\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership beta durable context\nIf the fragments above seem relevant to the current request, you may run ctx_search to retrieve full context. Otherwise ignore.\n</ctx-search-hint>"
+                "rust ownership beta\n\n<ctx-search-hint>\nYour memory may contain 1 related fragment:\n- rust ownership beta durable context\nIf the fragments above seem relevant, ask ctx_search a complete question (prefer English) incorporating 2–3 exact terms from above — do not paste the compressed fragments verbatim. Otherwise ignore.\n</ctx-search-hint>"
             );
             assert!(s
                 .load(session)

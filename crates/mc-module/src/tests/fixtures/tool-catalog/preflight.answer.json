@@ -1,6 +1,6 @@
 {
-  "generation": "d9c3bada892e4d2a730f0f4f5b1bb66cfb7b31e5d281ff412300ae12ff1e23b2",
-  "catalog_digest": "d9c3bada892e4d2a730f0f4f5b1bb66cfb7b31e5d281ff412300ae12ff1e23b2",
+  "generation": "daea72b456b452c3e40809f920efe6da2fac06dafff06af623bf9fd347952a85",
+  "catalog_digest": "daea72b456b452c3e40809f920efe6da2fac06dafff06af623bf9fd347952a85",
   "tools": [
     {
       "name": "ctx_note",
@@ -147,29 +147,29 @@
       "capabilities": [
         "magic-context:archive.search/v1"
       ],
-      "description": "Search the archive — everything that ever happened in this project, not just what is on your desk.\n\nRetrieval matches meaning and exact words and fuses them, so phrase `query` as a natural-language question that still carries the exact terms you expect in the answer (paths, symbols, config keys, error strings); a bare keyword stack finds less.\n- \"where is the opencode source code path?\"  (a location you once knew)\n- \"why did we choose SQLite over postgres?\"  (a decision and its reasons)\n- \"how does the dreamer lease work?\"  (a mechanism discussed or implemented earlier)\n- Not: \"upload client retry backoff config\"\n\nResults only contain what you CANNOT currently see — memories already in <project-memory> and the live tail are filtered out. A query that is just memory ids (`#7234`, `12, 34`) resolves them directly.\n\nSources (omit for all):\n- memory — rules, constraints, conventions; \"what's our convention for X\"\n- message — the raw conversation behind compacted history; \"did we discuss this\"; hits carry ordinals for ctx_expand(start=N-10, end=N+5)\n- git_commit — commit history; \"when did this change\" (pair with message for regression hunts)\n- primer — reusable project Q&A the dreamer distils from recurring questions; \"have we answered this before\"\n- note — parked follow-ups with their recorded text; \"did we leave a follow-up\"\n- wiki — global read-only Markdown corpus; literal content matches with path and line, when enabled in user config\nUse from/to to restrict every source to an inclusive UTC date range.",
+      "description": "Ask the archive a question — everything recorded in this project (memories, compacted conversation, git commits, primers, notes) plus the cross-project wiki.\n\nHow to write `query` (required):\nWrite ONE complete natural-language question (prefer English) that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.\n- Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\"\n  Bad:  \"upload client retry backoff config\"\n- Good: \"Why did we choose SQLite over Postgres for local storage?\"\n  Bad:  \"SQLite Postgres storage decision\"\n- Good: \"Where is the opencode source code path on this machine?\"\n  Bad:  \"opencode source code path\"\n- Exception: memory IDs alone (`#7234`, `12, 34`) resolve directly.\n\nHow results work:\n- Default (omit `sources`, `from`, `to`): returns a synthesized answer grounded in project memories (citing `#id`, including memories already in `<project-memory>`) and recent non-memory hits, with automatic fallback to `wiki` when the project archive has no match. Use `ctx_memory(action=\"get\", ids=[...])` for exact memory wording, or `ctx_expand` for full conversation turns.\n- `sources: [\"memory\"]` (without `from`/`to`): answers from project memories only.\n- Raw ranked excerpts (filters out memories already in `<project-memory>` and the live tail): exclude `\"memory\"` from `sources` (e.g. `[\"message\"]`, `[\"git_commit\"]`, `[\"wiki\"]`), pass `sources: []`, or set `from`/`to`.\n\nSources (omit for default):\n- memory — durable project rules, decisions, config, and constraints; cited as `#id`\n- message — raw conversation behind compacted history; hits carry ordinals for `ctx_expand(start=N-10, end=N+5)`\n- git_commit — commit history; pair with `message` for regression hunts\n- primer — reusable project Q&A distilled from recurring questions\n- note — parked follow-ups with their recorded text\n- wiki — cross-project Markdown knowledge base (hybrid lexical + semantic search; automatic fallback on default calls when project sources miss, or queried directly with `sources: [\"wiki\"]`)\nUse `from`/`to` (inclusive UTC `YYYY-MM-DD`) to restrict raw retrieval by date.",
       "input_schema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
             "maxLength": 1024,
-            "description": "A natural-language question carrying the exact terms you expect in the answer."
+            "description": "A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 25,
             "default": 10,
-            "description": "Maximum results (default 10)."
+            "description": "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers."
           },
           "from": {
             "type": "string",
-            "description": "Earliest date, YYYY-MM-DD (inclusive)."
+            "description": "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval."
           },
           "to": {
             "type": "string",
-            "description": "Latest date, YYYY-MM-DD (inclusive; default open)."
+            "description": "Latest date, YYYY-MM-DD (UTC, inclusive; default open)."
           },
           "sources": {
             "type": "array",
@@ -183,7 +183,7 @@
                 "note"
               ]
             },
-            "description": "Restrict to these sources; omitting it or passing [] searches every enabled source."
+            "description": "Restrict to these sources; omit for default synthesized recall across all enabled sources (with automatic wiki fallback), pass [] for classic raw hits across all enabled sources, or exclude \"memory\" (e.g. [\"message\"], [\"wiki\"]) for raw non-memory hits."
           }
         },
         "required": [

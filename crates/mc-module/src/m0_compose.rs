@@ -20,7 +20,7 @@ use crate::memory_render::{render_m0, render_memory_line, workspace_source_names
 use crate::project_docs::read_project_docs_canonical;
 
 pub(crate) const MEMORY_MURAL_BLOCK: &str =
-    "<memory-mural>\nThe project memory mural image follows.\nThe memory mural image lists project memories that did not fit `<project-memory>`, as compressed cues under category banners. A red cue is a prohibition (`⊘thing (reason)`), `→` means leads to. Run `ctx_search` with a cue's identifiers to recall the full memory.\n</memory-mural>";
+    "<memory-mural>\nThe project memory mural image follows.\nThe memory mural image lists project memories that did not fit `<project-memory>`, as compressed cues under category banners. A red cue is a prohibition (`⊘thing (reason)`), `→` means leads to. Ask `ctx_search` a short question that includes a cue's identifiers to recall the full memory.\n</memory-mural>";
 
 /// Why composing the HARD m0 from the store failed.
 #[derive(Debug)]
