@@ -248,6 +248,79 @@ describe("Wiki index replacement", () => {
             expect(calls).toBe(0);
         } finally { cleanup(); }
     });
+
+    it("deduplicates repeated Chinese keywords, scopes, and core casing in first-seen order", async () => {
+        expect(JSON.stringify(schema)).not.toContain('"uniqueItems"');
+        const duplicated = JSON.stringify({
+            queries: [{
+                mode: "multiGrep_literal",
+                projects: ["pi", "pi"],
+                categories: ["agents", "agents"],
+                keywords: ["对话缓存槽", "会话保存", "还原", "缓存槽", "会话", "保存", "还原", "对话缓存"],
+                core_keywords: ["Exact", "exact"],
+                must_keywords: [],
+            }],
+            embedding_queries: ["How do Strata conversation cache slots work?"],
+        });
+        const deduped = await planWikiHybrid({ ...planner(async () => reply(duplicated)), query });
+        expect(deduped.valid).toBe(true);
+        if (!deduped.valid) throw new Error("expected deduplicated plan to succeed");
+        expect(deduped.validation.totalAttempts).toBe(1);
+        expect(deduped.validation.retryCount).toBe(0);
+        expect(deduped.plan.queries[0]).toEqual({
+            mode: "multiGrep_literal",
+            projects: ["pi"],
+            categories: ["agents"],
+            keywords: ["对话缓存槽", "会话保存", "还原", "缓存槽", "会话", "保存", "对话缓存"],
+            core_keywords: ["Exact"],
+            must_keywords: [],
+        });
+
+        const unknownWithDup = JSON.stringify({
+            queries: [{ ...group, projects: ["pi", "pi", "unknown"] }],
+            embedding_queries: embeddingQueries,
+        });
+        const rejected = await planWikiHybrid({ ...planner(async () => reply(unknownWithDup)), query });
+        expect(rejected).toMatchObject({
+            valid: false,
+            plan: null,
+            validation: { error: "planner group 1.projects contains an unknown id" },
+        });
+    });
+
+    it("preserves only a safe JSON pointer on HTTP 502 schema errors without leaking output or secrets", async () => {
+        const sent: Array<Record<string, unknown>> = [];
+        let calls = 0;
+        const result = await planWikiHybrid({
+            ...planner(async (_url, init) => {
+                sent.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+                calls++;
+                if (calls === 1) {
+                    return Response.json(
+                        {
+                            error: {
+                                type: "structured_output_failed",
+                                message: `model output failed the JSON Schema at /queries/0: {'keywords':['${apiKey}']} is not valid under any of the given schemas`,
+                            },
+                        },
+                        { status: 502 },
+                    );
+                }
+                return reply(valid);
+            }),
+            query,
+        });
+        expect(result.valid).toBe(true);
+        expect(result.validation.totalAttempts).toBe(2);
+        expect(result.validation.retryCount).toBe(1);
+        const retryMessages = sent[1]!.messages as Array<{ role: string; content: string }>;
+        expect(retryMessages[3]).toEqual({
+            role: "user",
+            content: repairPrompt.replace("{error}", "model output failed the JSON Schema at /queries/0"),
+        });
+        expect(retryMessages[3]!.content).not.toContain(apiKey);
+        expect(retryMessages[3]!.content).not.toContain("keywords");
+    });
 });
 
 
