@@ -156,19 +156,30 @@ export function validateStrataEndpoint(endpoint: string): void {
 
 function idList(value: unknown, allowed: Set<string>, label: string): string[] {
     const items = planArray(value, label).map((item, index) => planString(item, `${label}[${index}]`, 64));
-    if (new Set(items).size !== items.length) failPlan(`${label} contains duplicate ids`);
+    const seen = new Set<string>();
+    const unique: string[] = [];
     for (const item of items) {
         if (!allowed.has(item)) failPlan(`${label} contains an unknown id`);
+        if (seen.has(item)) continue;
+        seen.add(item);
+        unique.push(item);
     }
-    return items;
+    return unique;
 }
 function literalList(value: unknown, label: string, min: number, caseInsensitive = false): string[] {
     const items = planArray(value, label).map((item, index) =>
         planString(item, `${label}[${index}]`, MAX_PLANNER_STRING),
     );
     if (items.length < min) failPlan(`${label} must contain at least ${min} items`);
-    if (new Set(caseInsensitive ? items.map((item) => item.toLowerCase()) : items).size !== items.length) failPlan(`${label} contains duplicate items`);
-    return items;
+    const seen = new Set<string>();
+    const unique: string[] = [];
+    for (const item of items) {
+        const key = caseInsensitive ? item.toLowerCase() : item;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        unique.push(item);
+    }
+    return unique;
 }
 function parseGroup(raw: unknown, index: number, projectIds: Set<string>, categoryIds: Set<string>): QueryGroup {
     const label = `planner group ${index + 1}`;
@@ -577,7 +588,12 @@ export async function callPlannerWithRepair(
             } else if (reply?.error === "planner transport failed" && status === 502 &&
                 message?.startsWith("model output failed the JSON Schema")) {
                 const objectError = "model output failed the JSON Schema at /: the answer is not a JSON object";
-                correctable = message.startsWith(objectError) ? objectError : "model output failed the JSON Schema";
+                const pointer = /^model output failed the JSON Schema at (\/[A-Za-z0-9_/-]{0,80})(?::|$)/.exec(message);
+                correctable = message.startsWith(objectError)
+                    ? objectError
+                    : pointer
+                      ? `model output failed the JSON Schema at ${pointer[1]}`
+                      : "model output failed the JSON Schema";
             } else if (successfulHttp && reply?.error === "planner reply envelope is not JSON") {
                 correctable = error;
             } else if (successfulHttp && reply?.content === null &&
