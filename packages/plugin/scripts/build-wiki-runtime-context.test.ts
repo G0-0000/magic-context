@@ -6,6 +6,7 @@ import {
     buildRuntimeContext,
     buildRuntimeContextFromMarkdown,
     CURRENT_COUNTS,
+    deriveExpectedCounts,
     parseCategoryMarkdown,
     parseProjectCardsMarkdown,
     type ProjectCard,
@@ -487,9 +488,37 @@ describe("validateRuntimeContext", () => {
         const context = fixtureContext();
         expect(() => validateRuntimeContext(context)).not.toThrow();
         expect(() => validateRuntimeContext(context, CURRENT_COUNTS)).toThrow(
-            /projects: expected 50, found 2/,
+            new RegExp(`projects: expected ${CURRENT_COUNTS.projects}, found 2`),
         );
         expect(() => validateRuntimeContext(context, { projects: 2, terms: 2 })).not.toThrow();
+    });
+
+    it("derives the expected envelope from the cards instead of a pinned literal", () => {
+        expect(deriveExpectedCounts(CARDS_FIXTURE)).toEqual({
+            categories: 5,
+            categoryRelations: 2,
+            projects: 2,
+            terms: 2,
+        });
+
+        const alphaOnly = CARDS_FIXTURE.slice(CARDS_FIXTURE.indexOf("## Alpha"));
+        expect(deriveExpectedCounts(alphaOnly)).toEqual({
+            categories: 5,
+            categoryRelations: 2,
+            projects: 1,
+            terms: 0,
+        });
+
+        const excluded = CARDS_FIXTURE.replace(
+            "status: candidate\nevidence:",
+            "status: excluded\nevidence:",
+        );
+        expect(deriveExpectedCounts(excluded)).toEqual({
+            categories: 5,
+            categoryRelations: 2,
+            projects: 1,
+            terms: 0,
+        });
     });
 });
 
@@ -541,8 +570,8 @@ describe("current ontology records", () => {
         validateRuntimeContext(context, CURRENT_COUNTS);
         expect(context.categories).toHaveLength(5);
         expect(context.category_relations).toHaveLength(2);
-        expect(context.projects).toHaveLength(50);
-        expect(context.terms).toHaveLength(28);
+        expect(context.projects).toHaveLength(CURRENT_COUNTS.projects);
+        expect(context.terms).toHaveLength(CURRENT_COUNTS.terms);
         expect(context.category_relations).toEqual([
             { subject: "extensions", relation: "plugin_of", object: "agents" },
             { subject: "models", relation: "runs_on", object: "inference" },
@@ -706,11 +735,12 @@ describe("independent real-source comparison", () => {
         );
     }
 
-    it("projects every field of all 50 cards exactly as the source records state it", () => {
+    it("projects every field of all recorded cards exactly as the source records state it", () => {
         const context = contextFromRecords();
         const cards = rawCards();
 
-        expect(cards).toHaveLength(50);
+        expect(cards.length).toBeGreaterThan(0);
+        expect(cards).toHaveLength(CURRENT_COUNTS.projects);
         const expected = sortedProjects(
             cards.map((record) => {
                 const project: WikiProject = {
@@ -733,7 +763,7 @@ describe("independent real-source comparison", () => {
         }
     });
 
-    it("projects every (project, name, aliases) term of all 28 terms exactly", () => {
+    it("projects every (project, name, aliases) term of all recorded terms exactly", () => {
         const context = contextFromRecords();
         const expected = sortedTerms(
             rawCards().flatMap((record) => {
@@ -755,7 +785,7 @@ describe("independent real-source comparison", () => {
             }),
         );
 
-        expect(expected).toHaveLength(28);
+        expect(expected).toHaveLength(CURRENT_COUNTS.terms);
         expect(context.terms).toEqual(expected);
     });
 
