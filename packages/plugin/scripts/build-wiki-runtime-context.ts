@@ -19,9 +19,18 @@
  * returns text. Identical records therefore always produce identical bytes.
  */
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { lstat, open, readFile, rename, unlink } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+/** Directory holding the hand-authored ontology records and the generated artifact. */
+export const DEFAULT_RECORD_DIR = resolve(here, "../../../assets/wiki");
+
+/** Default output: the generated artifact next to the hand-authored records. */
+export const RUNTIME_CONTEXT_PATH = join(DEFAULT_RECORD_DIR, "runtime-context.json");
 
 /** Version of the projection contract shared with the retrieval program. */
 export const SCHEMA_VERSION = 1;
@@ -84,14 +93,6 @@ export interface RuntimeCounts {
     terms: number;
 }
 
-/** Counts of the current hand-authored records (5 categories, 2 relations, 50 cards, 28 terms). */
-export const CURRENT_COUNTS: RuntimeCounts = {
-    categories: 5,
-    categoryRelations: 2,
-    projects: 50,
-    terms: 28,
-};
-
 /** `CATEGORIES.md` §1 and §3 records, in document order. */
 export interface ParsedCategories {
     categories: WikiCategory[];
@@ -144,6 +145,60 @@ const CATEGORY_RELATION_TABLE_HEADER = [
 
 const YAML_FENCE_OPEN = "```yaml";
 const FENCE_CLOSE = "```";
+
+/**
+ * Counts implied by the current hand-authored records, derived rather than
+ * pinned: adding, removing or excluding a card never requires editing this
+ * module. Excluded cards are not projected, so they are not counted.
+ */
+export function deriveExpectedCounts(cardsMarkdown: string): RuntimeCounts {
+    const lines = normalizeNewlines(cardsMarkdown).split("\n");
+    let projects = 0;
+    let terms = 0;
+    let index = 0;
+    while (index < lines.length) {
+        if ((lines[index] ?? "").trimEnd() !== YAML_FENCE_OPEN) {
+            index++;
+            continue;
+        }
+        const startLine = index + 1;
+        const body: string[] = [];
+        index++;
+        while (index < lines.length && (lines[index] ?? "").trimEnd() !== FENCE_CLOSE) {
+            body.push((lines[index] ?? "").trimEnd());
+            index++;
+        }
+        if (index >= lines.length) {
+            fail(`PROJECT-CARDS.md: unterminated yaml block starting at line ${startLine}`);
+        }
+        index++;
+        let parsed: unknown = undefined;
+        try {
+            parsed = Bun.YAML.parse(body.join("\n"));
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            fail(`PROJECT-CARDS.md:${startLine}: invalid yaml: ${reason}`);
+        }
+        if (!isRecord(parsed)) fail(`PROJECT-CARDS.md:${startLine}: expected a yaml mapping`);
+        if (parsed.status === "excluded") continue;
+        projects++;
+        if (Array.isArray(parsed.terms)) terms += parsed.terms.length;
+    }
+    return {
+        categories: WIKI_CATEGORY_ORDER.length,
+        categoryRelations: APPROVED_CATEGORY_RELATIONS.length,
+        projects,
+        terms,
+    };
+}
+
+/** Derive the expected envelope from a record directory (default: the real one). */
+export function loadCurrentCounts(recordDir: string = DEFAULT_RECORD_DIR): RuntimeCounts {
+    return deriveExpectedCounts(readFileSync(join(recordDir, "PROJECT-CARDS.md"), "utf8"));
+}
+
+/** Counts of the records this repository currently carries. */
+export const CURRENT_COUNTS: RuntimeCounts = loadCurrentCounts();
 
 function fail(message: string): never {
     throw new Error(message);
@@ -742,25 +797,20 @@ export async function writeRuntimeContextFile(
 // CLI
 // ---------------------------------------------------------------------------
 
-const here = dirname(fileURLToPath(import.meta.url));
-
-/** Default output: the generated artifact next to the hand-authored records. */
-export const RUNTIME_CONTEXT_PATH = resolve(here, "../../../assets/wiki/runtime-context.json");
-
 async function main(): Promise<void> {
     const args = Bun.argv.slice(2);
     const unknown = args.filter((arg) => arg !== "--force");
     if (unknown.length > 0) fail(`unknown argument ${unknown[0]}`);
     const force = args.includes("--force");
 
-    const recordDir = resolve(here, "../../../assets/wiki");
+    const recordDir = DEFAULT_RECORD_DIR;
     const categoriesMarkdown = await readFile(join(recordDir, "CATEGORIES.md"), "utf8");
     const cardsMarkdown = await readFile(join(recordDir, "PROJECT-CARDS.md"), "utf8");
 
     const context = buildRuntimeContextFromMarkdown(categoriesMarkdown, cardsMarkdown);
     // `buildRuntimeContextFromMarkdown` already validated the projection; the CLI
     // only adds the exact-count envelope check before touching the artifact.
-    validateCounts(context, CURRENT_COUNTS);
+    validateCounts(context, deriveExpectedCounts(cardsMarkdown));
 
     const text = renderRuntimeContextText(context);
     await writeRuntimeContextFile(RUNTIME_CONTEXT_PATH, text, { force });
