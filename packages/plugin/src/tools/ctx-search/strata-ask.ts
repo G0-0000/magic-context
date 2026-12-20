@@ -137,6 +137,18 @@ export function strataNoThinking(): { chat_template_kwargs: { enable_thinking: f
     return { chat_template_kwargs: { enable_thinking: false } };
 }
 
+/**
+ * Qwen3.8-Flash-Next non-thinking sampling defaults for direct-recall JSON answers.
+ * Sent per request so server-side thinking presets (e.g. temperature 1.0 /
+ * presence_penalty 0.0) cannot override non-thinking behavior.
+ */
+export const STRATA_ASK_SAMPLING = {
+    temperature: 0.7,
+    top_p: 0.8,
+    top_k: 20,
+    presence_penalty: 1.5,
+} as const;
+
 const RESOLUTION_FAILURES = new Set([
     "project-file-parse-error",
     "project-file-io-error",
@@ -1001,6 +1013,7 @@ async function askOnce(args: AskRequest): Promise<StrataAskOutcome> {
                   stream: false,
                   strata_session: { restore: args.config.slotFile, splice: true },
                   reasoning: { effort: "none" },
+                  ...STRATA_ASK_SAMPLING,
               }
             : {
                   model: args.config.model,
@@ -1010,6 +1023,7 @@ async function askOnce(args: AskRequest): Promise<StrataAskOutcome> {
                   stream: false,
                   strata_session: { restore: args.config.slotFile, splice: true },
                   ...strataNoThinking(),
+                  ...STRATA_ASK_SAMPLING,
               },
         apiKey,
         caller: args.signal,

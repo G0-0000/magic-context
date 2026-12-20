@@ -530,14 +530,18 @@ describe("tryStrataAsk", () => {
         stream: false,
         strata_session: { restore: "mc-mem-v1.bin", splice: true },
         chat_template_kwargs: { enable_thinking: false },
+        temperature: 0.7,
+        top_p: 0.8,
+        top_k: 20,
+        presence_penalty: 1.5,
     });
 
     it("locks the T4 template and sends it as the only turn of one composite splice request", async () => {
         const expectedTemplate =
-            '{status}问题：{q}\n\n仅依据记忆库作答，只输出 JSON（勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据，无则[]；示例编号勿照抄。作废条目勿引，修正以新文为准。无相关信息则答{"answer":"记忆库中无","memoryIds":[]}。';
+            '{status}问题：{q}\n\n仅依据记忆库作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据，无则[]；示例编号勿照抄。作废条目勿引，修正以新文为准。确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。';
         expect(STRATA_ASK_T4).toBe(expectedTemplate);
         expect(PROMPTS.t4Fused).toBe(
-            '{status}【期外材料】以下为经典检索所得非记忆来源之命中，乃补充依据，非记忆库正文：\n{materials}\n\n问题：{q}\n\n依据记忆库与期外材料作答，只输出 JSON（勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据之记忆，无则[]；示例编号勿照抄，勿为期外材料编造记忆编号。作废条目勿引，修正以新文为准。两者皆无相关信息则答{"answer":"记忆库中无","memoryIds":[]}。',
+            '{status}【期外材料】以下为经典检索所得非记忆来源之命中，乃补充依据，非记忆库正文：\n{materials}\n\n问题：{q}\n\n依据记忆库与期外材料作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据之记忆，无则[]；示例编号勿照抄，勿为期外材料编造记忆编号。作废条目勿引，修正以新文为准。两者皆确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。',
         );
         const seen: Array<{ path: string; body: unknown; auth: string | null }> = [];
         const server = serve(async (req) => {
@@ -1112,6 +1116,10 @@ describe("tryStrataAsk", () => {
             stream,
             strata_session,
             chat_template_kwargs: { enable_thinking: false },
+            temperature: 0.7,
+            top_p: 0.8,
+            top_k: 20,
+            presence_penalty: 1.5,
         });
         expect(strata_session).toEqual({ restore: "mc-mem-v1.bin", splice: true });
         expect(model).toBe("qwen-test");
@@ -1178,6 +1186,10 @@ describe("tryStrataAsk", () => {
                 stream: false,
                 strata_session: { restore: "mc-mem-v1.bin", splice: true },
                 reasoning: { effort: "none" },
+                temperature: 0.7,
+                top_p: 0.8,
+                top_k: 20,
+                presence_penalty: 1.5,
             });
             // Only the message item's output_text parts reach the answer, joined.
             expect(result).toBe(
