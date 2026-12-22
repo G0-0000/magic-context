@@ -117,9 +117,9 @@
  */
 
 import type { ContextEvent } from "@earendil-works/pi-coding-agent";
+import { createMemoryVisibilityPolicy } from "@magic-context/core/features/magic-context/memory/memory-visibility";
 import { getMemoriesByIds } from "@magic-context/core/features/magic-context/memory/storage-memory";
 import type { Memory } from "@magic-context/core/features/magic-context/memory/types";
-import { createMemoryVisibilityPolicy } from "@magic-context/core/features/magic-context/memory/memory-visibility";
 import {
 	type AppendSubagentInjectOutcome,
 	appendSubagentInjectDecision,
@@ -171,6 +171,8 @@ const INLINE_CODE_RE = /`[^`\n]*`/g;
 const BLOCKQUOTE_LINE_RE = /^[ \t]*>.*$/gm;
 const PRIOR_INJECT_BLOCK_RE =
 	/<ctx-subagent-inject>[\s\S]*?<\/ctx-subagent-inject>/g;
+const PRIOR_PARENT_CONTEXT_BLOCK_RE =
+	/<ctx-parent-context>[\s\S]*?<\/ctx-parent-context>/g;
 const PRIOR_SEARCH_HINT_BLOCK_RE =
 	/<ctx-search-hint>[\s\S]*?<\/ctx-search-hint>/g;
 const PRIOR_SEARCH_AUTO_BLOCK_RE =
@@ -228,6 +230,7 @@ export function scanTextPartForIds(text: string): {
 	const stripped = text
 		.replace(FENCED_CODE_RE, "")
 		.replace(PRIOR_INJECT_BLOCK_RE, "")
+		.replace(PRIOR_PARENT_CONTEXT_BLOCK_RE, "")
 		.replace(PRIOR_SEARCH_HINT_BLOCK_RE, "")
 		.replace(PRIOR_SEARCH_AUTO_BLOCK_RE, "")
 		.replace(PRIOR_INSTRUCTION_BLOCK_RE, "")
@@ -322,7 +325,10 @@ export function appendPayloadToMessage(
  * wire to a contested decision's winner payload. Returns false when the
  * payload is not an exact trailing suffix (nothing is mutated then).
  */
-function stripPayloadSuffix(message: UserMessage, payload: string): boolean {
+export function stripPayloadSuffix(
+	message: UserMessage,
+	payload: string,
+): boolean {
 	if (typeof message.content === "string") {
 		if (!message.content.endsWith(payload)) return false;
 		message.content = message.content.slice(0, -payload.length);

@@ -185,6 +185,9 @@ function extractUserPromptText(message: UserMessage): string {
 			// a retry after an auto-search timeout embeds the ORIGINAL prompt,
 			// not the injected memory bytes.
 			.replace(/<ctx-subagent-inject>[\s\S]*?<\/ctx-subagent-inject>/g, "")
+			// Read-only parent session goal snapshot (parent-context-inject-pi.ts):
+			// strip so the parent's mainline goal never pollutes child auto-search.
+			.replace(/<ctx-parent-context>[\s\S]*?<\/ctx-parent-context>/g, "")
 			.replace(/<instruction[^>]*>[\s\S]*?<\/instruction>/g, "")
 			// Generic XML/HTML tags — opening, closing, and self-closing.
 			// Preserve text between paired tags so pasted content still embeds.

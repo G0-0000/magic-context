@@ -687,6 +687,10 @@ import {
 	piModelAcceptsImages,
 	stripPiProcessedImages,
 } from "./strip-processed-images-pi";
+import {
+	readContextSessionFile,
+	runParentContextInjectForPi,
+} from "./parent-context-inject-pi";
 import { runSubagentInjectForPi } from "./subagent-inject-pi";
 import {
 	adoptPiCompactionSystemSnapshot,
@@ -7436,6 +7440,41 @@ export function registerPiContextHandler(
 				}
 			}
 			logTransformTiming(sessionId, "subagentInject", tSubagentInject);
+
+			// Read-only parent session mainline goal injection for subagents.
+			// File-backed sidecar only (zero DB schema changes) and NEVER injects
+			// todos. Replays persisted first-turn snapshots for cache stability.
+			const tParentContextInject = performance.now();
+			if (!options.compactionOff) {
+				try {
+					const headerParentSession =
+						typeof ctx.sessionManager?.getHeader === "function"
+							? ctx.sessionManager.getHeader()?.parentSession
+							: undefined;
+					outputMessages = await runParentContextInjectForPi({
+						sessionId,
+						messages: outputMessages,
+						entryIds: strictEntryIds,
+						entryIdByRef: result.postCommitEntryIdByRef,
+						isSubagentMeta: sessionMeta.isSubagent === true,
+						sessionFile: readContextSessionFile(ctx),
+						headerParentSession,
+						capacity: {
+							contextLimit: usageContextLimit,
+						},
+					});
+				} catch (err) {
+					sessionLog(
+						sessionId,
+						`parent-context-inject failed: ${err instanceof Error ? err.message : String(err)}`,
+					);
+				}
+			}
+			logTransformTiming(
+				sessionId,
+				"parentContextInject",
+				tParentContextInject,
+			);
 
 			// Synthetic todowrite injection — Pi parity with OpenCode's
 			// transform-postprocess-phase.ts B7. On cache-busting passes,

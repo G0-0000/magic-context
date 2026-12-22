@@ -39,6 +39,10 @@ import {
 import { log } from "@magic-context/core/shared/logger";
 import { type Static, Type } from "typebox";
 import { resolveSessionId } from "../commands/pi-command-utils";
+import {
+	isPiSubagentSession,
+	readContextSessionFile,
+} from "../parent-context-inject-pi";
 import { canRenderPiRows, hasOmpRowsTui } from "../pi-tui-compat";
 import {
 	capturePiTodowriteArgsIfCompatible,
@@ -66,6 +70,12 @@ const TodowriteParams = Type.Object({
 		description:
 			"Replace the current task list with this complete set of todos. Include every task you intend to track this turn — pending, in_progress, completed, or cancelled — because the list overwrites previous state.",
 	}),
+	goal: Type.Optional(
+		Type.String({
+			description:
+				'Optional concise summary of the user\'s overarching mainline requirement/goal (1-3 sentences). Shared read-only with subagents on startup. Omit to keep the previously saved goal; pass "" to clear it.',
+		}),
+	),
 });
 
 type TodowriteParamsT = Static<typeof TodowriteParams>;
@@ -77,6 +87,7 @@ const PROMPT_GUIDELINES = [
 	"Pass the COMPLETE updated todo list every time. This tool replaces the prior list rather than appending to it, so include pending, in_progress, completed, and cancelled tasks that should remain visible.",
 	"When starting a task, mark exactly one todo `in_progress` before doing the work. Mark items `completed` immediately when done; use `cancelled` only for work that is no longer needed.",
 	"Never mark a todo completed if verification is failing, implementation is partial, or an unresolved blocker remains. Keep it `in_progress` and add or update a todo for the blocker instead.",
+	'When starting a multi-step task or before delegating to subagents, optionally set `goal` to a concise 1-3 sentence summary of the user\'s mainline requirement so subagents understand the broader intent. Omit `goal` on subsequent status updates to keep it unchanged, or pass "" when switching to a new task.',
 ];
 
 type TodowriteCapture = {
@@ -119,19 +130,24 @@ export function createTodowriteTool(
 							onTodosComplete,
 						} = capture;
 						const { isSubagent } = getOrCreateSessionMeta(db, sessionId);
+						const subagent = isPiSubagentSession({
+							isSubagentMeta: isSubagent,
+							sessionFile: readContextSessionFile(ctx),
+						});
 						const compatible = capturePiTodowriteArgsIfCompatible({
 							db,
 							sessionId,
 							todos,
+							goal: params.goal,
 							todowriteEnabled,
 							todoOverlay,
-							persist: !isSubagent,
+							persist: !subagent,
 							toolCallId,
 						});
 						if (
 							compatible &&
 							!compactionOff &&
-							!isSubagent &&
+							!subagent &&
 							todos.length > 0 &&
 							todos.every(
 								({ status }) =>

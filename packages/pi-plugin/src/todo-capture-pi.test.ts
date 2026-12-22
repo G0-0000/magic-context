@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, it } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
 	getOrCreateSessionMeta,
 	updateSessionMeta,
@@ -10,7 +13,7 @@ import {
 } from "@magic-context/core/features/magic-context/storage-meta";
 import { computeSyntheticCallId } from "@magic-context/core/hooks/magic-context/todo-view";
 import { closeQuietly } from "@magic-context/core/shared/sqlite-helpers";
-
+import { readSessionGoal } from "./parent-context-store-pi";
 import { injectSyntheticTodowriteForPi } from "./pi-todo-inject";
 import {
 	assistantMessage,
@@ -430,6 +433,87 @@ describe("Pi todowrite capture compatibility", () => {
 			expect(overlayUpdates).toBe(1);
 		} finally {
 			closeQuietly(db);
+		}
+	});
+
+	it("handles optional goal three-state capture and keeps tool output pure todos JSON", async () => {
+		const db = createTestDb();
+		const storageDir = mkdtempSync(join(tmpdir(), "mc-todo-goal-test-"));
+		const sessionId = "ses-goal-three-state";
+		const todos = [
+			{ content: "Step 1", status: "in_progress", priority: "high" },
+		];
+		try {
+			// Set goal
+			expect(
+				capturePiTodowriteArgsIfCompatible({
+					db,
+					sessionId,
+					todos,
+					goal: "Ship zero-schema parent goal",
+					todowriteEnabled: true,
+					persist: true,
+					storageDir,
+				}),
+			).toBe(true);
+			expect(readSessionGoal(sessionId, storageDir)).toBe(
+				"Ship zero-schema parent goal",
+			);
+
+			// Omit goal -> preserve existing
+			capturePiTodowriteArgsIfCompatible({
+				db,
+				sessionId,
+				todos,
+				todowriteEnabled: true,
+				persist: true,
+				storageDir,
+			});
+			expect(readSessionGoal(sessionId, storageDir)).toBe(
+				"Ship zero-schema parent goal",
+			);
+
+			// Subagent call -> must NOT overwrite persisted goal
+			capturePiTodowriteArgsIfCompatible({
+				db,
+				sessionId,
+				todos,
+				goal: "Subagent hijack",
+				todowriteEnabled: false,
+				persist: false,
+				storageDir,
+			});
+			expect(readSessionGoal(sessionId, storageDir)).toBe(
+				"Ship zero-schema parent goal",
+			);
+
+			// Empty goal -> explicit clear
+			capturePiTodowriteArgsIfCompatible({
+				db,
+				sessionId,
+				todos,
+				goal: "",
+				todowriteEnabled: true,
+				persist: true,
+				storageDir,
+			});
+			expect(readSessionGoal(sessionId, storageDir)).toBeNull();
+
+			// createTodowriteTool output text remains pure todos JSON
+			const tool = createTodowriteTool();
+			const result = await tool.execute(
+				"call-goal-wire",
+				{ todos: todos as never, goal: "Mainline goal" },
+				undefined,
+				undefined,
+				{} as never,
+			);
+			expect(result.content).toEqual([
+				{ type: "text", text: JSON.stringify(todos, null, 2) },
+			]);
+		} finally {
+			closeQuietly(db);
+			rmSync(storageDir, { recursive: true, force: true });
 		}
 	});
 });

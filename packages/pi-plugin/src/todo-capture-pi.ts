@@ -6,8 +6,14 @@ import { onNoteTrigger } from "@magic-context/core/hooks/magic-context/note-nudg
 import { normalizeTodoStateJson } from "@magic-context/core/hooks/magic-context/todo-view";
 import { BoundedSessionMap } from "@magic-context/core/shared/bounded-session-map";
 import {
+	clearSessionGoal,
+	normalizeSessionGoal,
+	writeSessionGoal,
+} from "./parent-context-store-pi";
+import {
 	parseTodos,
 	rememberTodowriteToolCallTodos,
+	setGoalSnapshot,
 	setTodoSnapshot,
 	TODO_PRIORITIES,
 	TODO_STATUSES,
@@ -52,6 +58,8 @@ type TodoCaptureTarget = {
 	todowriteEnabled: boolean;
 	todoOverlay?: TodoOverlayUpdater;
 	persist: boolean;
+	goal?: unknown;
+	storageDir?: string;
 };
 
 function applyCompatiblePiTodoCapture(
@@ -61,14 +69,23 @@ function applyCompatiblePiTodoCapture(
 	},
 ): void {
 	rememberTodowriteToolCallTodos(args.toolCallId, args.capture.todos);
+	const normalizedGoal = normalizeSessionGoal(args.goal);
 	if (args.todowriteEnabled) {
 		setTodoSnapshot(args.sessionId, args.capture.todos);
+		if (normalizedGoal !== undefined) {
+			setGoalSnapshot(args.sessionId, normalizedGoal);
+		}
 		args.todoOverlay?.update(args.sessionId);
 	}
 	if (args.persist) {
 		updateSessionMeta(args.db, args.sessionId, {
 			lastTodoState: args.capture.normalized,
 		});
+		if (normalizedGoal === null) {
+			clearSessionGoal(args.sessionId, args.storageDir);
+		} else if (typeof normalizedGoal === "string") {
+			writeSessionGoal(args.sessionId, normalizedGoal, args.storageDir);
+		}
 	}
 }
 
@@ -106,11 +123,17 @@ export function capturePiTodowriteMessageIfCompatible(
 		if (b.type !== "toolCall") continue;
 		if (typeof b.name !== "string") continue;
 		if (b.name !== "todowrite") continue;
-		const capture = getCompatiblePiTodoCapture(
-			(b.arguments as { todos?: unknown } | null | undefined)?.todos,
-		);
+		const todoArgs = b.arguments as
+			| { todos?: unknown; goal?: unknown }
+			| null
+			| undefined;
+		const capture = getCompatiblePiTodoCapture(todoArgs?.todos);
 		if (capture === null) continue;
-		applyCompatiblePiTodoCapture({ ...args, capture });
+		applyCompatiblePiTodoCapture({
+			...args,
+			goal: args.goal !== undefined ? args.goal : todoArgs?.goal,
+			capture,
+		});
 		return true;
 	}
 

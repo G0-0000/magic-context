@@ -153,6 +153,10 @@ import {
 	registerPiCloneSessionTransitions,
 	retryPiCloneBeforeAgentStart,
 } from "./clone-inheritance";
+import {
+	isPiSubagentSession,
+	readContextSessionFile,
+} from "./parent-context-inject-pi";
 import { registerCtxDreamCommand } from "./commands/ctx-dream";
 import {
 	maybeAutoEmbedPiSession,
@@ -614,14 +618,19 @@ export function registerConfiguredTodoLifecycle(
 		configured: boolean;
 		overlay: boolean;
 		readLastTodoState: (sessionId: string) => string | null | undefined;
+		readSessionGoal?: (sessionId: string) => string | null | undefined;
 	},
 ): TodoOverlayUpdater | undefined {
 	if (!options.configured) return undefined;
 	registerTodoStateLifecycle(pi, {
 		readLastTodoState: options.readLastTodoState,
+		readSessionGoal: options.readSessionGoal,
 	});
 	return options.overlay
-		? registerTodoOverlay(pi, { readLastTodoState: options.readLastTodoState })
+		? registerTodoOverlay(pi, {
+				readLastTodoState: options.readLastTodoState,
+				readSessionGoal: options.readSessionGoal,
+			})
 		: undefined;
 }
 
@@ -2871,7 +2880,7 @@ async function startPiMagicContextRuntime(
 			const sessionId = ctx.sessionManager.getSessionId();
 			if (event.toolName === "todowrite") {
 				const todoArgs = event.args as
-					| { todos?: Array<{ status?: string }> }
+					| { todos?: Array<{ status?: string }>; goal?: unknown }
 					| undefined;
 				const toolCallId =
 					typeof (event as { toolCallId?: unknown }).toolCallId === "string"
@@ -2881,6 +2890,10 @@ async function startPiMagicContextRuntime(
 				const sessionMeta = Array.isArray(todos)
 					? getOrCreateSessionMeta(db, sessionId)
 					: null;
+				const subagent = isPiSubagentSession({
+					isSubagentMeta: sessionMeta?.isSubagent,
+					sessionFile: readContextSessionFile(ctx),
+				});
 
 				// Synthetic-todowrite snapshot capture (Pi parity with
 				// OpenCode hook-handlers.ts:386-401). Persist normalized
@@ -2897,9 +2910,10 @@ async function startPiMagicContextRuntime(
 					db,
 					sessionId,
 					todos,
+					goal: todoArgs?.goal,
 					todowriteEnabled,
 					todoOverlay,
-					persist: Boolean(sessionMeta && !sessionMeta.isSubagent),
+					persist: Boolean(sessionMeta && !subagent),
 					toolCallId,
 				});
 
@@ -2910,7 +2924,7 @@ async function startPiMagicContextRuntime(
 						(t) => t.status === "completed" || t.status === "cancelled",
 					)
 				) {
-					if (!compactionOff && sessionMeta && !sessionMeta.isSubagent) {
+					if (!compactionOff && sessionMeta && !subagent) {
 						onTodosComplete(sessionId, toolCallId);
 					}
 				}
@@ -3179,7 +3193,12 @@ async function startPiMagicContextRuntime(
 			// gate).
 			try {
 				const sessionMetaForTodo = getOrCreateSessionMeta(db, sessionId);
-				if (!sessionMetaForTodo.isSubagent) {
+				if (
+					!isPiSubagentSession({
+						isSubagentMeta: sessionMetaForTodo.isSubagent,
+						sessionFile: readContextSessionFile(ctx),
+					})
+				) {
 					capturePiTodowriteMessageIfCompatible({
 						db,
 						sessionId,

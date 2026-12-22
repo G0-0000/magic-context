@@ -22,6 +22,7 @@ import {
 	registerTodoStateLifecycle,
 	registerTodosCommand,
 	rememberTodowriteToolCallTodos,
+	setGoalSnapshot,
 	setTodoSnapshot,
 	TodoOverlay,
 } from "./todo-view-pi";
@@ -97,95 +98,103 @@ describe("optional todo startup reads", () => {
 		};
 	}
 
-	it.each(
-		handlers,
-	)("%s skips a busy startup read and restores saved todos on the next start", async (kind, register) => {
-		const { dir } = createTestTempDir("pi-todo-startup-");
-		const path = join(dir, "context.db");
-		const db = createTestDb(path);
-		const writer = new Database(path);
-		const log = spyOn(logger, "sessionLog");
-		try {
-			const f = startFixture(db, register);
-			const cached = [
-				{ id: "old", content: "Keep the cached list", status: "pending" },
-			];
-			const todos = [
-				{ id: "next", content: "Show the saved list", status: "pending" },
-			];
-			const saved = JSON.stringify(todos);
-			setTodoSnapshot(f.sessionId, cached);
-			db.exec("PRAGMA busy_timeout=1");
-			writer.exec("BEGIN IMMEDIATE");
-			// The startup connection cannot see the row until the other writer
-			// commits. Its usual attempt to create the row hits the writer lock.
-			updateSessionMeta(writer, f.sessionId, { lastTodoState: saved });
-			await f.start();
-			expect(
-				log.mock.calls.filter(
-					([id, line]) => id === f.sessionId && line === skipped,
-				),
-			).toHaveLength(1);
-			expect(f.notifyCalls).toEqual([]);
-			expect(getTodoSnapshot(f.sessionId).todos).toEqual(cached);
-			writer.exec("COMMIT");
-			await f.start();
-			expect(getOrCreateSessionMeta(db, f.sessionId).lastTodoState).toBe(saved);
-			expect(getTodoSnapshot(f.sessionId).todos).toEqual(todos);
-			expect(f.notifyCalls).toEqual([]);
-			if (kind === "overlay") {
-				const call = f.setWidgetCalls.at(-1);
-				if (!call) throw new Error("todo overlay was not shown");
-				const widget = widgetFactory(call)(
-					{ requestRender: () => undefined },
-					identityTheme,
+	it.each(handlers)(
+		"%s skips a busy startup read and restores saved todos on the next start",
+		async (kind, register) => {
+			const { dir } = createTestTempDir("pi-todo-startup-");
+			const path = join(dir, "context.db");
+			const db = createTestDb(path);
+			const writer = new Database(path);
+			const log = spyOn(logger, "sessionLog");
+			try {
+				const f = startFixture(db, register);
+				const cached = [
+					{ id: "old", content: "Keep the cached list", status: "pending" },
+				];
+				const todos = [
+					{ id: "next", content: "Show the saved list", status: "pending" },
+				];
+				const saved = JSON.stringify(todos);
+				setTodoSnapshot(f.sessionId, cached);
+				db.exec("PRAGMA busy_timeout=1");
+				writer.exec("BEGIN IMMEDIATE");
+				// The startup connection cannot see the row until the other writer
+				// commits. Its usual attempt to create the row hits the writer lock.
+				updateSessionMeta(writer, f.sessionId, { lastTodoState: saved });
+				await f.start();
+				expect(
+					log.mock.calls.filter(
+						([id, line]) => id === f.sessionId && line === skipped,
+					),
+				).toHaveLength(1);
+				expect(f.notifyCalls).toEqual([]);
+				expect(getTodoSnapshot(f.sessionId).todos).toEqual(cached);
+				writer.exec("COMMIT");
+				await f.start();
+				expect(getOrCreateSessionMeta(db, f.sessionId).lastTodoState).toBe(
+					saved,
 				);
-				expect(widget.render(120).join("\n")).toContain("Show the saved list");
-			} else {
-				const commands = new Map<
-					string,
-					{
-						handler: (
-							args: string,
-							ctx: ExtensionCommandContext,
-						) => Promise<void>;
-					}
-				>();
-				registerTodosCommand({
-					registerCommand: (name, command) => commands.set(name, command),
-				} as never);
-				await commands.get("todos")?.handler("", commandCtx(f.sessionId, f.ui));
-				expect(f.notifyCalls).toEqual([
-					[expect.stringContaining("Show the saved list"), "info"],
-				]);
+				expect(getTodoSnapshot(f.sessionId).todos).toEqual(todos);
+				expect(f.notifyCalls).toEqual([]);
+				if (kind === "overlay") {
+					const call = f.setWidgetCalls.at(-1);
+					if (!call) throw new Error("todo overlay was not shown");
+					const widget = widgetFactory(call)(
+						{ requestRender: () => undefined },
+						identityTheme,
+					);
+					expect(widget.render(120).join("\n")).toContain(
+						"Show the saved list",
+					);
+				} else {
+					const commands = new Map<
+						string,
+						{
+							handler: (
+								args: string,
+								ctx: ExtensionCommandContext,
+							) => Promise<void>;
+						}
+					>();
+					registerTodosCommand({
+						registerCommand: (name, command) => commands.set(name, command),
+					} as never);
+					await commands
+						.get("todos")
+						?.handler("", commandCtx(f.sessionId, f.ui));
+					expect(f.notifyCalls).toEqual([
+						[expect.stringContaining("Show the saved list"), "info"],
+					]);
+				}
+			} finally {
+				log.mockRestore();
+				writer.close();
+				db.close();
+				cleanupTestTempDir(dir);
 			}
-		} finally {
-			log.mockRestore();
-			writer.close();
-			db.close();
-			cleanupTestTempDir(dir);
-		}
-	});
+		},
+	);
 
-	it.each(
-		handlers,
-	)("%s still rejects a non-busy startup read error", async (_kind, register) => {
-		const db = createTestDb();
-		const log = spyOn(logger, "sessionLog");
-		try {
-			const f = startFixture(db, register);
-			db.exec(`CREATE TEMP TRIGGER fail_pi_todo_restore BEFORE INSERT ON session_meta
+	it.each(handlers)(
+		"%s still rejects a non-busy startup read error",
+		async (_kind, register) => {
+			const db = createTestDb();
+			const log = spyOn(logger, "sessionLog");
+			try {
+				const f = startFixture(db, register);
+				db.exec(`CREATE TEMP TRIGGER fail_pi_todo_restore BEFORE INSERT ON session_meta
 				BEGIN SELECT RAISE(ABORT, 'fixture rejected todo startup read'); END`);
-			await expect(f.start()).rejects.toThrow(
-				"fixture rejected todo startup read",
-			);
-			expect(log.mock.calls.some(([, line]) => line === skipped)).toBe(false);
-			expect(f.notifyCalls).toEqual([]);
-		} finally {
-			log.mockRestore();
-			db.close();
-		}
-	});
+				await expect(f.start()).rejects.toThrow(
+					"fixture rejected todo startup read",
+				);
+				expect(log.mock.calls.some(([, line]) => line === skipped)).toBe(false);
+				expect(f.notifyCalls).toEqual([]);
+			} finally {
+				log.mockRestore();
+				db.close();
+			}
+		},
+	);
 });
 
 describe("todowrite tool rendering", () => {
@@ -663,5 +672,78 @@ describe("TodoOverlay lifecycle", () => {
 		const lines = widget.render(120);
 		expect(lines).toHaveLength(13); // header + 11 tasks + tail
 		expect(lines[lines.length - 1]).toContain("+3 more");
+	});
+
+	it("renders Goal line in TodoOverlay and /todos, including restoring on session_start", async () => {
+		setGoalSnapshot("ses-goal-ui", "Keep database schema untouched");
+		setTodoSnapshot("ses-goal-ui", [
+			{ id: "1", content: "Write tests", status: "in_progress" },
+		]);
+		const overlay = new TodoOverlay();
+		const { ui, setWidgetCalls } = makeUi();
+		overlay.setUICtx("ses-goal-ui", ui);
+		overlay.update("ses-goal-ui");
+		const widget = widgetFactory(setWidgetCalls[0])(
+			{ requestRender: () => undefined },
+			identityTheme,
+		);
+		const lines = widget.render(120);
+		expect(lines[1]).toContain("Goal:");
+		expect(lines[1]).toContain("Keep database schema untouched");
+
+		const notifyCalls: Array<[string, string]> = [];
+		let handler: ((args: string, ctx: unknown) => Promise<void>) | undefined;
+		registerTodosCommand({
+			registerCommand: (_name, def) => {
+				handler = def.handler as typeof handler;
+			},
+		} as never);
+		await handler?.("", {
+			hasUI: true,
+			sessionManager: { getSessionId: () => "ses-goal-ui" },
+			ui: {
+				notify: (msg: string, level: string) => notifyCalls.push([msg, level]),
+			},
+		});
+		expect(notifyCalls[0]?.[0]).toContain(
+			"Goal: Keep database schema untouched",
+		);
+		expect(notifyCalls[0]?.[1]).toBe("info");
+
+		// Restore on session_start
+		const listeners = new Map<
+			string,
+			(event: unknown, ctx: unknown) => Promise<void>
+		>();
+		registerTodoOverlay(
+			{
+				on: (
+					event: string,
+					fn: (event: unknown, ctx: unknown) => Promise<void>,
+				) => {
+					listeners.set(event, fn);
+				},
+			} as never,
+			{
+				readLastTodoState: () =>
+					JSON.stringify([{ id: "2", content: "Restored", status: "pending" }]),
+				readSessionGoal: () => "Restored mainline goal",
+			},
+		);
+		await listeners.get("session_start")?.(
+			{},
+			{
+				hasUI: false,
+				sessionManager: { getSessionId: () => "ses-goal-restore" },
+			},
+		);
+		await handler?.("", {
+			hasUI: true,
+			sessionManager: { getSessionId: () => "ses-goal-restore" },
+			ui: {
+				notify: (msg: string, level: string) => notifyCalls.push([msg, level]),
+			},
+		});
+		expect(notifyCalls[1]?.[0]).toContain("Goal: Restored mainline goal");
 	});
 });

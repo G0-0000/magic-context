@@ -12,6 +12,7 @@ import {
 } from "@magic-context/core/hooks/magic-context/todo-view";
 import { sessionLog } from "@magic-context/core/shared/logger";
 import { isTransientSqliteError } from "@magic-context/core/shared/sqlite";
+import { readSessionGoal as readSidecarSessionGoal } from "../parent-context-store-pi";
 import { canRenderPiRows, truncateToWidth } from "../pi-tui-compat";
 
 export const TODO_TOOL_NAME = "todowrite";
@@ -59,6 +60,7 @@ const STATUS_COLOR: Record<TodoStatus, Parameters<Theme["fg"]>[0]> = {
 };
 
 const snapshotsBySession = new Map<string, TodoSnapshot>();
+const goalsBySession = new Map<string, string>();
 const MAX_TODOWRITE_RENDER_CACHE_ENTRIES = 50;
 
 // Current Pi versions build transcript tool components from streaming
@@ -162,11 +164,26 @@ export function seedTodoSnapshotFromStateJson(
 	return true;
 }
 
+export function setGoalSnapshot(sessionId: string, goal: string | null): void {
+	if (goal === null || goal.trim().length === 0) {
+		goalsBySession.delete(sessionId);
+		return;
+	}
+	goalsBySession.set(sessionId, goal);
+}
+
+export function getGoalSnapshot(sessionId: string | undefined): string | null {
+	if (!sessionId) return null;
+	return goalsBySession.get(sessionId) ?? null;
+}
+
 type TodoStateReader = (sessionId: string) => string | null | undefined;
+type SessionGoalReader = (sessionId: string) => string | null | undefined;
 
 function restoreTodoSnapshotOnSessionStart(
 	sessionId: string,
 	readLastTodoState: TodoStateReader,
+	readSessionGoal: SessionGoalReader = readSidecarSessionGoal,
 ): void {
 	let state: ReturnType<TodoStateReader>;
 	try {
@@ -180,6 +197,8 @@ function restoreTodoSnapshotOnSessionStart(
 		return;
 	}
 	seedTodoSnapshotFromStateJson(sessionId, state);
+	const goal = readSessionGoal(sessionId);
+	setGoalSnapshot(sessionId, typeof goal === "string" ? goal : null);
 }
 
 export function getTodoSnapshot(sessionId: string | undefined): TodoSnapshot {
@@ -190,10 +209,12 @@ export function getTodoSnapshot(sessionId: string | undefined): TodoSnapshot {
 
 export function clearTodoSnapshot(sessionId: string): void {
 	snapshotsBySession.delete(sessionId);
+	goalsBySession.delete(sessionId);
 }
 
 export function __resetTodoSnapshotsForTests(): void {
 	snapshotsBySession.clear();
+	goalsBySession.clear();
 	clearTodowriteToolCallTodos();
 }
 
@@ -387,13 +408,18 @@ export function registerTodosCommand(
 			}
 			const sessionId = getSessionId(ctx);
 			const todos = getTodoSnapshot(sessionId).todos;
-			if (todos.length === 0) {
+			const goal = getGoalSnapshot(sessionId);
+			if (todos.length === 0 && !goal) {
 				ctx.ui.notify("No todos yet.", "info");
 				return;
 			}
 
-			const counts = countTodos(todos);
-			const lines = [formatCounts(counts)];
+			const lines: string[] = [];
+			if (goal) lines.push(`Goal: ${goal}`);
+			if (todos.length > 0) {
+				const counts = countTodos(todos);
+				lines.push(formatCounts(counts));
+			}
 			const groups: Array<[TodoStatus, string]> = [
 				["pending", "── Pending ──"],
 				["in_progress", "── In Progress ──"],
@@ -578,6 +604,15 @@ export class TodoOverlay {
 		const heading = `${theme.fg(headingColor, headingIcon)} ${theme.fg(headingColor, "Todos")} ${theme.fg("muted", "—")} ${theme.fg("dim", formatCounts(counts))}`;
 		const truncate = (line: string) => truncateToWidth(line, width, "…");
 		const lines = [truncate(heading)];
+		const goal = getGoalSnapshot(this.sessionId);
+		if (goal) {
+			const singleLineGoal = goal.replace(/\s+/g, " ").trim();
+			lines.push(
+				truncate(
+					`${theme.fg("dim", "│")} ${theme.fg("accent", "Goal:")} ${theme.fg("text", singleLineGoal)}`,
+				),
+			);
+		}
 
 		const { visible, hiddenCount } = capTodoRows(overlayTodos);
 
@@ -605,14 +640,21 @@ export class TodoOverlay {
 
 export function registerTodoOverlay(
 	pi: Pick<ExtensionAPI, "on">,
-	deps: { readLastTodoState: TodoStateReader },
+	deps: {
+		readLastTodoState: TodoStateReader;
+		readSessionGoal?: SessionGoalReader;
+	},
 ): TodoOverlay {
 	const overlay = new TodoOverlay();
 
 	pi.on("session_start", async (_event, ctx) => {
 		const sessionId = getSessionId(ctx);
 		if (!sessionId) return;
-		restoreTodoSnapshotOnSessionStart(sessionId, deps.readLastTodoState);
+		restoreTodoSnapshotOnSessionStart(
+			sessionId,
+			deps.readLastTodoState,
+			deps.readSessionGoal,
+		);
 		if (!ctx.hasUI) return;
 		overlay.setUICtx(sessionId, ctx.ui);
 		overlay.update(sessionId);
@@ -643,12 +685,19 @@ export function registerTodoOverlay(
 
 export function registerTodoStateLifecycle(
 	pi: Pick<ExtensionAPI, "on">,
-	deps: { readLastTodoState: TodoStateReader },
+	deps: {
+		readLastTodoState: TodoStateReader;
+		readSessionGoal?: SessionGoalReader;
+	},
 ): void {
 	pi.on("session_start", async (_event, ctx) => {
 		const sessionId = getSessionId(ctx);
 		if (!sessionId) return;
-		restoreTodoSnapshotOnSessionStart(sessionId, deps.readLastTodoState);
+		restoreTodoSnapshotOnSessionStart(
+			sessionId,
+			deps.readLastTodoState,
+			deps.readSessionGoal,
+		);
 	});
 
 	pi.on("session_shutdown", async (_event, ctx) => {
