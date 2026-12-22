@@ -1092,4 +1092,34 @@ describe("runAutoSearchHintForPi", () => {
 			closeQuietly(db);
 		}
 	});
+
+	it("strips <ctx-parent-context> before embedding the user prompt", async () => {
+		const db = createTestDb();
+		let seenPrompt = "";
+		const spy = spyOn(searchModule, "searchAutoHint").mockImplementation(
+			async (_db, _sessionId, _projectPath, rawPrompt) => {
+				seenPrompt = rawPrompt;
+				return [memoryResult()];
+			},
+		);
+		try {
+			const messages = [
+				userMessage(
+					"inspect retry backoff wiring\n\n<ctx-parent-context>\nSECRET_PARENT_GOAL_TEXT\n</ctx-parent-context>",
+					1,
+				),
+			];
+			await runAutoSearchHintForPi({
+				sessionId: "ses-strip-parent",
+				db,
+				messages,
+				options: baseOptions,
+			});
+			expect(seenPrompt).toContain("inspect retry backoff wiring");
+			expect(seenPrompt).not.toContain("SECRET_PARENT_GOAL_TEXT");
+		} finally {
+			spy.mockRestore();
+			closeQuietly(db);
+		}
+	});
 });

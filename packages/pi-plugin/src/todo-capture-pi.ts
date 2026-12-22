@@ -58,6 +58,8 @@ type TodoCaptureTarget = {
 	todowriteEnabled: boolean;
 	todoOverlay?: TodoOverlayUpdater;
 	persist: boolean;
+	/** Independent gate for sidecar `goal` persistence (defaults to `persist`). */
+	persistGoal?: boolean;
 	goal?: unknown;
 	storageDir?: string;
 };
@@ -70,9 +72,10 @@ function applyCompatiblePiTodoCapture(
 ): void {
 	rememberTodowriteToolCallTodos(args.toolCallId, args.capture.todos);
 	const normalizedGoal = normalizeSessionGoal(args.goal);
+	const shouldPersistGoal = args.persistGoal ?? args.persist;
 	if (args.todowriteEnabled) {
 		setTodoSnapshot(args.sessionId, args.capture.todos);
-		if (normalizedGoal !== undefined) {
+		if (normalizedGoal !== undefined && shouldPersistGoal) {
 			setGoalSnapshot(args.sessionId, normalizedGoal);
 		}
 		args.todoOverlay?.update(args.sessionId);
@@ -81,6 +84,8 @@ function applyCompatiblePiTodoCapture(
 		updateSessionMeta(args.db, args.sessionId, {
 			lastTodoState: args.capture.normalized,
 		});
+	}
+	if (shouldPersistGoal) {
 		if (normalizedGoal === null) {
 			clearSessionGoal(args.sessionId, args.storageDir);
 		} else if (typeof normalizedGoal === "string") {

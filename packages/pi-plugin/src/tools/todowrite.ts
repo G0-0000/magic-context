@@ -130,7 +130,7 @@ export function createTodowriteTool(
 							onTodosComplete,
 						} = capture;
 						const { isSubagent } = getOrCreateSessionMeta(db, sessionId);
-						const subagent = isPiSubagentSession({
+						const isGoalSubagent = isPiSubagentSession({
 							isSubagentMeta: isSubagent,
 							sessionFile: readContextSessionFile(ctx),
 						});
@@ -141,13 +141,14 @@ export function createTodowriteTool(
 							goal: params.goal,
 							todowriteEnabled,
 							todoOverlay,
-							persist: !subagent,
+							persist: !isSubagent,
+							persistGoal: !isGoalSubagent,
 							toolCallId,
 						});
 						if (
 							compatible &&
 							!compactionOff &&
-							!subagent &&
+							!isSubagent &&
 							todos.length > 0 &&
 							todos.every(
 								({ status }) =>

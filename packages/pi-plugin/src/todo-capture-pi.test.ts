@@ -511,6 +511,37 @@ describe("Pi todowrite capture compatibility", () => {
 			expect(result.content).toEqual([
 				{ type: "text", text: JSON.stringify(todos, null, 2) },
 			]);
+
+			// P1-2 regression: pi-subagents child (isSubagentMeta=false, run-0/session.jsonl)
+			// keeps persisting its OWN todos and triggering onTodosComplete, while NOT
+			// overwriting sidecar goal.
+			const childSid = "ses-pi-subagent-own-todos";
+			const completedTodos = [
+				{ content: "Child done", status: "completed", priority: "high" },
+			];
+			const childTool = createTodowriteTool({
+				db,
+				todowriteEnabled: true,
+				compactionOff: false,
+				onTodosComplete: createPiTodosCompleteTrigger(db),
+			});
+			await childTool.execute(
+				"call-child-todo",
+				{ todos: completedTodos as never, goal: "Must not write sidecar" },
+				undefined,
+				undefined,
+				{
+					sessionManager: {
+						getSessionId: () => childSid,
+						getSessionFile: () => "/s/p/parent/run-0/session.jsonl",
+					},
+				} as never,
+			);
+			expect(getOrCreateSessionMeta(db, childSid).lastTodoState).toBe(
+				JSON.stringify(completedTodos),
+			);
+			expect(getPersistedNoteNudge(db, childSid).triggerPending).toBe(true);
+			expect(readSessionGoal(childSid)).toBeNull();
 		} finally {
 			closeQuietly(db);
 			rmSync(storageDir, { recursive: true, force: true });

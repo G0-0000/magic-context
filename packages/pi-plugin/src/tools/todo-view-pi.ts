@@ -185,6 +185,16 @@ function restoreTodoSnapshotOnSessionStart(
 	readLastTodoState: TodoStateReader,
 	readSessionGoal: SessionGoalReader = readSidecarSessionGoal,
 ): void {
+	try {
+		const goal = readSessionGoal(sessionId);
+		setGoalSnapshot(sessionId, typeof goal === "string" ? goal : null);
+	} catch (error) {
+		sessionLog(
+			sessionId,
+			`session_start: goal restore skipped (${error instanceof Error ? error.message : String(error)})`,
+		);
+		setGoalSnapshot(sessionId, null);
+	}
 	let state: ReturnType<TodoStateReader>;
 	try {
 		state = readLastTodoState(sessionId);
@@ -197,8 +207,6 @@ function restoreTodoSnapshotOnSessionStart(
 		return;
 	}
 	seedTodoSnapshotFromStateJson(sessionId, state);
-	const goal = readSessionGoal(sessionId);
-	setGoalSnapshot(sessionId, typeof goal === "string" ? goal : null);
 }
 
 export function getTodoSnapshot(sessionId: string | undefined): TodoSnapshot {

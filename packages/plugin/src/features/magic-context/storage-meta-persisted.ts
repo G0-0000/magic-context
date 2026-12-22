@@ -125,12 +125,7 @@ export interface NoteNudgeAnchor {
 }
 
 export type AutoSearchHintNoHintReason =
-    | "below-threshold"
-    | "timeout"
-    | "empty"
-    | "error"
-    | "stacked"
-    | "too-short";
+    "below-threshold" | "timeout" | "empty" | "error" | "stacked" | "too-short";
 
 export type AutoSearchHintDecision =
     | { messageId: string; decision: "hint"; text: string }
@@ -185,6 +180,45 @@ export type AppendSubagentInjectOutcome =
     | { ok: true; kind: "appended"; decision: SubagentInjectDecision }
     | { ok: true; kind: "already-present"; decision: SubagentInjectDecision }
     | { ok: false; kind: "cas-exhausted" };
+
+export type ParentGoalInjectNoInjectReason = "empty" | "capacity-exceeded" | "no-parent";
+
+const PARENT_GOAL_INJECT_NO_INJECT_REASONS = new Set<string>([
+    "empty",
+    "capacity-exceeded",
+    "no-parent",
+]);
+
+/**
+ * First-turn read-only parent `goal` snapshot persisted alongside `⟦mc-mem: …⟧`
+ * entries inside the existing `session_meta.subagent_inject_decisions` JSON
+ * column. Discriminated by `kind: "parent-goal"` so the two namespaces never
+ * collide on the same `messageId` and both share atomic CAS + compaction GC.
+ */
+export type ParentGoalInjectDecision =
+    | {
+          kind: "parent-goal";
+          messageId: string;
+          parentSessionId: string;
+          decision: "inject";
+          text: string;
+          readAt: number;
+      }
+    | {
+          kind: "parent-goal";
+          messageId: string;
+          parentSessionId: string | null;
+          decision: "no-inject";
+          reason: ParentGoalInjectNoInjectReason;
+          readAt: number;
+      };
+
+export type AppendParentGoalInjectOutcome =
+    | { ok: true; kind: "appended"; decision: ParentGoalInjectDecision }
+    | { ok: true; kind: "already-present"; decision: ParentGoalInjectDecision }
+    | { ok: false; kind: "cas-exhausted" };
+
+type StoredSubagentInjectEntry = SubagentInjectDecision | ParentGoalInjectDecision;
 
 export interface PersistedTodoSyntheticAnchor {
     callId: string;
@@ -289,8 +323,7 @@ export interface WrapupInProgressState {
 }
 
 export type AcquireWrapupResult =
-    | { ok: true; state: WrapupInProgressState }
-    | { ok: false; state: WrapupInProgressState | null };
+    { ok: true; state: WrapupInProgressState } | { ok: false; state: WrapupInProgressState | null };
 
 const CAS_RETRY_LIMIT = 5;
 const AUTO_SEARCH_NO_HINT_REASONS = new Set<string>([
@@ -356,9 +389,10 @@ function isValidAutoSearchHintDecision(value: unknown): value is AutoSearchHintD
     return false;
 }
 
-function isValidSubagentInjectDecision(value: unknown): value is SubagentInjectDecision {
+export function isValidSubagentInjectDecision(value: unknown): value is SubagentInjectDecision {
     if (value === null || typeof value !== "object") return false;
     const row = value as Record<string, unknown>;
+    if (row.kind !== undefined) return false;
     if (typeof row.messageId !== "string" || row.messageId.length === 0) return false;
     if (row.decision === "inject" || row.decision === "unavailable") {
         return (
@@ -376,6 +410,34 @@ function isValidSubagentInjectDecision(value: unknown): value is SubagentInjectD
         return typeof row.reason === "string" && SUBAGENT_INJECT_NO_INJECT_REASONS.has(row.reason);
     }
     return false;
+}
+
+export function isValidParentGoalInjectDecision(value: unknown): value is ParentGoalInjectDecision {
+    if (value === null || typeof value !== "object") return false;
+    const row = value as Record<string, unknown>;
+    if (row.kind !== "parent-goal") return false;
+    if (typeof row.messageId !== "string" || row.messageId.length === 0) return false;
+    if (typeof row.readAt !== "number" || !Number.isFinite(row.readAt)) return false;
+    if (row.decision === "inject") {
+        return (
+            typeof row.parentSessionId === "string" &&
+            row.parentSessionId.length > 0 &&
+            typeof row.text === "string" &&
+            row.text.length > 0
+        );
+    }
+    if (row.decision === "no-inject") {
+        return (
+            (typeof row.parentSessionId === "string" || row.parentSessionId === null) &&
+            typeof row.reason === "string" &&
+            PARENT_GOAL_INJECT_NO_INJECT_REASONS.has(row.reason)
+        );
+    }
+    return false;
+}
+
+function isValidStoredSubagentInjectEntry(value: unknown): value is StoredSubagentInjectEntry {
+    return isValidSubagentInjectDecision(value) || isValidParentGoalInjectDecision(value);
 }
 
 function parseJsonArray<T>(
@@ -790,11 +852,7 @@ export function releaseWrapupInProgress(db: Database, sessionId: string, holderI
  * clearSession() needs no change (the column is row-scoped).
  */
 export type CompactionModeRecord =
-    | "on"
-    | "off"
-    | "on_notice_pending"
-    | "off_notice_pending"
-    | "off_cleanup_pending";
+    "on" | "off" | "on_notice_pending" | "off_notice_pending" | "off_cleanup_pending";
 
 export type ResolvedCompactionModeRecord = "on" | "off";
 
@@ -1767,6 +1825,16 @@ export function getSubagentInjectDecisions(
     return parseJsonArray(row?.subagent_inject_decisions, isValidSubagentInjectDecision);
 }
 
+export function getParentGoalInjectDecisions(
+    db: Database,
+    sessionId: string,
+): ParentGoalInjectDecision[] {
+    const row = db
+        .prepare("SELECT subagent_inject_decisions FROM session_meta WHERE session_id = ?")
+        .get(sessionId) as { subagent_inject_decisions?: string | null } | undefined;
+    return parseJsonArray(row?.subagent_inject_decisions, isValidParentGoalInjectDecision);
+}
+
 function casUpdateJsonArrayColumn<T>(
     db: Database,
     sessionId: string,
@@ -1966,13 +2034,17 @@ export function appendSubagentInjectDecision(
     if (!entry.messageId) return { ok: false, kind: "cas-exhausted" };
     let staged: { kind: "appended" | "already-present"; decision: SubagentInjectDecision } | null =
         null;
-    const casOk = casUpdateJsonArrayColumn(
+    const casOk = casUpdateJsonArrayColumn<StoredSubagentInjectEntry>(
         db,
         sessionId,
         "subagent_inject_decisions",
-        isValidSubagentInjectDecision,
+        isValidStoredSubagentInjectEntry,
         (current) => {
-            const existing = current.find((decision) => decision.messageId === entry.messageId);
+            const existing = current.find(
+                (decision): decision is SubagentInjectDecision =>
+                    isValidSubagentInjectDecision(decision) &&
+                    decision.messageId === entry.messageId,
+            );
             if (existing) {
                 staged = { kind: "already-present", decision: existing };
                 return null;
@@ -1993,17 +2065,54 @@ export function appendSubagentInjectDecision(
     return { ok: true, kind: committed.kind, decision: committed.decision };
 }
 
+export function appendParentGoalInjectDecision(
+    db: Database,
+    sessionId: string,
+    entry: ParentGoalInjectDecision,
+): AppendParentGoalInjectOutcome {
+    if (!entry.messageId) return { ok: false, kind: "cas-exhausted" };
+    let staged: {
+        kind: "appended" | "already-present";
+        decision: ParentGoalInjectDecision;
+    } | null = null;
+    const casOk = casUpdateJsonArrayColumn<StoredSubagentInjectEntry>(
+        db,
+        sessionId,
+        "subagent_inject_decisions",
+        isValidStoredSubagentInjectEntry,
+        (current) => {
+            const existing = current.find(isValidParentGoalInjectDecision);
+            if (existing) {
+                staged = { kind: "already-present", decision: existing };
+                return null;
+            }
+            staged = { kind: "appended", decision: entry };
+            return [...current, entry];
+        },
+    );
+    if (!casOk) return { ok: false, kind: "cas-exhausted" };
+    const committed = staged as {
+        kind: "appended" | "already-present";
+        decision: ParentGoalInjectDecision;
+    } | null;
+    if (!committed) {
+        sessionLog(sessionId, "parent-context-inject: CAS reported success with no staged outcome");
+        return { ok: false, kind: "cas-exhausted" };
+    }
+    return { ok: true, kind: committed.kind, decision: committed.decision };
+}
+
 export function pruneSubagentInjectDecisions(
     db: Database,
     sessionId: string,
     visibleMessageIds: Set<string>,
 ): number {
     let pruned = 0;
-    casUpdateJsonArrayColumn(
+    casUpdateJsonArrayColumn<StoredSubagentInjectEntry>(
         db,
         sessionId,
         "subagent_inject_decisions",
-        isValidSubagentInjectDecision,
+        isValidStoredSubagentInjectEntry,
         (current) => {
             const next = current.filter((decision) => visibleMessageIds.has(decision.messageId));
             pruned = current.length - next.length;
@@ -2019,13 +2128,16 @@ export function removeSubagentInjectDecisionByMessageId(
     messageId: string,
 ): boolean {
     let removed = false;
-    const ok = casUpdateJsonArrayColumn(
+    const ok = casUpdateJsonArrayColumn<StoredSubagentInjectEntry>(
         db,
         sessionId,
         "subagent_inject_decisions",
-        isValidSubagentInjectDecision,
+        isValidStoredSubagentInjectEntry,
         (current) => {
-            const next = current.filter((decision) => decision.messageId !== messageId);
+            const next = current.filter(
+                (decision) =>
+                    !(isValidSubagentInjectDecision(decision) && decision.messageId === messageId),
+            );
             removed = next.length !== current.length;
             return removed ? next : null;
         },

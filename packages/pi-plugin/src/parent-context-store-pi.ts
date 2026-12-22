@@ -1,9 +1,11 @@
 /**
- * File-backed sidecar store for Pi session mainline `goal` and subagent
- * first-turn frozen snapshots.
+ * File-backed sidecar store for Pi parent session mainline `goal`.
  *
- * Intentionally avoids any SQLite schema changes: parent `goal` and subagent
- * decisions live under `${getMagicContextStorageDir()}/session-goals/`.
+ * Intentionally avoids any SQLite schema changes: parent `goal` lives under
+ * `${getMagicContextStorageDir()}/session-goals/goal-<sessionId>.json`.
+ * Subagent first-turn frozen replay decisions do NOT live here — they are
+ * stored in the existing `session_meta.subagent_inject_decisions` JSON column
+ * alongside `⟦mc-mem: …⟧` decisions for atomic CAS and safe compaction GC.
  * `todos` are NEVER read or injected into subagents here.
  */
 
@@ -18,9 +20,9 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { getMagicContextStorageDir } from "@magic-context/core/shared/data-path";
-import { log, sessionLog } from "@magic-context/core/shared/logger";
+import { log } from "@magic-context/core/shared/logger";
 
 export const MAX_SESSION_GOAL_CHARS = 1000;
 export const SESSION_GOALS_DIRNAME = "session-goals";
@@ -32,41 +34,6 @@ interface StoredSessionGoal {
 	goal: string;
 	updatedAt: number;
 }
-
-export type ParentContextNoInjectReason =
-	"empty" | "capacity-exceeded" | "no-parent";
-
-const NO_INJECT_REASONS = new Set<string>([
-	"empty",
-	"capacity-exceeded",
-	"no-parent",
-]);
-
-export type ParentContextDecision =
-	| {
-			version: 1;
-			messageId: string;
-			parentSessionId: string;
-			decision: "inject";
-			text: string;
-			readAt: number;
-	  }
-	| {
-			version: 1;
-			messageId: string;
-			parentSessionId: string | null;
-			decision: "no-inject";
-			reason: ParentContextNoInjectReason;
-			readAt: number;
-	  };
-
-export type CommitParentContextDecisionOutcome =
-	| {
-			ok: true;
-			kind: "written" | "already-present";
-			decision: ParentContextDecision;
-	  }
-	| { ok: false };
 
 function resolveGoalsDir(storageDir?: string): string {
 	return join(storageDir ?? getMagicContextStorageDir(), SESSION_GOALS_DIRNAME);
@@ -90,15 +57,6 @@ function goalFilePath(sessionId: string, storageDir?: string): string | null {
 	return join(resolveGoalsDir(storageDir), `goal-${key}.json`);
 }
 
-function subagentDecisionFilePath(
-	sessionId: string,
-	storageDir?: string,
-): string | null {
-	const key = sanitizeSessionFileKey(sessionId);
-	if (!key) return null;
-	return join(resolveGoalsDir(storageDir), `subagent-${key}.json`);
-}
-
 /**
  * Three-state normalization for `todowrite`'s optional `goal` argument:
  * - `undefined`: caller omitted `goal` or passed a non-string (preserve existing)
@@ -114,7 +72,7 @@ export function normalizeSessionGoal(raw: unknown): string | null | undefined {
 }
 
 function atomicWriteJson(filePath: string, payload: unknown): void {
-	const dir = join(filePath, "..");
+	const dir = dirname(filePath);
 	mkdirSync(dir, { recursive: true });
 	const tmpPath = `${filePath}.tmp.${process.pid}.${Math.random().toString(36).slice(2, 8)}`;
 	try {
@@ -130,13 +88,12 @@ function atomicWriteJson(filePath: string, payload: unknown): void {
 	}
 }
 
-function passivePruneGoalsDir(dir: string, now: number): void {
+/** Passive cleanup of parent `goal-*.json` files ONLY (never touches replay decisions). */
+export function passivePruneGoalsDir(dir: string, now = Date.now()): void {
 	try {
 		const entries = readdirSync(dir);
 		const jsonFiles = entries.filter(
-			(name) =>
-				name.endsWith(".json") &&
-				(name.startsWith("goal-") || name.startsWith("subagent-")),
+			(name) => name.startsWith("goal-") && name.endsWith(".json"),
 		);
 		const shouldScan = jsonFiles.length > PRUNE_MAX_FILES;
 		const stats: Array<{ path: string; mtimeMs: number }> = [];
@@ -181,39 +138,6 @@ function isValidStoredSessionGoal(value: unknown): value is StoredSessionGoal {
 		typeof row.updatedAt === "number" &&
 		Number.isFinite(row.updatedAt)
 	);
-}
-
-function isValidParentContextDecision(
-	value: unknown,
-): value is ParentContextDecision {
-	if (value === null || typeof value !== "object") return false;
-	const row = value as Record<string, unknown>;
-	if (
-		row.version !== 1 ||
-		typeof row.messageId !== "string" ||
-		row.messageId.length === 0 ||
-		typeof row.readAt !== "number" ||
-		!Number.isFinite(row.readAt)
-	) {
-		return false;
-	}
-	if (row.decision === "inject") {
-		return (
-			typeof row.parentSessionId === "string" &&
-			row.parentSessionId.length > 0 &&
-			typeof row.text === "string" &&
-			row.text.length > 0
-		);
-	}
-	if (row.decision === "no-inject") {
-		return (
-			(typeof row.parentSessionId === "string" ||
-				row.parentSessionId === null) &&
-			typeof row.reason === "string" &&
-			NO_INJECT_REASONS.has(row.reason)
-		);
-	}
-	return false;
 }
 
 export function readSessionGoal(
@@ -267,86 +191,4 @@ export function clearSessionGoal(sessionId: string, storageDir?: string): void {
 			`[parent-context] failed to clear goal for session ${sessionId}: ${error instanceof Error ? error.message : String(error)}`,
 		);
 	}
-}
-
-export function readParentContextDecision(
-	sessionId: string,
-	storageDir?: string,
-): ParentContextDecision | null {
-	const filePath = subagentDecisionFilePath(sessionId, storageDir);
-	if (!filePath) return null;
-	try {
-		if (!existsSync(filePath)) return null;
-		const parsed: unknown = JSON.parse(readFileSync(filePath, "utf8"));
-		if (!isValidParentContextDecision(parsed)) return null;
-		return parsed;
-	} catch (error) {
-		const code = (error as { code?: unknown } | null)?.code;
-		if (code !== "ENOENT") {
-			sessionLog(
-				sessionId,
-				`parent-context-inject: failed to read persisted decision: ${error instanceof Error ? error.message : String(error)}`,
-			);
-		}
-		return null;
-	}
-}
-
-/**
- * First-writer-wins atomic persistence for a subagent's frozen decision.
- * Returns the winning decision (existing valid decision if already present).
- */
-export function commitParentContextDecision(
-	sessionId: string,
-	decision: ParentContextDecision,
-	storageDir?: string,
-): CommitParentContextDecisionOutcome {
-	const filePath = subagentDecisionFilePath(sessionId, storageDir);
-	if (!filePath) return { ok: false };
-	const existing = readParentContextDecision(sessionId, storageDir);
-	if (existing) {
-		return { ok: true, kind: "already-present", decision: existing };
-	}
-	try {
-		const dir = resolveGoalsDir(storageDir);
-		mkdirSync(dir, { recursive: true });
-		// Use exclusive create when possible via link/rename fallback: check once
-		// more before atomic rename to stay faithful to first-writer-wins.
-		const tmpPath = `${filePath}.tmp.${process.pid}.${Math.random().toString(36).slice(2, 8)}`;
-		writeFileSync(tmpPath, JSON.stringify(decision), {
-			encoding: "utf8",
-			flag: "wx",
-		});
-		const raceCheck = readParentContextDecision(sessionId, storageDir);
-		if (raceCheck) {
-			try {
-				rmSync(tmpPath, { force: true });
-			} catch {
-				// Best-effort temp cleanup.
-			}
-			return { ok: true, kind: "already-present", decision: raceCheck };
-		}
-		renameSync(tmpPath, filePath);
-		passivePruneGoalsDir(dir, decision.readAt);
-		return { ok: true, kind: "written", decision };
-	} catch (error) {
-		const raced = readParentContextDecision(sessionId, storageDir);
-		if (raced) {
-			return { ok: true, kind: "already-present", decision: raced };
-		}
-		sessionLog(
-			sessionId,
-			`parent-context-inject: failed to persist decision: ${error instanceof Error ? error.message : String(error)}`,
-		);
-		return { ok: false };
-	}
-}
-
-export function writeParentContextDecision(
-	sessionId: string,
-	decision: ParentContextDecision,
-	storageDir?: string,
-): boolean {
-	const outcome = commitParentContextDecision(sessionId, decision, storageDir);
-	return outcome.ok && outcome.kind === "written";
 }

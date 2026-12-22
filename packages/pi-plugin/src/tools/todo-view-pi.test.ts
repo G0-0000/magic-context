@@ -17,6 +17,7 @@ import {
 import { createTestDb } from "../test-utils.test";
 import {
 	__resetTodoSnapshotsForTests,
+	getGoalSnapshot,
 	getTodoSnapshot,
 	registerTodoOverlay,
 	registerTodoStateLifecycle,
@@ -74,7 +75,11 @@ describe("optional todo startup reads", () => {
 		["overlay", registerTodoOverlay],
 	];
 
-	function startFixture(db: Database, register: RegisterTodoLifecycle) {
+	function startFixture(
+		db: Database,
+		register: RegisterTodoLifecycle,
+		readSessionGoal: (id: string) => string | null | undefined = () => null,
+	) {
 		const sessionId = "todo-startup-read";
 		const ui = makeUi();
 		const registered = new Map<
@@ -85,6 +90,7 @@ describe("optional todo startup reads", () => {
 			{ on: (event, handler) => registered.set(event, handler as never) },
 			{
 				readLastTodoState: (id) => getOrCreateSessionMeta(db, id).lastTodoState,
+				readSessionGoal,
 			},
 		);
 		const start = registered.get("session_start");
@@ -97,6 +103,28 @@ describe("optional todo startup reads", () => {
 			},
 		};
 	}
+
+	it.each(handlers)(
+		"%s still restores sidecar goal when SQLite todo read is busy on session_start",
+		async (_kind, register) => {
+			const { dir } = createTestTempDir("pi-todo-goal-busy-");
+			const path = join(dir, "context.db");
+			const db = createTestDb(path);
+			const writer = new Database(path);
+			try {
+				const f = startFixture(db, register, () => "Goal survives busy DB");
+				db.exec("PRAGMA busy_timeout=1");
+				writer.exec("BEGIN IMMEDIATE");
+				updateSessionMeta(writer, f.sessionId, { lastTodoState: "[]" });
+				await f.start();
+				expect(getGoalSnapshot(f.sessionId)).toBe("Goal survives busy DB");
+			} finally {
+				if (writer.inTransaction) writer.exec("ROLLBACK");
+				writer.close();
+				db.close();
+			}
+		},
+	);
 
 	it.each(handlers)(
 		"%s skips a busy startup read and restores saved todos on the next start",

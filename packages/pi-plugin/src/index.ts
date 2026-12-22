@@ -2890,7 +2890,7 @@ async function startPiMagicContextRuntime(
 				const sessionMeta = Array.isArray(todos)
 					? getOrCreateSessionMeta(db, sessionId)
 					: null;
-				const subagent = isPiSubagentSession({
+				const isGoalSubagent = isPiSubagentSession({
 					isSubagentMeta: sessionMeta?.isSubagent,
 					sessionFile: readContextSessionFile(ctx),
 				});
@@ -2913,7 +2913,8 @@ async function startPiMagicContextRuntime(
 					goal: todoArgs?.goal,
 					todowriteEnabled,
 					todoOverlay,
-					persist: Boolean(sessionMeta && !subagent),
+					persist: Boolean(sessionMeta && !sessionMeta.isSubagent),
+					persistGoal: Boolean(sessionMeta && !isGoalSubagent),
 					toolCallId,
 				});
 
@@ -2924,7 +2925,7 @@ async function startPiMagicContextRuntime(
 						(t) => t.status === "completed" || t.status === "cancelled",
 					)
 				) {
-					if (!compactionOff && sessionMeta && !subagent) {
+					if (!compactionOff && sessionMeta && !sessionMeta.isSubagent) {
 						onTodosComplete(sessionId, toolCallId);
 					}
 				}
@@ -3193,12 +3194,7 @@ async function startPiMagicContextRuntime(
 			// gate).
 			try {
 				const sessionMetaForTodo = getOrCreateSessionMeta(db, sessionId);
-				if (
-					!isPiSubagentSession({
-						isSubagentMeta: sessionMetaForTodo.isSubagent,
-						sessionFile: readContextSessionFile(ctx),
-					})
-				) {
+				if (!sessionMetaForTodo.isSubagent) {
 					capturePiTodowriteMessageIfCompatible({
 						db,
 						sessionId,
@@ -3206,6 +3202,10 @@ async function startPiMagicContextRuntime(
 						todowriteEnabled,
 						todoOverlay,
 						persist: true,
+						persistGoal: !isPiSubagentSession({
+							isSubagentMeta: sessionMetaForTodo.isSubagent,
+							sessionFile: readContextSessionFile(ctx),
+						}),
 					});
 				}
 			} catch (err) {

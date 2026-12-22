@@ -2,8 +2,11 @@
  * Pi transform-time read-only parent `goal` injection for subagents.
  *
  * Hard contract:
- *  - ZERO database schema changes: reads parent `goal` and persists subagent
- *    first-turn frozen decisions via `parent-context-store-pi.ts` sidecar files.
+ *  - ZERO SQLite schema changes: parent `goal` lives in file-backed sidecar
+ *    `goal-<sessionId>.json` (`parent-context-store-pi.ts`); subagent frozen
+ *    first-turn decisions live in the EXISTING `session_meta.subagent_inject_decisions`
+ *    JSON column (tagged `kind: "parent-goal"`) alongside `⟦mc-mem: …⟧`
+ *    decisions, sharing atomic CAS first-writer-wins and compaction-safe GC.
  *  - NEVER reads or injects `todos` into subagents. If the parent has no
  *    non-empty `goal`, skip completely (`no-inject: empty`).
  *  - First-turn only + byte-stable replay from persisted decision (prompt-cache
@@ -15,15 +18,17 @@
 
 import { stat } from "node:fs/promises";
 import type { ContextEvent } from "@earendil-works/pi-coding-agent";
+import {
+	type AppendParentGoalInjectOutcome,
+	appendParentGoalInjectDecision,
+	getParentGoalInjectDecisions,
+	type ParentGoalInjectDecision,
+} from "@magic-context/core/features/magic-context/storage-meta-persisted";
 import { estimateTokens } from "@magic-context/core/hooks/magic-context/read-session-formatting";
 import { sessionLog } from "@magic-context/core/shared/logger";
+import type { Database } from "@magic-context/core/shared/sqlite";
 import { readPiSessionIdFromFile } from "./clone-inheritance";
-import {
-	commitParentContextDecision,
-	type ParentContextDecision,
-	readParentContextDecision,
-	readSessionGoal,
-} from "./parent-context-store-pi";
+import { readSessionGoal } from "./parent-context-store-pi";
 import {
 	appendPayloadToMessage,
 	stripPayloadSuffix,
@@ -72,9 +77,12 @@ interface ResolvedUserMessage {
 
 function resolveUserMessages(
 	messages: AgentMessage[],
-	entryIds: readonly (string | undefined)[],
+	entryIds: readonly (string | undefined)[] | null | undefined,
 	entryIdByRef?: ReadonlyMap<object, string> | null,
 ): ResolvedUserMessage[] {
+	if (!entryIdByRef && (!entryIds || entryIds.length === 0)) {
+		return [];
+	}
 	const resolved: ResolvedUserMessage[] = [];
 	for (let i = 0; i < messages.length; i += 1) {
 		const msg = messages[i];
@@ -88,7 +96,7 @@ function resolveUserMessages(
 			}
 			continue;
 		}
-		const messageId = entryIds[i];
+		const messageId = entryIds?.[i];
 		if (typeof messageId === "string") {
 			resolved.push({ index: i, message: userMsg, messageId });
 		}
@@ -204,9 +212,12 @@ export function buildParentContextPayload(args: {
 
 export async function runParentContextInjectForPi(args: {
 	sessionId: string;
+	db: Database;
 	messages: AgentMessage[];
 	entryIds?: readonly (string | undefined)[] | null;
 	entryIdByRef?: ReadonlyMap<object, string> | null;
+	/** Per-context projection so replay reads session_meta once. */
+	decisions?: readonly ParentGoalInjectDecision[];
 	isSubagentMeta?: boolean;
 	sessionFile?: string | null;
 	headerParentSession?: unknown;
@@ -215,20 +226,13 @@ export async function runParentContextInjectForPi(args: {
 	storageDir?: string;
 	now?: number;
 }): Promise<AgentMessage[]> {
-	const { sessionId, messages, entryIdByRef, storageDir } = args;
-	const entryIds: readonly (string | undefined)[] =
-		args.entryIds === undefined || args.entryIds === null
-			? messages.map((message, index) => {
-					const timestamp = (message as { timestamp?: unknown }).timestamp;
-					return `test-entry-${index}:${typeof timestamp === "number" ? timestamp : "no-ts"}`;
-				})
-			: args.entryIds;
-
-	const resolved = resolveUserMessages(messages, entryIds, entryIdByRef);
+	const { sessionId, db, messages, entryIdByRef, storageDir } = args;
+	const resolved = resolveUserMessages(messages, args.entryIds, entryIdByRef);
 	if (resolved.length === 0) return messages;
 
 	// --- Replay FIRST: byte restoration from frozen persisted decision. ---
-	const existing = readParentContextDecision(sessionId, storageDir);
+	const existing = (args.decisions ??
+		getParentGoalInjectDecisions(db, sessionId))[0];
 	if (existing) {
 		if (existing.decision === "inject") {
 			const match = resolved.find(
@@ -252,9 +256,15 @@ export async function runParentContextInjectForPi(args: {
 		return messages;
 	}
 
-	// --- First-turn only gate: never retroactively rewrite earlier turns. ---
+	// --- First-turn only gate: never retroactively rewrite earlier turns or
+	// re-inject after compaction pruned the original first-turn decision. ---
 	const first = resolved[0];
-	if (resolved.length !== 1 || !first || first.index !== messages.length - 1) {
+	if (
+		resolved.length !== 1 ||
+		!first ||
+		first.index !== messages.length - 1 ||
+		messages.some((message) => message?.role === "assistant")
+	) {
 		return messages;
 	}
 
@@ -277,18 +287,21 @@ export async function runParentContextInjectForPi(args: {
 	}
 
 	if (!matchedParentId || !matchedGoal) {
-		commitParentContextDecision(
-			sessionId,
-			{
-				version: 1,
+		try {
+			appendParentGoalInjectDecision(db, sessionId, {
+				kind: "parent-goal",
 				messageId: first.messageId,
 				parentSessionId: candidates[0] ?? null,
 				decision: "no-inject",
 				reason: candidates.length === 0 ? "no-parent" : "empty",
 				readAt: now,
-			},
-			storageDir,
-		);
+			});
+		} catch (error) {
+			sessionLog(
+				sessionId,
+				`parent-context-inject: WARN no-inject persistence failed for ${first.messageId} (${error instanceof Error ? error.message : String(error)}); retrying next pass`,
+			);
+		}
 		return messages;
 	}
 
@@ -307,18 +320,21 @@ export async function runParentContextInjectForPi(args: {
 		const wireTokens = estimateMessagesTokens(messages);
 		const payloadTokens = estimateTokens(payload);
 		if (wireTokens + payloadTokens > contextLimit) {
-			commitParentContextDecision(
-				sessionId,
-				{
-					version: 1,
+			try {
+				appendParentGoalInjectDecision(db, sessionId, {
+					kind: "parent-goal",
 					messageId: first.messageId,
 					parentSessionId: matchedParentId,
 					decision: "no-inject",
 					reason: "capacity-exceeded",
 					readAt: now,
-				},
-				storageDir,
-			);
+				});
+			} catch (error) {
+				sessionLog(
+					sessionId,
+					`parent-context-inject: WARN capacity no-inject persistence failed for ${first.messageId} (${error instanceof Error ? error.message : String(error)})`,
+				);
+			}
 			sessionLog(
 				sessionId,
 				`parent-context-inject: payload does not fit the model context window (wire ~${wireTokens} + payload ~${payloadTokens} > ${contextLimit}); skipping`,
@@ -327,8 +343,8 @@ export async function runParentContextInjectForPi(args: {
 		}
 	}
 
-	const decision: ParentContextDecision = {
-		version: 1,
+	const decision: ParentGoalInjectDecision = {
+		kind: "parent-goal",
 		messageId: first.messageId,
 		parentSessionId: matchedParentId,
 		decision: "inject",
@@ -345,12 +361,22 @@ export async function runParentContextInjectForPi(args: {
 		return messages;
 	}
 
-	const outcome = commitParentContextDecision(sessionId, decision, storageDir);
+	let outcome: AppendParentGoalInjectOutcome;
+	try {
+		outcome = appendParentGoalInjectDecision(db, sessionId, decision);
+	} catch (error) {
+		stripPayloadSuffix(first.message, payload);
+		sessionLog(
+			sessionId,
+			`parent-context-inject: WARN decision persistence failed for ${first.messageId} (${error instanceof Error ? error.message : String(error)}); rolled back wire append`,
+		);
+		return messages;
+	}
 	if (!outcome.ok) {
 		stripPayloadSuffix(first.message, payload);
 		sessionLog(
 			sessionId,
-			`parent-context-inject: WARN decision persistence failed for ${first.messageId}; rolled back wire append`,
+			`parent-context-inject: decision CAS failed for ${first.messageId}; rolled back wire append`,
 		);
 		return messages;
 	}

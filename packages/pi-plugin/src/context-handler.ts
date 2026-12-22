@@ -125,7 +125,10 @@ import {
 	getOverflowState,
 	getPersistedTodoSyntheticAnchor,
 	isProviderOverflowFailClosedProven,
+	isValidParentGoalInjectDecision,
+	isValidSubagentInjectDecision,
 	type NoteNudgeAnchor,
+	type ParentGoalInjectDecision,
 	type PendingPiCompactionMarker,
 	pruneNoteNudgeAnchors,
 	pruneSubagentInjectDecisions,
@@ -7453,9 +7456,11 @@ export function registerPiContextHandler(
 							: undefined;
 					outputMessages = await runParentContextInjectForPi({
 						sessionId,
+						db: options.db,
 						messages: outputMessages,
 						entryIds: strictEntryIds,
 						entryIdByRef: result.postCommitEntryIdByRef,
+						decisions: postTransformSnapshot?.parentGoalDecisions,
 						isSubagentMeta: sessionMeta.isSubagent === true,
 						sessionFile: readContextSessionFile(ctx),
 						headerParentSession,
@@ -14957,6 +14962,7 @@ interface PiPostTransformSnapshot {
 	noteAnchors: NoteNudgeAnchor[];
 	autoSearchDecisions: AutoSearchHintDecision[];
 	subagentInjectDecisions: SubagentInjectDecision[];
+	parentGoalDecisions: ParentGoalInjectDecision[];
 	noteTriggerPending: boolean;
 }
 
@@ -15010,40 +15016,6 @@ function isAutoSearchHintDecision(
 	);
 }
 
-const SUBAGENT_INJECT_NO_INJECT_REASONS = new Set<string>([
-	"invalid-marker",
-	"capacity-exceeded",
-]);
-
-function isSubagentInjectDecision(
-	value: unknown,
-): value is SubagentInjectDecision {
-	if (!value || typeof value !== "object") return false;
-	const row = value as Record<string, unknown>;
-	if (typeof row.messageId !== "string" || row.messageId.length === 0)
-		return false;
-	if (row.decision === "inject" || row.decision === "unavailable") {
-		return (
-			typeof row.text === "string" &&
-			row.text.length > 0 &&
-			Array.isArray(row.ids) &&
-			row.ids.every(
-				(id) =>
-					typeof id === "number" &&
-					Number.isSafeInteger(id) &&
-					(id as number) > 0,
-			) &&
-			typeof row.readAt === "number" &&
-			Number.isFinite(row.readAt)
-		);
-	}
-	return (
-		row.decision === "no-inject" &&
-		typeof row.reason === "string" &&
-		SUBAGENT_INJECT_NO_INJECT_REASONS.has(row.reason)
-	);
-}
-
 /** Keys of the sticky reminders a pass appends to user messages. */
 function piStickyInjectionKeys(snapshot: PiPostTransformSnapshot): Set<string> {
 	const keys = new Set<string>();
@@ -15086,7 +15058,11 @@ function loadPiPostTransformSnapshot(
 		),
 		subagentInjectDecisions: parseStoredArray(
 			row?.subagent_inject_decisions,
-			isSubagentInjectDecision,
+			isValidSubagentInjectDecision,
+		),
+		parentGoalDecisions: parseStoredArray(
+			row?.subagent_inject_decisions,
+			isValidParentGoalInjectDecision,
 		),
 		noteTriggerPending: row?.note_nudge_trigger_pending === 1,
 	};
