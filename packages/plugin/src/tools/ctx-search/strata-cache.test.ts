@@ -34,6 +34,7 @@ import {
 } from "./strata-ask";
 import {
     cacheLockDirectoryFor,
+    cardCachePathForSlot,
     composeSlotUser,
     consolidateCache,
     docsSectionOf,
@@ -51,6 +52,7 @@ import {
     __setLastRebuildRecordHookForTests,
     withCacheLock,
 } from "./strata-cache";
+import { INDEX_FOOTER, INDEX_HEADER, wrapIndexSection } from "./strata-preindex";
 import PROMPTS from "./strata-prompts.json";
 
 const HEADER = "【项目参考文档】";
@@ -370,6 +372,7 @@ type CacheFixture = {
     calls: string[];
     lockSeenDuringCalls: boolean[];
     failNextChecks: (count: number) => void;
+    failNextMaps: (count: number) => void;
     /** Answer the next count self-check with the given text instead of a bare count. */
     answerNextCheck: (reply: (count: number) => string) => void;
     /** Rewrite the fixture's user config in place (fresh reads on the next load). */
@@ -438,6 +441,7 @@ async function withCacheFixture(
     process.env.XDG_CONFIG_HOME = configHome;
     process.env.XDG_DATA_HOME = dataHome;
     let failingChecks = 0;
+    let failingMaps = 0;
     let nextCheckReply: ((count: number) => string) | null = null;
     let restoreFailures: { status: number; remaining: number; foreign: boolean } | null = null;
     let saveFailures: { kind: SaveFailureKind; remaining: number } | null = null;
@@ -472,6 +476,34 @@ async function withCacheFixture(
             };
             chatBodies.push(body);
             const session = body.strata_session;
+            if (
+                !session &&
+                body.messages.length === 1 &&
+                body.messages[0]?.role === "user" &&
+                body.messages[0].content.includes("结构化索引卡片")
+            ) {
+                if (failingMaps > 0) {
+                    failingMaps--;
+                    return new Response("map failed", { status: 503 });
+                }
+                const sectionBody = body.messages[0].content.split("记忆条目：\n")[1] ?? "";
+                const lines = sectionBody
+                    .split("\n")
+                    .map((line) => /^#(\d+)\s+\[/.exec(line.trim()))
+                    .filter((match): match is RegExpExecArray => match !== null)
+                    .map((match) =>
+                        JSON.stringify({
+                            id: Number(match[1]),
+                            topics: ["mock_mod"],
+                            redline: false,
+                            status: "active",
+                            brief: `卡片${match[1]}`,
+                        }),
+                    );
+                return Response.json({
+                    choices: [{ message: { content: lines.join("\n") } }],
+                });
+            }
             // A restore rides either the bare probe or the composite write.
             if (session?.restore && restoreFailures && restoreFailures.remaining > 0) {
                 restoreFailures.remaining--;
@@ -628,6 +660,9 @@ async function withCacheFixture(
             lockSeenDuringCalls,
             failNextChecks: (count) => {
                 failingChecks = count;
+            },
+            failNextMaps: (count) => {
+                failingMaps = count;
             },
             answerNextCheck: (reply) => {
                 nextCheckReply = reply;
@@ -3251,4 +3286,221 @@ describe("cache target configuration gate", () => {
             expect(resolveContext(directory, { cache: false })).toBeNull();
         });
     }, 20_000);
+});
+
+describe("pre-index integration", () => {
+    it("round-trips docsSectionOf when indexSection follows docs with embedded fake footers", () => {
+        withDocs((directory) => {
+            const text = `original\n\n${FOOTER}\n\n${INDEX_HEADER}\nstill original\n\n${FOOTER}\ntail`;
+            writeContextDoc(directory, text);
+            const docs = renderDocsSection(directory, 4000)!;
+            const index = wrapIndexSection("【硬性约束与红线】\n#1 mock");
+            const blocks = "#1 [OPS_RULES] 〔2026-10-30T00:00:00.000Z〕：\nmemory";
+            const user = composeSlotUser(
+                PROMPTS.intro,
+                blocks,
+                docs.section,
+                PROMPTS.ackRequest,
+                WATERMARK,
+                index,
+            );
+            expect(user.indexOf(docs.section)).toBeLessThan(user.indexOf(index));
+            expect(user.indexOf(index)).toBeLessThan(user.indexOf(PROMPTS.ackRequest));
+            expect(docsSectionOf(user)).toBe(docs.section);
+        });
+    });
+
+    it("keeps card cache paths isolated per slot in the same directory", () => {
+        const pathA = cardCachePathForSlot("/tmp/slots/prefix.json", SLOT_FILE);
+        const pathB = cardCachePathForSlot("/tmp/slots/prefix.json", PEER_SLOT_FILE);
+        expect(pathA).not.toBe(pathB);
+        expect(dirname(pathA)).toBe(dirname(pathB));
+    });
+
+    it("builds card cache on cold rebuild, skips Map on warm hit, and re-restores KV slot after delta Map", async () => {
+        await withCacheFixture(async ({ directory, prefixPath, project, db, calls, chatBodies }) => {
+            const inserted = Array.from({ length: 22 }, (_, i) =>
+                insertMemory(db, {
+                    projectPath: project,
+                    category: "OPS_RULES",
+                    content: `测试记忆内容编号 ${i + 1}`,
+                }),
+            );
+            const cardCachePath = cardCachePathForSlot(prefixPath, SLOT_FILE);
+
+            // 1. Cold rebuild: 2 Map batches (20 + 2) -> save -> selfCheck
+            const cold = await rebuildCache(directory, "test");
+            expect(cold.action).toBe("rebuilt");
+            expect(existsSync(cardCachePath)).toBe(true);
+            const mapBodies = chatBodies.filter(
+                (body) =>
+                    !body.strata_session &&
+                    Array.isArray(body.messages) &&
+                    (body.messages[0] as TestMessage).content.includes("结构化索引卡片"),
+            );
+            expect(mapBodies).toHaveLength(2);
+            for (const body of mapBodies) {
+                expect(body.chat_template_kwargs).toEqual({ enable_thinking: false });
+                expect(body.temperature).toBe(0.2);
+                expect(body.presence_penalty).toBe(0.0);
+            }
+            const coldUser = prefixUser(prefixPath);
+            expect(coldUser).toContain(INDEX_HEADER);
+            expect(coldUser).toContain(INDEX_FOOTER);
+            expect(coldUser.indexOf(INDEX_FOOTER)).toBeLessThan(
+                coldUser.indexOf(PROMPTS.ackRequest),
+            );
+
+            // 2. Warm maintainCache with 0 changes: 0 Map calls, probe restore once, save without redundant restore
+            calls.length = 0;
+            chatBodies.length = 0;
+            ageMaintenance(maintenanceStatePathFor(prefixPath));
+            const warm = await maintainCache(directory);
+            expect(warm.detail).toBe("daily-compaction");
+            expect(calls).toEqual(["restore", "chat", "chat"]);
+            expect(chatSessions(chatBodies)).toEqual([
+                { save: SLOT_FILE },
+                { restore: SLOT_FILE, splice: true },
+            ]);
+
+            // 3. Delta maintainCache with 1 modified memory: 1 Map call -> save MUST restore slot 0 for KV reuse
+            const updatedContent = "测试记忆内容编号 1（已变更）";
+            updateMemoryContent(
+                db,
+                inserted[0]!.id,
+                updatedContent,
+                computeNormalizedHash(updatedContent),
+            );
+            calls.length = 0;
+            chatBodies.length = 0;
+            ageMaintenance(maintenanceStatePathFor(prefixPath));
+            const delta = await maintainCache(directory);
+            expect(delta.detail).toBe("daily-compaction");
+            expect(calls).toEqual(["restore", "chat", "chat", "chat"]);
+            expect(chatSessions(chatBodies)).toEqual([
+                undefined,
+                { restore: SLOT_FILE, save: SLOT_FILE },
+                { restore: SLOT_FILE, splice: true },
+            ]);
+        }, false);
+    }, 30_000);
+
+    it("retries index-only self-check once, falls back without index on double failure, and aborts on triple failure", async () => {
+        await withCacheFixture(
+            async ({ directory, prefixPath, project, db, failNextChecks, countQuestions }) => {
+                for (let i = 0; i < 22; i++) {
+                    insertMemory(db, {
+                        projectPath: project,
+                        category: "OPS_RULES",
+                        content: `自检重试记忆 ${i + 1}`,
+                    });
+                }
+
+                // Single failure: retry succeeds WITH index preserved
+                failNextChecks(1);
+                expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+                expect(countQuestions).toHaveLength(2);
+                expect(prefixUser(prefixPath)).toContain(INDEX_HEADER);
+
+                // Double failure: falls back to rebuild without index and publishes cleanly
+                countQuestions.length = 0;
+                failNextChecks(2);
+                expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+                expect(countQuestions).toHaveLength(3);
+                expect(prefixUser(prefixPath)).not.toContain(INDEX_HEADER);
+                expect(prefixUser(prefixPath)).toContain(PROMPTS.ackRequest);
+            },
+            false,
+        );
+
+        await withCacheFixture(
+            async ({ directory, prefixPath, project, db, failNextChecks, countQuestions }) => {
+                for (let i = 0; i < 22; i++) {
+                    insertMemory(db, {
+                        projectPath: project,
+                        category: "OPS_RULES",
+                        content: `三连失败记忆 ${i + 1}`,
+                    });
+                }
+                failNextChecks(3);
+                expect((await rebuildCache(directory, "test")).action).toBe("error");
+                expect(countQuestions).toHaveLength(3);
+                expect(existsSync(prefixPath)).toBe(false);
+            },
+            false,
+        );
+    }, 30_000);
+
+    it("supports pure-addition append and mixed-change delta rebuild on indexed prefix and tolerates Map batch failures", async () => {
+        await withCacheFixture(
+            async ({ directory, prefixPath, pendingPath, project, db, chatBodies, failNextMaps }) => {
+                const inserted = Array.from({ length: 22 }, (_, i) =>
+                    insertMemory(db, {
+                        projectPath: project,
+                        category: "OPS_RULES",
+                        content: `整合记忆 ${i + 1}`,
+                    }),
+                );
+                // First Map batch fails with 503; retry recovers or degrades without aborting rebuild
+                failNextMaps(1);
+                expect((await rebuildCache(directory, "test")).action).toBe("rebuilt");
+                expect(prefixUser(prefixPath)).toContain(INDEX_HEADER);
+
+                // Large pure-addition batch appends cleanly onto indexed prefix
+                const added = insertMemory(db, {
+                    projectPath: project,
+                    category: "OPS_RULES",
+                    content: largeMemoryContent("indexed-append"),
+                });
+                writeChange(pendingPath, { op: "add", id: added.id });
+                const appended = await consolidateCache(directory);
+                expect(appended.action).toBe("appended");
+                const allUserText = (JSON.parse(readFileSync(prefixPath, "utf8")) as TestMessage[])
+                    .filter((m) => m.role === "user")
+                    .map((m) => m.content)
+                    .join("\n\n");
+                expect(allUserText).toContain(CHANGE_LOG);
+                expect(allUserText).toContain(`#${added.id} [OPS_RULES]`);
+                expect(allUserText).toContain("本库共 23 条，截至 #23");
+
+                // Mixed change triggers rebuild with delta Map and { restore, save }
+                const revised = "整合记忆 1（混合变更）";
+                updateMemoryContent(
+                    db,
+                    inserted[0]!.id,
+                    revised,
+                    computeNormalizedHash(revised),
+                );
+                const mixedAdded = insertMemory(db, {
+                    projectPath: project,
+                    category: "OPS_RULES",
+                    content: `${largeMemoryContent()} indexed-mixed-unique`,
+                });
+                writeFileSync(
+                    pendingPath,
+                    [
+                        JSON.stringify({
+                            op: "update",
+                            id: inserted[0]!.id,
+                            ts: "2026-10-30T00:00:00.000Z",
+                        }),
+                        JSON.stringify({
+                            op: "add",
+                            id: mixedAdded.id,
+                            ts: "2026-10-30T00:00:00.000Z",
+                        }),
+                    ].join("\n") + "\n",
+                );
+                chatBodies.length = 0;
+                const mixed = await consolidateCache(directory);
+                expect(mixed.action).toBe("rebuilt");
+                expect(chatSessions(chatBodies)).toEqual([
+                    undefined,
+                    { restore: SLOT_FILE, save: SLOT_FILE },
+                    { restore: SLOT_FILE, splice: true },
+                ]);
+            },
+            false,
+        );
+    }, 30_000);
 });

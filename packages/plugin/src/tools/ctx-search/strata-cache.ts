@@ -43,6 +43,12 @@ import {
     strataAskConnectionForProject,
     strataNoThinking,
 } from "./strata-ask";
+import {
+    buildPreindexSection,
+    cardCachePathFor,
+    INDEX_HEADER,
+    indexSectionOf,
+} from "./strata-preindex";
 import PROMPTS from "./strata-prompts.json";
 
 export interface CacheWatermark {
@@ -107,7 +113,7 @@ const DOCS_NOTICE = "本节为本项目参考文档，属记忆库之组成部�
 const DOCS_FOOTER = "【参考文档终】";
 const DOCS_EMPTY_BUDGET_NOTE = "（未载：预算已用尽）";
 const COUNT_QUESTION =
-    "记忆库正文条目及变更流水中现行有效之条目（含新增、不含已作废者）共多少条？参考文档一节不计入。只回复阿拉伯数字，不要其他文字。";
+    "记忆库正文条目及变更流水中现行有效之条目（含新增、不含已作废者）共多少条？参考文档一节不计入，记忆索引不计入。只回复阿拉伯数字，不要其他文字。";
 // A status ledger above this size is committed to the slot by the next
 // consolidation pass; a smaller one keeps accumulating. Deliberately a constant:
 // it sizes an internal write, while the query-side material budget is a separate
@@ -350,9 +356,14 @@ export function docsSectionOf(userContent: string): string | null {
     const recognizedStart = userContent.indexOf(`${DOCS_HEADER}\n${DOCS_NOTICE}`);
     const start = recognizedStart >= 0 ? recognizedStart : userContent.indexOf(DOCS_HEADER);
     if (start < 0) return null;
-    // A reference file may itself mention the footer. Prefer the footer attached
-    // to the real acknowledgement; a standalone section has no acknowledgement.
-    const anchoredFooter = userContent.indexOf(`\n\n${DOCS_FOOTER}\n\n${ACK_REQUEST}`);
+    // A reference file may itself mention the footer. Prefer the last footer
+    // attached to the real index section or acknowledgement; a standalone section has neither.
+    const anchoredIndex = userContent.lastIndexOf(`\n\n${DOCS_FOOTER}\n\n${INDEX_HEADER}`);
+    const anchoredAck = userContent.lastIndexOf(`\n\n${DOCS_FOOTER}\n\n${ACK_REQUEST}`);
+    const anchoredFooter = Math.max(
+        anchoredIndex >= start ? anchoredIndex : -1,
+        anchoredAck >= start ? anchoredAck : -1,
+    );
     const end = anchoredFooter >= start ? anchoredFooter + 2 : userContent.lastIndexOf(DOCS_FOOTER);
     if (end < start + DOCS_HEADER.length) return null;
     return userContent.slice(start, end + DOCS_FOOTER.length);
@@ -364,8 +375,11 @@ export function composeSlotUser(
     docsSection: string | null,
     ackRequest: string,
     watermark: string,
+    indexSection: string | null = null,
 ): string {
-    return [intro, blocks, docsSection, ackRequest, watermark].filter(Boolean).join("\n\n");
+    return [intro, blocks, docsSection, indexSection, ackRequest, watermark]
+        .filter(Boolean)
+        .join("\n\n");
 }
 
 function failure(error: unknown): CacheActionResult {
@@ -385,6 +399,11 @@ function slotKeyOf(slotFile: string): string {
     if (safe === name && safe.length > 0 && safe !== "." && safe !== "..") return safe;
     const digest = createHash("sha256").update(name).digest("hex").slice(0, 8);
     return `${safe.replace(/^\.+/, "") || "slot"}-${digest}`;
+}
+
+/** Per-slot incremental Map card cache path beside its prefix file. */
+export function cardCachePathForSlot(prefixPath: string, slotFile: string): string {
+    return cardCachePathFor(prefixPath, slotKeyOf(slotFile));
 }
 
 /**
@@ -1114,11 +1133,16 @@ function renderChanges(
     const section = docsSectionOf(previousContent);
     const docs = section?.startsWith(`${DOCS_HEADER}\n${DOCS_NOTICE}`) ? section : null;
     const docsStart = docs ? previousContent.indexOf(docs) : -1;
-    // Keep later change-log entries in the ledger while excluding document text.
-    const ledger =
+    // Keep later change-log entries in the ledger while excluding document and index text.
+    let ledger =
         docs && docsStart >= 0
             ? previousContent.slice(0, docsStart) + previousContent.slice(docsStart + docs.length)
             : previousContent;
+    const indexSection = indexSectionOf(ledger, ACK_REQUEST);
+    const indexStart = indexSection ? ledger.indexOf(indexSection) : -1;
+    if (indexSection && indexStart >= 0) {
+        ledger = ledger.slice(0, indexStart) + ledger.slice(indexStart + indexSection.length);
+    }
     for (const match of ledger.matchAll(entries)) {
         if (match[1]) visibleIds.add(Number(match[1]));
         else visibleIds.delete(Number(match[2]));
@@ -1214,6 +1238,21 @@ async function chat(
         ...strataNoThinking(),
     });
     return { content: chatContentOf(result), session: sessionBlockOf(result) };
+}
+
+async function mapChat(context: CacheContext, prompt: string): Promise<string> {
+    const result = await post(context, "/v1/chat/completions", {
+        model: context.connection.model,
+        messages: [{ role: "user", content: prompt }],
+        max_tokens: Math.max(context.connection.maxTokens, 2048),
+        stream: false,
+        temperature: 0.2,
+        top_p: 0.8,
+        top_k: 20,
+        presence_penalty: 0.0,
+        ...strataNoThinking(),
+    });
+    return chatContentOf(result);
 }
 
 function hasSaveConfirmation(session: StrataSessionReply | null): boolean {
@@ -1427,32 +1466,59 @@ async function rebuildLocked(
         context.projectRoot,
         context.connection.contextDocsBudgetTokens,
     );
+    mkdirSync(dirname(context.connection.prefixPath), { recursive: true, mode: 0o700 });
+    const preindex = await buildPreindexSection({
+        memories: snapshot.memories,
+        cachePath: cardCachePathForSlot(context.connection.prefixPath, context.connection.slotFile),
+        completeMap: (prompt) => mapChat(context, prompt),
+        atomicWrite,
+    });
     const user = composeSlotUser(
         INTRO,
         blocks,
         docs?.section ?? null,
         ACK_REQUEST,
         watermarkLine(watermark),
+        preindex.section,
     );
-    mkdirSync(dirname(context.connection.prefixPath), { recursive: true, mode: 0o700 });
-    // Reuse the saved prefix inside the same request: the system message is
-    // unchanged, so the rebuilt chat only pays for the new user turn. Without a
-    // published prefix there is nothing to restore, so the first build skips it.
-    const prefix = await generateAndSave(
+    // Reuse the saved prefix inside the same request: the system message and
+    // memory blocks are unchanged, so the rebuilt chat pays only for the tail.
+    // When Map calls ran (they overwrite slot 0 on Strata), restore even if
+    // maintainLocked already probed the slot earlier.
+    let prefix = await generateAndSave(
         context,
         system,
         user,
-        restoreFirst && existsSync(context.connection.prefixPath),
+        (restoreFirst || preindex.ranMapCalls) && existsSync(context.connection.prefixPath),
     );
     try {
         await selfCheck(context, watermark);
     } catch (error) {
-        if (!docs) throw error;
+        if (!docs && !preindex.section) throw error;
         log(
-            "strata-cache docs: count self-check failed; reference docs may interfere, retrying once",
+            "strata-cache: count self-check failed; docs or index section may interfere, retrying once",
             error,
         );
-        await selfCheck(context, watermark);
+        try {
+            await selfCheck(context, watermark);
+        } catch (retryError) {
+            if (!preindex.section) throw retryError;
+            log(
+                "strata-cache: count self-check failed twice with index section; falling back to rebuild without index",
+                retryError,
+            );
+            const fallbackUser = composeSlotUser(
+                INTRO,
+                blocks,
+                docs?.section ?? null,
+                ACK_REQUEST,
+                watermarkLine(watermark),
+                null,
+            );
+            // The failed self-check restored the indexed slot whose base prefix matches fallbackUser.
+            prefix = await generateAndSave(context, system, fallbackUser, false);
+            await selfCheck(context, watermark);
+        }
     }
     atomicWrite(context.connection.prefixPath, `${JSON.stringify(prefix, null, 2)}\n`);
     // Success metadata must persist BEFORE the marker clears: a published mirror
@@ -1598,7 +1664,12 @@ async function appendStatusLocked(
     const section = docsSectionOf(beforeWatermark);
     const docs = section?.startsWith(`${DOCS_HEADER}\n${DOCS_NOTICE}`) ? section : null;
     const docsEnd = docs ? beforeWatermark.indexOf(docs) + docs.length : 0;
-    const ackStart = beforeWatermark.indexOf(ACK_REQUEST, docsEnd);
+    const indexSection = indexSectionOf(beforeWatermark, ACK_REQUEST);
+    const indexEnd = indexSection
+        ? beforeWatermark.indexOf(indexSection, docsEnd) + indexSection.length
+        : docsEnd;
+    const ackSearchStart = Math.max(docsEnd, indexEnd);
+    const ackStart = beforeWatermark.indexOf(ACK_REQUEST, ackSearchStart);
     const hasChangeLog =
         beforeWatermark.indexOf(
             `\n\n${CHANGE_LOG}\n`,
