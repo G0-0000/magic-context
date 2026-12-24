@@ -9,7 +9,7 @@ import { __resetLocalEmbeddingPoolingForTests } from "./memory/local-embedding-p
 import { Database } from "../../shared/sqlite";
 import { createTestTempDir } from "../../shared/test-temp-dir";
 import { searchMessageHistoryOffThread } from "../../hooks/magic-context/auto-search-worker-client";
-import { ensureMessagesIndexed } from "./message-index";
+import { ensureMessagesIndexed, messageIndexUndoneKey } from "./message-index";
 import {
     createUnifiedSearchDiagnostics,
     formatSearchResults,
@@ -770,4 +770,109 @@ describe("project-wide worker parity", () => {
             cleanup();
         }
     }, 60_000);
+});
+
+describe("project-wide undo exclusion", () => {
+    test("omits undone rows above each session's durable boundary across search and diagnostics", async () => {
+        const db = createTestDb();
+        seedSession(db, "ses-a", [
+            { ordinal: 1, id: "a-kept", role: "user", text: "undoguard kept alpha" },
+            { ordinal: 2, id: "a-undone", role: "user", text: "undoguard gone alpha" },
+            { ordinal: 3, id: "a-undone-live", role: "user", text: "undoguard livegone alpha" },
+        ]);
+        seedSession(db, "ses-b", [
+            { ordinal: 1, id: "b-kept", role: "user", text: "undoguard kept beta" },
+            { ordinal: 2, id: "b-undone", role: "user", text: "undoguard gone beta" },
+        ]);
+        mapSessionToProject(db, "ses-a", PROJECT, "opencode");
+        mapSessionToProject(db, "ses-b", PROJECT, "opencode");
+        const setUndone = db.prepare(
+            "INSERT INTO schema_migrations_meta(key, value) VALUES (?, ?)",
+        );
+        setUndone.run(messageIndexUndoneKey("ses-a"), "1");
+        setUndone.run(messageIndexUndoneKey("ses-b"), "1");
+
+        // Plain no-probe project-wide search (plus diagnostics with cutoff=1).
+        const diagnostics = createUnifiedSearchDiagnostics();
+        const plain = await unifiedSearch(
+            db,
+            "ses-a",
+            PROJECT,
+            "undoguard",
+            searchOptions({ maxMessageOrdinal: 1, diagnostics }),
+        );
+        const plainIds = messageHitsOf(plain).map((hit) => hit.messageId).sort();
+        expect(plainIds).toEqual(["a-kept", "b-kept"]);
+        expect(diagnostics.suppressedLiveMessageMatches).toBe(0);
+
+        // Multi-probe project-wide search (exercises countProjectWideFtsMatchesBatch + countSuppressedLiveMatches).
+        const probeDiagnostics = createUnifiedSearchDiagnostics();
+        const probed = await unifiedSearch(
+            db,
+            "ses-a",
+            PROJECT,
+            "where did undoguard go?",
+            searchOptions({ maxMessageOrdinal: 1, diagnostics: probeDiagnostics }),
+        );
+        const probedIds = messageHitsOf(probed).map((hit) => hit.messageId).sort();
+        expect(probedIds).toEqual(["a-kept", "b-kept"]);
+        expect(probeDiagnostics.suppressedLiveMessageMatches).toBe(0);
+
+        // Verify a row that exists ONLY above the undo boundary returns nothing.
+        const gone = await unifiedSearch(
+            db,
+            "ses-a",
+            PROJECT,
+            "livegone",
+            searchOptions({ maxMessageOrdinal: 1 }),
+        );
+        expect(messageHitsOf(gone)).toEqual([]);
+    });
+
+    test("strict message evidence ignores undone rows when gating wiki fallback", async () => {
+        const db = createTestDb();
+        seedSession(db, "ses-a", [
+            { ordinal: 1, id: "a-kept", role: "user", text: "keptstrictneedle alpha" },
+            { ordinal: 2, id: "a-undone", role: "user", text: "onlyinundone strictneedle" },
+        ]);
+        seedSession(db, "ses-b", [
+            { ordinal: 1, id: "b-kept", role: "user", text: "unrelated beta" },
+        ]);
+        mapSessionToProject(db, "ses-a", PROJECT, "opencode");
+        mapSessionToProject(db, "ses-b", PROJECT, "opencode");
+        db.prepare("INSERT INTO schema_migrations_meta(key, value) VALUES (?, ?)").run(
+            messageIndexUndoneKey("ses-a"),
+            "1",
+        );
+
+        const wiki = {
+            enabled: true,
+            source_root: "/tmp/mc-nonexistent-wiki-undo-test",
+        };
+        const undoneDiag = createUnifiedSearchDiagnostics();
+        const undoneResults = await unifiedSearch(db, "ses-a", PROJECT, "strictneedle", {
+            ...searchOptions({
+                sources: ["message", "wiki"],
+                wikiFallback: true,
+                wiki,
+                diagnostics: undoneDiag,
+            }),
+        });
+        expect(messageHitsOf(undoneResults)).toEqual([]);
+        // Wiki fallback was NOT suppressed by the undone row, so it attempted the wiki lane.
+        expect(undoneDiag.wikiUnavailable).not.toBeNull();
+
+        const keptDiag = createUnifiedSearchDiagnostics();
+        const keptResults = await unifiedSearch(db, "ses-a", PROJECT, "keptstrictneedle", {
+            ...searchOptions({
+                sources: ["message", "wiki"],
+                wikiFallback: true,
+                wiki,
+                diagnostics: keptDiag,
+            }),
+        });
+        expect(messageHitsOf(keptResults).map((hit) => hit.messageId)).toEqual(["a-kept"]);
+        // Wiki fallback WAS suppressed by the kept row.
+        expect(keptDiag.wikiUnavailable).toBeNull();
+    });
 });

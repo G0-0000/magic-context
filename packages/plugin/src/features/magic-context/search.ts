@@ -1765,11 +1765,28 @@ function sessionSetPlaceholders(sessionCount: number): string {
     return Array.from({ length: sessionCount }, () => "?").join(", ");
 }
 
+type UndoneBoundaryEntry = readonly [sessionId: string, bound: number];
+
+/** Read durable undo boundaries for every candidate session in the current snapshot. */
+function loadSessionUndoneBoundaries(
+    db: Database,
+    sessionIds: readonly string[],
+): UndoneBoundaryEntry[] {
+    const entries: UndoneBoundaryEntry[] = [];
+    for (const id of sessionIds) {
+        const bound = getUndoneIndexBoundary(db, id);
+        if (bound !== null) entries.push([id, Math.floor(bound)]);
+    }
+    return entries;
+}
+
 interface ProjectWideQueryShape {
     cutoff: number | null;
     dateRange: InclusiveDateRange | null;
     /** Every candidate fully mapped → screen rowids through the sidecar. */
     sessionSetFirst: boolean;
+    /** Number of candidate sessions carrying a durable undo boundary. */
+    undoneCount: number;
 }
 
 function projectWideWhereClause(sessionCount: number, shape: ProjectWideQueryShape): string {
@@ -1792,6 +1809,11 @@ function projectWideWhereClause(sessionCount: number, shape: ProjectWideQuerySha
             "(message_history_fts.session_id <> ? OR CAST(message_history_fts.message_ordinal AS INTEGER) <= ?)",
         );
     }
+    for (let i = 0; i < shape.undoneCount; i++) {
+        predicates.push(
+            "(message_history_fts.session_id <> ? OR CAST(message_history_fts.message_ordinal AS INTEGER) <= ?)",
+        );
+    }
     return predicates.join("\n   AND ");
 }
 
@@ -1803,14 +1825,16 @@ function projectWideBindings(args: {
     currentSessionId: string;
     matchQuery: string;
     shape: ProjectWideQueryShape;
+    undoneEntries: readonly UndoneBoundaryEntry[];
     tail: unknown[];
 }): unknown[] {
-    const { sessionIds, currentSessionId, matchQuery, shape } = args;
+    const { sessionIds, currentSessionId, matchQuery, shape, undoneEntries } = args;
     const bindings: unknown[] = [];
     if (shape.sessionSetFirst) bindings.push(...sessionIds);
     bindings.push(...sessionIds, matchQuery);
     if (shape.dateRange !== null) bindings.push(shape.dateRange.from, shape.dateRange.to);
     if (shape.cutoff !== null) bindings.push(currentSessionId, shape.cutoff);
+    for (const [sid, bound] of undoneEntries) bindings.push(sid, bound);
     bindings.push(...args.tail);
     return bindings;
 }
@@ -1826,7 +1850,7 @@ function projectWideStatementKey(
 ): string {
     return `${prefix}:${sessionCount}:${shape.cutoff === null ? "all" : "cutoff"}:${
         shape.dateRange === null ? "all-dates" : "dated"
-    }:${shape.sessionSetFirst}`;
+    }:${shape.sessionSetFirst}:${shape.undoneCount}`;
 }
 
 function getProjectWideBatchedMessageSearchStatement(
@@ -1841,7 +1865,7 @@ function getProjectWideBatchedMessageSearchStatement(
         projectWideBatchedMessageSearchStatements.set(db, statements);
     }
     const key = projectWideStatementKey(`${queryCount}`, sessionCount, shape);
-    let statement = statements.get(key);
+    let statement = shape.undoneCount === 0 ? statements.get(key) : undefined;
     if (!statement) {
         const branches = Array.from(
             { length: queryCount },
@@ -1866,7 +1890,7 @@ function getProjectWideBatchedMessageSearchStatement(
         statement = db.prepare(
             `${branches.join("\nUNION ALL\n")}\nORDER BY queryIndex ASC, ftsRank ASC`,
         );
-        statements.set(key, statement);
+        if (shape.undoneCount === 0) statements.set(key, statement);
     }
     return statement;
 }
@@ -1882,9 +1906,15 @@ function runProjectWideMessageFtsQueriesBatch(
     cutoff: number | null,
     dateRange: InclusiveDateRange | null,
     sessionSetFirst: boolean,
+    undoneEntries: readonly UndoneBoundaryEntry[] = [],
 ): NormalizedMessageRow[][] {
     if (ftsQueries.length === 0 || sessionIds.length === 0) return [];
-    const shape: ProjectWideQueryShape = { cutoff, dateRange, sessionSetFirst };
+    const shape: ProjectWideQueryShape = {
+        cutoff,
+        dateRange,
+        sessionSetFirst,
+        undoneCount: undoneEntries.length,
+    };
     const bindings: unknown[] = [];
     for (const query of ftsQueries) {
         bindings.push(
@@ -1893,6 +1923,7 @@ function runProjectWideMessageFtsQueriesBatch(
                 currentSessionId,
                 matchQuery: contentOnlyMessageQuery(query),
                 shape,
+                undoneEntries,
                 tail: [fetchLimit],
             }),
         );
@@ -1924,6 +1955,7 @@ function getProjectWideBatchedFtsCountStatement(
     queryCount: number,
     cutoff: number | null,
     dateRange: InclusiveDateRange | null,
+    undoneCount: number,
 ): PreparedStatement {
     let statements = projectWideBatchedFtsCountStatements.get(db);
     if (!statements) {
@@ -1932,10 +1964,15 @@ function getProjectWideBatchedFtsCountStatement(
     }
     const key = `${queryCount}:${sessionCount}:${cutoff === null ? "all" : "cutoff"}:${
         dateRange === null ? "all-dates" : "dated"
-    }`;
-    let statement = statements.get(key);
+    }:${undoneCount}`;
+    let statement = undoneCount === 0 ? statements.get(key) : undefined;
     if (!statement) {
-        const shape: ProjectWideQueryShape = { cutoff, dateRange, sessionSetFirst: false };
+        const shape: ProjectWideQueryShape = {
+            cutoff,
+            dateRange,
+            sessionSetFirst: false,
+            undoneCount,
+        };
         statement = db.prepare(
             Array.from(
                 { length: queryCount },
@@ -1947,7 +1984,7 @@ function getProjectWideBatchedFtsCountStatement(
                   WHERE ${projectWideWhereClause(sessionCount, shape)}`,
             ).join("\nUNION ALL\n"),
         );
-        statements.set(key, statement);
+        if (undoneCount === 0) statements.set(key, statement);
     }
     return statement;
 }
@@ -1961,8 +1998,15 @@ function countProjectWideFtsMatchesBatch(
     ftsQueries: readonly string[],
     cutoff: number | null,
     dateRange: InclusiveDateRange | null,
+    undoneEntries: readonly UndoneBoundaryEntry[] = [],
 ): number[] {
     if (ftsQueries.length === 0) return [];
+    const shape: ProjectWideQueryShape = {
+        cutoff,
+        dateRange,
+        sessionSetFirst: false,
+        undoneCount: undoneEntries.length,
+    };
     const bindings: unknown[] = [];
     for (const query of ftsQueries) {
         bindings.push(
@@ -1970,7 +2014,8 @@ function countProjectWideFtsMatchesBatch(
                 sessionIds,
                 currentSessionId,
                 matchQuery: contentOnlyMessageQuery(query),
-                shape: { cutoff, dateRange, sessionSetFirst: false },
+                shape,
+                undoneEntries,
                 tail: [],
             }),
         );
@@ -1982,6 +2027,7 @@ function countProjectWideFtsMatchesBatch(
             ftsQueries.length,
             cutoff,
             dateRange,
+            undoneEntries.length,
         ).all(...bindings) as BatchedFtsCountRow[];
         const counts = Array.from({ length: ftsQueries.length }, () => 0);
         for (const row of rows) {
@@ -2024,6 +2070,7 @@ function countProjectWideSuppressedLiveMessages(args: {
     ftsQuery: string;
     cutoff: number;
     dateRange: InclusiveDateRange | null;
+    undoneAfter?: number | null;
 }): number {
     if (args.ftsQuery.length === 0) return 0;
     const dateJoin = args.dateRange === null ? "" : PROJECT_WIDE_MESSAGE_MAP_JOIN;
@@ -2035,7 +2082,7 @@ function countProjectWideSuppressedLiveMessages(args: {
                ${dateJoin}
               WHERE message_history_fts.session_id = ?
                 AND message_history_fts MATCH ?
-                AND CAST(message_history_fts.message_ordinal AS INTEGER) > ?${datePredicate}`,
+                AND CAST(message_history_fts.message_ordinal AS INTEGER) > ?${datePredicate}${notUndoneSql(args.undoneAfter ?? null)}`,
         )
         .get(
             args.currentSessionId,
@@ -2053,6 +2100,7 @@ function countSessionSuppressedLiveMessages(args: {
     cutoff: number;
     dateRange: InclusiveDateRange | null;
     sessionFirst: boolean;
+    undoneAfter?: number | null;
 }): number {
     if (args.ftsQuery.length === 0) return 0;
     const dateJoin =
@@ -2069,7 +2117,7 @@ function countSessionSuppressedLiveMessages(args: {
                ${dateJoin}
               WHERE ${args.sessionFirst ? MESSAGE_FTS_SESSION_FILTER_SQL : ""}message_history_fts.session_id = ?
                 AND message_history_fts MATCH ?
-                AND CAST(message_history_fts.message_ordinal AS INTEGER) > ?${datePredicate}`,
+                AND CAST(message_history_fts.message_ordinal AS INTEGER) > ?${datePredicate}${notUndoneSql(args.undoneAfter ?? null)}`,
         )
         .get(
             ...(args.sessionFirst ? [args.sessionId, args.sessionId] : [args.sessionId]),
@@ -2093,6 +2141,7 @@ function countSuppressedLiveMatches(args: {
     dateRange: InclusiveDateRange | null;
     /** Single-session shape only; the project-wide count ignores it. */
     sessionFirst?: boolean;
+    undoneAfter?: number | null;
 }): number {
     if (args.projectSessionIds !== null) {
         return countProjectWideSuppressedLiveMessages({
@@ -2101,6 +2150,7 @@ function countSuppressedLiveMatches(args: {
             ftsQuery: args.ftsQuery,
             cutoff: args.cutoff,
             dateRange: args.dateRange,
+            undoneAfter: args.undoneAfter,
         });
     }
     return countSessionSuppressedLiveMessages({
@@ -2110,6 +2160,7 @@ function countSuppressedLiveMatches(args: {
         cutoff: args.cutoff,
         dateRange: args.dateRange,
         sessionFirst: args.sessionFirst === true,
+        undoneAfter: args.undoneAfter,
     });
 }
 
@@ -2126,6 +2177,8 @@ interface StrictEvidenceShape {
     migratedCount: number;
     currentQueryCount: number;
     dated: boolean;
+    /** Candidate sessions carrying a durable undo boundary. */
+    undoneCount: number;
 }
 
 function getStrictEvidenceStatement(db: Database, shape: StrictEvidenceShape): PreparedStatement {
@@ -2136,8 +2189,8 @@ function getStrictEvidenceStatement(db: Database, shape: StrictEvidenceShape): P
     }
     const key = `${shape.sessionCount}:${shape.sessionSetFirst}:${shape.migratedCount}:${
         shape.currentQueryCount
-    }:${shape.dated}`;
-    let statement = statements.get(key);
+    }:${shape.dated}:${shape.undoneCount}`;
+    let statement = shape.undoneCount === 0 ? statements.get(key) : undefined;
     if (!statement) {
         const placeholders = sessionSetPlaceholders(shape.sessionCount);
         const predicates: string[] = [];
@@ -2173,12 +2226,17 @@ function getStrictEvidenceStatement(db: Database, shape: StrictEvidenceShape): P
             );
         }
         if (shape.dated) predicates.push("map.message_time_ms BETWEEN ? AND ?");
+        for (let i = 0; i < shape.undoneCount; i++) {
+            predicates.push(
+                "(message_history_fts.session_id <> ? OR CAST(message_history_fts.message_ordinal AS INTEGER) <= ?)",
+            );
+        }
         statement = db.prepare(
             `SELECT 1 AS hit FROM message_history_fts ${PROJECT_WIDE_MESSAGE_MAP_JOIN}
               WHERE ${predicates.join("\n   AND ")}
               LIMIT 1`,
         );
-        statements.set(key, statement);
+        if (shape.undoneCount === 0) statements.set(key, statement);
     }
     return statement;
 }
@@ -2188,7 +2246,7 @@ function getStrictEvidenceStatement(db: Database, shape: StrictEvidenceShape): P
  * per full sanitized query and per literal probe, returning at the first hit. A
  * raw lexical row is found directly — behind the lane's result limit, behind
  * pre-migration rows of another session, or above the compartment cutoff it
- * still counts, while the relaxed OR and semantic-only history never do.
+ * still counts, while the relaxed OR, undone rows, and semantic-only history never do.
  */
 function hasStrictMessageEvidence(args: {
     db: Database;
@@ -2207,6 +2265,7 @@ function hasStrictMessageEvidence(args: {
             movedAtMs: args.mappingUpdatedAtMs.get(sessionId) ?? 0,
         }))
         .filter((entry) => entry.movedAtMs > 0);
+    const undoneEntries = loadSessionUndoneBoundaries(args.db, args.sessionIds);
     return withMessageFtsSessionSetFilter(args.db, args.sessionIds, (sessionSetFirst) => {
         for (const ftsQuery of ftsQueries) {
             const shape: StrictEvidenceShape = {
@@ -2215,6 +2274,7 @@ function hasStrictMessageEvidence(args: {
                 migratedCount: migrated.length,
                 currentQueryCount: args.currentQueryMessageIds.length,
                 dated: args.dateRange !== null,
+                undoneCount: undoneEntries.length,
             };
             const bindings: unknown[] = [];
             if (sessionSetFirst) bindings.push(...args.sessionIds);
@@ -2226,6 +2286,7 @@ function hasStrictMessageEvidence(args: {
             if (args.dateRange !== null) {
                 bindings.push(args.dateRange.from, args.dateRange.to);
             }
+            for (const [sid, bound] of undoneEntries) bindings.push(sid, bound);
             // An empty result is `null` on bun:sqlite and `undefined` on
             // node:sqlite — read the row's own column, never its absence.
             const row = getStrictEvidenceStatement(args.db, shape).get(...bindings) as
@@ -2342,6 +2403,8 @@ function searchMessagesInSnapshot(
         args.projectSessionIds !== undefined && args.projectSessionIds.length > 0
             ? args.projectSessionIds
             : null;
+    const projectUndoneEntries =
+        projectSessionIds !== null ? loadSessionUndoneBoundaries(args.db, projectSessionIds) : [];
 
     // One query runner pair for both lane shapes: the project-wide lane issues
     // exactly one MATCH per query over the whole session set (never one query
@@ -2360,6 +2423,7 @@ function searchMessagesInSnapshot(
                     cutoff,
                     args.dateRange,
                     sessionFirst,
+                    projectUndoneEntries,
                 )[0] ?? [])
               : runMessageFtsQuery(
                     args.db,
@@ -2389,6 +2453,7 @@ function searchMessagesInSnapshot(
                     queryCutoff,
                     args.dateRange,
                     sessionFirst,
+                    projectUndoneEntries,
                 )[0] ?? [];
             return {
                 rows,
@@ -2398,6 +2463,7 @@ function searchMessagesInSnapshot(
                     ftsQuery,
                     cutoff: queryCutoff,
                     dateRange: args.dateRange,
+                    undoneAfter,
                 }),
             };
         }
@@ -2488,6 +2554,7 @@ function searchMessagesInSnapshot(
                   sanitizedProbes.map((entry) => entry.query),
                   cutoff,
                   args.dateRange,
+                  projectUndoneEntries,
               )
             : countSessionFtsMatchesBatch(
                   args.db,
@@ -2518,6 +2585,7 @@ function searchMessagesInSnapshot(
                     cutoff,
                     dateRange: args.dateRange,
                     sessionFirst,
+                    undoneAfter,
                 }),
             );
         }
@@ -2538,6 +2606,7 @@ function searchMessagesInSnapshot(
                   cutoff,
                   args.dateRange,
                   sessionFirst,
+                  projectUndoneEntries,
               )
             : runMessageFtsQueriesBatch(
                   args.db,
