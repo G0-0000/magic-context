@@ -44,7 +44,7 @@ import { leaseKeyFor } from "../../features/magic-context/dreamer/task-registry"
 import { openCurrentDatabase } from "../../features/magic-context/storage-db";
 import { getMagicContextStorageDir } from "../../shared/data-path";
 import { log } from "../../shared/logger";
-import { detectConfigFile, readJsoncFile } from "../../shared/jsonc-parser";
+import { locateConfigFile, readJsoncOrNull } from "../../shared/jsonc-parser";
 import type { Database } from "../../shared/sqlite";
 import {
     type CacheContext,
@@ -264,9 +264,9 @@ interface DeclaredStrataTarget {
  * reports the failure instead of masquerading as "no targets configured".
  */
 function declaredTargetsFromUserConfig(): DeclaredStrataTarget[] {
-    const detected = detectConfigFile(cortexKitUserConfigBasePath());
-    if (detected.format === "none") return [];
-    const parsed = readJsoncFile<StrataAskConfigSource>(detected.path);
+    const detected = locateConfigFile(cortexKitUserConfigBasePath());
+    if (!detected.exists) return [];
+    const parsed = readJsoncOrNull<StrataAskConfigSource>(detected.path);
     if (!parsed || typeof parsed !== "object") {
         throw new Error(`user config unreadable or invalid: ${detected.path}`);
     }
@@ -294,7 +294,7 @@ function declaredTargetsFromUserConfig(): DeclaredStrataTarget[] {
 
 function hasLocalProjectConfig(directory: string): boolean {
     try {
-        return detectConfigFile(cortexKitProjectConfigBasePath(directory)).format !== "none";
+        return locateConfigFile(cortexKitProjectConfigBasePath(directory)).exists;
     } catch {
         return false;
     }

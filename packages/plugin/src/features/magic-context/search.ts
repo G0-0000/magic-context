@@ -40,7 +40,6 @@ import {
     withMessageFtsSessionSetFilter,
 } from "./message-fts-session-filter";
 import { getIndexedMessageCorpusSize, getUndoneIndexBoundary } from "./message-index";
-import { normalizeStoredProjectPath } from "./memory/project-identity";
 import { getMessageIndexEpoch, isMessageIndexSearchable } from "./message-index-async";
 import { messageTextVisibleInRequestSql } from "./message-visibility";
 import { recordShadowMeasurement } from "./search-measurement";
