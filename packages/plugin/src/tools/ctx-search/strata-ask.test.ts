@@ -34,13 +34,16 @@ import { markSidecarStale, readSidecarStale, staleMarkerPathFor } from "./sideca
 import { STATUS_LEDGER_FIXTURES } from "./status-ledger-fixture";
 import {
     buildStrataStatusBlock,
+    DEFAULT_EVIDENCE_BUDGET_TOKENS,
     DEFAULT_STATUS_BUDGET_TOKENS,
     DEFAULT_TRANSIENT_BUDGET_TOKENS,
+    formatEvidenceExcerpts,
     isStrataAskEligible,
     readStrataStatusDocument,
     renderQueryMessage,
     resolveOpenCodeStrataAsk,
     STRATA_ASK_FOOTER,
+    STRATA_ASK_MAX_EVIDENCE_MEMORIES,
     STRATA_ASK_T4,
     type StrataAskConnection,
     strataAskConnectionForProject,
@@ -538,10 +541,10 @@ describe("tryStrataAsk", () => {
 
     it("locks the T4 template and sends it as the only turn of one composite splice request", async () => {
         const expectedTemplate =
-            '{status}问题：{q}\n\n仅依据记忆库作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据，无则[]；示例编号勿照抄。作废条目勿引，修正以新文为准。确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。';
+            '{status}问题：{q}\n\n仅依据记忆库作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据，按相关度降序，最多10条，无则[]；示例编号勿照抄。作废条目勿引，修正以新文为准。确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。';
         expect(STRATA_ASK_T4).toBe(expectedTemplate);
         expect(PROMPTS.t4Fused).toBe(
-            '{status}【期外材料】以下为经典检索所得非记忆来源之命中，乃补充依据，非记忆库正文：\n{materials}\n\n问题：{q}\n\n依据记忆库与期外材料作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据之记忆，无则[]；示例编号勿照抄，勿为期外材料编造记忆编号。作废条目勿引，修正以新文为准。两者皆确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。',
+            '{status}【期外材料】以下为经典检索所得非记忆来源之命中，乃补充依据，非记忆库正文：\n{materials}\n\n问题：{q}\n\n依据记忆库与期外材料作答，只输出单个 JSON 对象（根须为 {}，勿包 [] 数组，勿加围栏）：\n{"answer":"简短结论","memoryIds":[123,456]}\n结论勿列编号或记忆摘要，保留疑因、可能等限定。编号仅取实际依据之记忆，按相关度降序，最多10条，无则[]；示例编号勿照抄，勿为期外材料编造记忆编号。作废条目勿引，修正以新文为准。两者皆确实无相关信息时须严格答{"answer":"记忆库中无","memoryIds":[]}，勿附加解释。',
         );
         const seen: Array<{ path: string; body: unknown; auth: string | null }> = [];
         const server = serve(async (req) => {
@@ -919,7 +922,7 @@ describe("tryStrataAsk", () => {
                 }),
             ).toEqual({
                 status: "answered",
-                text: `答案：\n${answer}\n\n依据记忆：\n| 记忆编号 | 记忆缩略 |\n| --- | --- |\n| #1231 | ${memoryContent} |\n${STRATA_ASK_FOOTER}`,
+                text: `答案：\n${answer}\n\n依据记忆：\n| 记忆编号 | 原文节选 |\n| --- | --- |\n| #1231 | ${memoryContent} |\n${STRATA_ASK_FOOTER}`,
             });
             const summary = insertMemory(db, {
                 projectPath: "git:bound",
@@ -950,7 +953,7 @@ describe("tryStrataAsk", () => {
                 }),
             ).toEqual({
                 status: "answered",
-                text: `答案：\n${linkedAnswer}\n\n依据记忆：\n| 记忆编号 | 记忆缩略 |\n| --- | --- |\n| #${summary.id} | 概要：相关调研记录在 #999。 |\n${STRATA_ASK_FOOTER}`,
+                text: `答案：\n${linkedAnswer}\n\n依据记忆：\n| 记忆编号 | 原文节选 |\n| --- | --- |\n| #${summary.id} | 概要：相关调研记录在 #999。 |\n${STRATA_ASK_FOOTER}`,
             });
         } finally {
             closeQuietly(db);
@@ -1028,7 +1031,7 @@ describe("tryStrataAsk", () => {
             };
             expect(await tryStrataAskDetailed(args)).toEqual({
                 status: "answered",
-                text: `答案：\n综合答案\n\n依据记忆：\n| 记忆编号 | 记忆缩略 |\n| --- | --- |\n| #${long.id} | ${"😀".repeat(80)}… |\n| #${first.id} | 第一行 \\| 管道 第二行 |\n| #${permanent.id} | 永久记忆 |\n${STRATA_ASK_FOOTER}`,
+                text: `答案：\n综合答案\n\n依据记忆：\n| 记忆编号 | 原文节选 |\n| --- | --- |\n| #${long.id} | ${"😀".repeat(81)} |\n| #${first.id} | 第一行 \\| 管道 第二行 |\n| #${permanent.id} | 永久记忆 |\n${STRATA_ASK_FOOTER}`,
             });
             ids = [archived.id, foreign.id, expired.id, 999999999];
             expect(await tryStrataAskDetailed(args)).toEqual({
@@ -1047,6 +1050,86 @@ describe("tryStrataAsk", () => {
             } finally {
                 lookup.mockRestore();
             }
+        } finally {
+            closeQuietly(db);
+        }
+    });
+
+    it("truncates over-budget excerpts safely by token budget and water-fills short rows first", () => {
+        const longEmoji = "😀".repeat(1200);
+        const [single] = formatEvidenceExcerpts([longEmoji], DEFAULT_EVIDENCE_BUDGET_TOKENS);
+        expect(single).toBeDefined();
+        expect(single!.endsWith("…")).toBe(true);
+        expect(Buffer.from(single!, "utf8").toString("utf8")).toBe(single!);
+        expect(estimateTokens(single!)).toBeLessThanOrEqual(DEFAULT_EVIDENCE_BUDGET_TOKENS);
+
+        const shortA = "短记忆甲";
+        const shortB = "短记忆乙 | 含管道";
+        const longA = "甲".repeat(1500);
+        const longB = "乙".repeat(1500);
+        const excerpts = formatEvidenceExcerpts(
+            [longA, shortA, longB, shortB],
+            DEFAULT_EVIDENCE_BUDGET_TOKENS,
+        );
+        expect(excerpts[1]).toBe(shortA);
+        expect(excerpts[3]).toBe("短记忆乙 \\| 含管道");
+        expect(excerpts[0]!.endsWith("…")).toBe(true);
+        expect(excerpts[2]!.endsWith("…")).toBe(true);
+        const totalTokens = excerpts.reduce((sum, text) => sum + estimateTokens(text), 0);
+        expect(totalTokens).toBeLessThanOrEqual(DEFAULT_EVIDENCE_BUDGET_TOKENS);
+    });
+
+    it("caps verified evidence memories at 10 without letting invalid IDs steal slots", async () => {
+        const db = createStatusDb();
+        try {
+            const live = Array.from({ length: 11 }, (_, idx) =>
+                insertMemory(db, {
+                    projectPath: "git:bound",
+                    category: "RESEARCH",
+                    content: `有效记忆 ${idx + 1}`,
+                }),
+            );
+            const archived = insertMemory(db, {
+                projectPath: "git:bound",
+                category: "RESEARCH",
+                content: "已归档记忆",
+            });
+            updateMemoryStatus(db, archived.id, "archived");
+            const ids = [
+                live[0]!.id,
+                archived.id,
+                live[1]!.id,
+                999999999,
+                ...live.slice(2).map((m) => m.id),
+            ];
+            const fetchImpl: typeof fetch = async () =>
+                Response.json({
+                    choices: [
+                        {
+                            message: {
+                                content: JSON.stringify({
+                                    answer: "综合答案",
+                                    memoryIds: ids,
+                                }),
+                            },
+                        },
+                    ],
+                });
+            const outcome = await tryStrataAskDetailed({
+                query: "q",
+                config: connection("http://127.0.0.1:9"),
+                fetchImpl,
+                statusDocument: null,
+                db,
+            });
+            const expectedRows = live
+                .slice(0, STRATA_ASK_MAX_EVIDENCE_MEMORIES)
+                .map((m, idx) => `| #${m.id} | 有效记忆 ${idx + 1} |`)
+                .join("\n");
+            expect(outcome).toEqual({
+                status: "answered",
+                text: `答案：\n综合答案\n\n依据记忆：\n| 记忆编号 | 原文节选 |\n| --- | --- |\n${expectedRows}\n${STRATA_ASK_FOOTER}`,
+            });
         } finally {
             closeQuietly(db);
         }

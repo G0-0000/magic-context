@@ -1388,7 +1388,7 @@ describe("createCtxSearchTools", () => {
                 expect(baseline).not.toBe(fullBaseline);
                 spy.mockClear();
                 expect(await tools.ctx_search.execute(args, ctx)).toBe(
-                    `答案：\n融合答案\n\n依据记忆：\n| 记忆编号 | 记忆缩略 |\n| --- | --- |\n| #${evidence.id} | 真实记忆 \\| 内容 |\n${STRATA_ASK_FOOTER}（取非记忆原文时，sources 须排除 memory，例如 sources:['note']）`,
+                    `答案：\n融合答案\n\n依据记忆：\n| 记忆编号 | 原文节选 |\n| --- | --- |\n| #${evidence.id} | 真实记忆 \\| 内容 |\n${STRATA_ASK_FOOTER}（取非记忆原文时，sources 须排除 memory，例如 sources:['note']）`,
                 );
                 expect(spy).toHaveBeenCalledTimes(1);
                 expect(spy.mock.calls[0]?.[4]?.sources).toEqual(["message", "note"]);

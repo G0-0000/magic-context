@@ -83,6 +83,8 @@ export const DEFAULT_CONTEXT_DOCS_BUDGET_TOKENS = 4000;
  * the spliced turn, that one bounds the fusion route's classic materials.
  */
 export const DEFAULT_STATUS_BUDGET_TOKENS = 2000;
+export const STRATA_ASK_MAX_EVIDENCE_MEMORIES = 10;
+export const DEFAULT_EVIDENCE_BUDGET_TOKENS = 1000;
 
 export type StrataAskOutcome =
     | { status: "answered"; text: string }
@@ -885,6 +887,79 @@ function responsesReplyAsChat(json: unknown): unknown {
     return { choices: [{ message: { content: parts.join("") } }] };
 }
 
+function escapeTableCell(text: string): string {
+    return text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+}
+
+function truncateExcerptToTokens(normalized: string, maxTokens: number): string {
+    if (maxTokens <= 0) return "";
+    const full = escapeTableCell(normalized);
+    if (estimateTokens(full) <= maxTokens) return full;
+    const chars = Array.from(normalized);
+    let best = estimateTokens("…") <= maxTokens ? "…" : "";
+    let lo = 0;
+    let hi = chars.length - 1;
+    while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const candidate = `${escapeTableCell(chars.slice(0, mid).join("").trimEnd())}…`;
+        if (estimateTokens(candidate) <= maxTokens) {
+            best = candidate;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return best;
+}
+
+/**
+ * Format evidence excerpts within a shared token budget using water-filling:
+ * shorter entries fit untruncated first and remaining budget is split across
+ * longer entries, giving remainder tokens to earlier (higher-relevance) rows.
+ */
+export function formatEvidenceExcerpts(
+    contents: readonly string[],
+    budgetTokens: number = DEFAULT_EVIDENCE_BUDGET_TOKENS,
+): string[] {
+    if (contents.length === 0) return [];
+    const items = contents.map((content, index) => {
+        const normalized = content.replace(/\s+/gu, " ").trim();
+        const fullEscaped = escapeTableCell(normalized);
+        return {
+            index,
+            normalized,
+            fullEscaped,
+            fullTokens: estimateTokens(fullEscaped),
+        };
+    });
+    const sorted = [...items].sort((a, b) => a.fullTokens - b.fullTokens || a.index - b.index);
+    const allocated = new Array<number>(items.length).fill(0);
+    let remainingBudget = Math.max(0, Math.floor(budgetTokens));
+    for (let i = 0; i < sorted.length; i++) {
+        const entry = sorted[i]!;
+        const remainingCount = sorted.length - i;
+        const share = Math.floor(remainingBudget / remainingCount);
+        if (entry.fullTokens <= share) {
+            allocated[entry.index] = entry.fullTokens;
+            remainingBudget -= entry.fullTokens;
+        } else {
+            const remEntries = sorted.slice(i).sort((a, b) => a.index - b.index);
+            const base = Math.floor(remainingBudget / remEntries.length);
+            let extra = remainingBudget % remEntries.length;
+            for (const rem of remEntries) {
+                allocated[rem.index] = base + (extra > 0 ? 1 : 0);
+                if (extra > 0) extra--;
+            }
+            break;
+        }
+    }
+    return items.map((item) =>
+        item.fullTokens <= allocated[item.index]!
+            ? item.fullEscaped
+            : truncateExcerptToTokens(item.normalized, allocated[item.index]!),
+    );
+}
+
 /** `choices[0].message.content` only; `reasoning_content` never reaches the answer. */
 function outcomeOf(
     json: unknown,
@@ -942,17 +1017,17 @@ function outcomeOf(
     }
     const memories = statusMemories(config, ids, db, true);
     if (!memories) return fallback("invalid_reply");
-    const rows = ids.flatMap((id) => {
-        const memory = memories.get(id);
-        if (!memory) return [];
-        const chars = Array.from(memory.content.replace(/\s+/gu, " ").trim());
-        const excerpt = (chars.slice(0, 80).join("") + (chars.length > 80 ? "…" : ""))
-            .replace(/\\/g, "\\\\")
-            .replace(/\|/g, "\\|");
-        return [`| #${id} | ${excerpt} |`];
-    });
+    const verified = ids
+        .map((id) => memories.get(id))
+        .filter((memory): memory is StatusMemoryView => memory !== undefined)
+        .slice(0, STRATA_ASK_MAX_EVIDENCE_MEMORIES);
+    const excerpts = formatEvidenceExcerpts(
+        verified.map((memory) => memory.content),
+        DEFAULT_EVIDENCE_BUDGET_TOKENS,
+    );
+    const rows = verified.map((memory, index) => `| #${memory.id} | ${excerpts[index]!} |`);
     const evidence = rows.length
-        ? `| 记忆编号 | 记忆缩略 |\n| --- | --- |\n${rows.join("\n")}`
+        ? `| 记忆编号 | 原文节选 |\n| --- | --- |\n${rows.join("\n")}`
         : "无可核验的记忆依据";
     return {
         status: "answered",
