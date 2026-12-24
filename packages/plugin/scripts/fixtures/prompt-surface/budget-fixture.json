@@ -38,36 +38,36 @@
   "fullMeasurements": {
     "guidance": {
       "primary-full-reduce-memory-on": {
-        "chars": 6321,
-        "tokens": 1474
+        "chars": 6433,
+        "tokens": 1498
       },
       "primary-full-reduce-memory-off": {
-        "chars": 5984,
-        "tokens": 1394
+        "chars": 6096,
+        "tokens": 1418
       },
       "primary-full-no-reduce-memory-on": {
-        "chars": 4199,
-        "tokens": 976
+        "chars": 4311,
+        "tokens": 1000
       },
       "primary-full-no-reduce-memory-off": {
-        "chars": 3862,
-        "tokens": 896
+        "chars": 3974,
+        "tokens": 920
       },
       "primary-full-reduce-dreamer-off": {
-        "chars": 6173,
-        "tokens": 1444
+        "chars": 6285,
+        "tokens": 1468
       },
       "primary-full-reduce-temporal-off": {
-        "chars": 6159,
-        "tokens": 1430
+        "chars": 6271,
+        "tokens": 1454
       },
       "primary-full-reduce-caveman-on": {
-        "chars": 6936,
-        "tokens": 1600
+        "chars": 7048,
+        "tokens": 1624
       },
       "primary-full-reduce-language-on": {
-        "chars": 6521,
-        "tokens": 1520
+        "chars": 6633,
+        "tokens": 1544
       },
       "subagent-reduce": {
         "chars": 2452,
@@ -88,12 +88,12 @@
         "tokens": 376
       },
       "ctx_memory": {
-        "chars": 1446,
+        "chars": 1444,
         "tokens": 342
       },
       "ctx_search": {
-        "chars": 1401,
-        "tokens": 341
+        "chars": 2375,
+        "tokens": 597
       }
     },
     "serializedParameterSchemas": {
@@ -102,26 +102,26 @@
         "tokens": 38
       },
       "ctx_expand": {
-        "chars": 774,
-        "tokens": 187
+        "chars": 1029,
+        "tokens": 244
       },
       "ctx_note": {
         "chars": 1276,
         "tokens": 296
       },
       "ctx_memory": {
-        "chars": 891,
-        "tokens": 212
+        "chars": 902,
+        "tokens": 218
       },
       "ctx_search": {
-        "chars": 566,
-        "tokens": 134
+        "chars": 1158,
+        "tokens": 274
       },
-      "totalTokens": 867
+      "totalTokens": 1070
     },
-    "builtInProviderVisibleTotal": 4109
+    "builtInProviderVisibleTotal": 4592
   },
-  "mutableProseBaseline": 3242,
+  "mutableProseBaseline": 3522,
   "integerLightCeiling": 1917,
   "includedSurfaces": [
     "The primary built-in full guidance section for the exact feature variant above.",
