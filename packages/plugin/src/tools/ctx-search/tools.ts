@@ -84,7 +84,7 @@ const ctxSearchArgsShape = {
         .string()
         .optional()
         .describe(
-            'A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
+            'ALWAYS write a complete natural-language question in English (even in non-English conversations) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
         ),
     limit: tool.schema
         .number()

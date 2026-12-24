@@ -19013,13 +19013,13 @@ fn ctx_search_description() -> String {
     r#"Ask the archive a question — everything recorded in this project (memories, compacted conversation, git commits, primers, notes) plus the cross-project wiki.
 
 How to write `query` (required):
-Write ONE complete natural-language question (prefer English) that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.
+ALWAYS write ONE complete natural-language question in English — even when conversing in another language — that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.
 - Good: "How are retry_backoff_ms and max_retries configured for the upload client?"
   Bad:  "upload client retry backoff config"
 - Good: "Why did we choose SQLite over Postgres for local storage?"
   Bad:  "SQLite Postgres storage decision"
-- Good: "Where is the opencode source code path on this machine?"
-  Bad:  "opencode source code path"
+- Good: "Where is the invoice template stored in this project?"
+  Bad:  "invoice template path"
 - Exception: memory IDs alone (`#7234`, `12, 34`) resolve directly.
 
 How results work:
@@ -19132,7 +19132,7 @@ fn ctx_search_schema() -> Value {
             "query": {
                 "type": "string",
                 "maxLength": 1024,
-                "description": "A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly."
+                "description": "ALWAYS write a complete natural-language question in English (even in non-English conversations) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly."
             },
             "limit": {
                 "type": "integer",

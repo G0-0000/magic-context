@@ -30,7 +30,7 @@ const TOOL_LIGHT_DESCRIPTIONS: Option<&[(&str, &str)]> = Some(&[
     ),
     (
         "ctx_search",
-        r#"Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: "How are retry_backoff_ms and max_retries configured?"; Bad: "upload client retry backoff config"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: ["memory"]` answers from project memories only; exclude `"memory"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates."#,
+        r#"Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete English question (even in non-English chats) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: "How are retry_backoff_ms and max_retries configured?"; Bad: "upload client retry backoff config"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: ["memory"]` answers from project memories only; exclude `"memory"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates."#,
     ),
     (
         "ctx_expand",
@@ -83,7 +83,7 @@ fn schema_with_preset_descriptions(
             ("reason", "Why it is archived (optional)."),
         ],
         "ctx_search" => &[
-            ("query", "Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."),
+            ("query", "ALWAYS write a complete English question (even in non-English chats) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."),
             ("limit", "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers."),
             ("from", "Earliest date, YYYY-MM-DD (UTC, inclusive). Setting from/to runs raw ranked retrieval."),
             ("to", "Latest date, YYYY-MM-DD (UTC, inclusive; default open)."),

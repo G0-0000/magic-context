@@ -38,36 +38,36 @@
   "fullMeasurements": {
     "guidance": {
       "primary-full-reduce-memory-on": {
-        "chars": 6433,
-        "tokens": 1498
+        "chars": 6467,
+        "tokens": 1504
       },
       "primary-full-reduce-memory-off": {
-        "chars": 6096,
-        "tokens": 1418
+        "chars": 6130,
+        "tokens": 1424
       },
       "primary-full-no-reduce-memory-on": {
-        "chars": 4311,
-        "tokens": 1000
+        "chars": 4345,
+        "tokens": 1006
       },
       "primary-full-no-reduce-memory-off": {
-        "chars": 3974,
-        "tokens": 920
+        "chars": 4008,
+        "tokens": 926
       },
       "primary-full-reduce-dreamer-off": {
-        "chars": 6285,
-        "tokens": 1468
+        "chars": 6319,
+        "tokens": 1474
       },
       "primary-full-reduce-temporal-off": {
-        "chars": 6271,
-        "tokens": 1454
+        "chars": 6305,
+        "tokens": 1460
       },
       "primary-full-reduce-caveman-on": {
-        "chars": 7048,
-        "tokens": 1624
+        "chars": 7082,
+        "tokens": 1630
       },
       "primary-full-reduce-language-on": {
-        "chars": 6633,
-        "tokens": 1544
+        "chars": 6667,
+        "tokens": 1550
       },
       "subagent-reduce": {
         "chars": 2452,
@@ -92,8 +92,8 @@
         "tokens": 342
       },
       "ctx_search": {
-        "chars": 2375,
-        "tokens": 597
+        "chars": 2415,
+        "tokens": 601
       }
     },
     "serializedParameterSchemas": {
@@ -114,14 +114,14 @@
         "tokens": 218
       },
       "ctx_search": {
-        "chars": 1158,
-        "tokens": 274
+        "chars": 1201,
+        "tokens": 282
       },
-      "totalTokens": 1070
+      "totalTokens": 1078
     },
-    "builtInProviderVisibleTotal": 4592
+    "builtInProviderVisibleTotal": 4610
   },
-  "mutableProseBaseline": 3522,
+  "mutableProseBaseline": 3532,
   "integerLightCeiling": 1917,
   "includedSurfaces": [
     "The primary built-in full guidance section for the exact feature variant above.",

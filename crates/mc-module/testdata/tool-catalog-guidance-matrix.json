@@ -10,8 +10,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5828,
-      "sha256": "10f05b02a52ed47bd43516df4e0c0e2d00ea09a38fedf29cc659d4af7a12e0b5"
+      "bytes": 5862,
+      "sha256": "57767584327923511f0afffdb60db1cbb589c04f3ead4b625a777ab0dbe0daed"
     },
     {
       "variant": "primary/no_reduce",
@@ -22,8 +22,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3686,
-      "sha256": "bbbfd5dadaf8384fe4959ecb3e55eaf5c1841a8890e0094ffdd97c7641dccf35"
+      "bytes": 3720,
+      "sha256": "add33db2421f82aa6fe7681428bd5489027f8ea14d7bc54fabe609321840445d"
     },
     {
       "variant": "subagent",
@@ -46,8 +46,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -70,8 +70,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5828,
-      "sha256": "10f05b02a52ed47bd43516df4e0c0e2d00ea09a38fedf29cc659d4af7a12e0b5"
+      "bytes": 5862,
+      "sha256": "57767584327923511f0afffdb60db1cbb589c04f3ead4b625a777ab0dbe0daed"
     },
     {
       "variant": "head/no_reduce",
@@ -82,8 +82,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3686,
-      "sha256": "bbbfd5dadaf8384fe4959ecb3e55eaf5c1841a8890e0094ffdd97c7641dccf35"
+      "bytes": 3720,
+      "sha256": "add33db2421f82aa6fe7681428bd5489027f8ea14d7bc54fabe609321840445d"
     },
     {
       "variant": "worker",
@@ -106,8 +106,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6167,
-      "sha256": "01b774cea6c7ccc41f47321d81a538d8925c79c0e7dbfb0c844946ad14676146"
+      "bytes": 6201,
+      "sha256": "3a6eded69cb7c8aa71fa5efe38a05d8e9b46d0a55e9ef99fc55e1d27b7cefedf"
     },
     {
       "variant": "primary/no_reduce",
@@ -118,8 +118,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4025,
-      "sha256": "1ad9567cd13cf3c8787bfe9a6bdff6169d8126452522837667f09fa334d09cb2"
+      "bytes": 4059,
+      "sha256": "eb729507d1a163095be68d09be157d21b6a22f3e75a8a97c7bf70c02ea228502"
     },
     {
       "variant": "subagent",
@@ -142,8 +142,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -166,8 +166,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6167,
-      "sha256": "01b774cea6c7ccc41f47321d81a538d8925c79c0e7dbfb0c844946ad14676146"
+      "bytes": 6201,
+      "sha256": "3a6eded69cb7c8aa71fa5efe38a05d8e9b46d0a55e9ef99fc55e1d27b7cefedf"
     },
     {
       "variant": "head/no_reduce",
@@ -178,8 +178,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4025,
-      "sha256": "1ad9567cd13cf3c8787bfe9a6bdff6169d8126452522837667f09fa334d09cb2"
+      "bytes": 4059,
+      "sha256": "eb729507d1a163095be68d09be157d21b6a22f3e75a8a97c7bf70c02ea228502"
     },
     {
       "variant": "worker",
@@ -202,8 +202,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5976,
-      "sha256": "5e72e68f685f96d074f6d60afd0baa34f72b15aea97ed0bd02e7f4bf0dbb9c02"
+      "bytes": 6010,
+      "sha256": "d7119dac02f4e1f07d7c16e90de7ddb74408053422fd831d3180d4b5c8512479"
     },
     {
       "variant": "primary/no_reduce",
@@ -214,8 +214,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3834,
-      "sha256": "4fa70764da5f318ee082458a94d27dc33ad3d16e01524db1dce38f27fb73c65e"
+      "bytes": 3868,
+      "sha256": "f24cffd356357d8c502180da34cda2e6cbc25c0653df81e76a00c511dcc84335"
     },
     {
       "variant": "subagent",
@@ -238,8 +238,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -262,8 +262,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5976,
-      "sha256": "5e72e68f685f96d074f6d60afd0baa34f72b15aea97ed0bd02e7f4bf0dbb9c02"
+      "bytes": 6010,
+      "sha256": "d7119dac02f4e1f07d7c16e90de7ddb74408053422fd831d3180d4b5c8512479"
     },
     {
       "variant": "head/no_reduce",
@@ -274,8 +274,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3834,
-      "sha256": "4fa70764da5f318ee082458a94d27dc33ad3d16e01524db1dce38f27fb73c65e"
+      "bytes": 3868,
+      "sha256": "f24cffd356357d8c502180da34cda2e6cbc25c0653df81e76a00c511dcc84335"
     },
     {
       "variant": "worker",
@@ -298,8 +298,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6315,
-      "sha256": "02b1d84ee788978010eaf07a793267ff22cfb0eee503ea27fb79d53fc583bf2d"
+      "bytes": 6349,
+      "sha256": "4cfcb1d840a25eac0026a638bc1731b63bfbf8199c392fe0b53faacd4f192dd6"
     },
     {
       "variant": "primary/no_reduce",
@@ -310,8 +310,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4173,
-      "sha256": "e5ab8075e473ff7928c4baa6874c672d5a5aa2efc3508ba45618398411481181"
+      "bytes": 4207,
+      "sha256": "c3bc878e2bfb3d0d25cfa967cfd5db8084c29c391d0be83ea9763ae8b7cc0696"
     },
     {
       "variant": "subagent",
@@ -334,8 +334,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -358,8 +358,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6315,
-      "sha256": "02b1d84ee788978010eaf07a793267ff22cfb0eee503ea27fb79d53fc583bf2d"
+      "bytes": 6349,
+      "sha256": "4cfcb1d840a25eac0026a638bc1731b63bfbf8199c392fe0b53faacd4f192dd6"
     },
     {
       "variant": "head/no_reduce",
@@ -370,8 +370,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4173,
-      "sha256": "e5ab8075e473ff7928c4baa6874c672d5a5aa2efc3508ba45618398411481181"
+      "bytes": 4207,
+      "sha256": "c3bc878e2bfb3d0d25cfa967cfd5db8084c29c391d0be83ea9763ae8b7cc0696"
     },
     {
       "variant": "worker",
@@ -394,8 +394,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5990,
-      "sha256": "5078cf219de5f916507b4f2ada86bf4993713af3dac21c1e5dafe42ab533bd9c"
+      "bytes": 6024,
+      "sha256": "617202be717ccac71f8e89eca699508827d4e4f1f2452493cc828524a4e85841"
     },
     {
       "variant": "primary/no_reduce",
@@ -406,8 +406,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3848,
-      "sha256": "1a95efec4125aae7fdd95da1a52ec2bcc30af117a2a028f37442d5f1d1e9a4b4"
+      "bytes": 3882,
+      "sha256": "b88dae091aa78c0acdf1200235d076d62c3bf9db7daed8ca92f5377a80f0bdcf"
     },
     {
       "variant": "subagent",
@@ -430,8 +430,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -454,8 +454,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 5990,
-      "sha256": "5078cf219de5f916507b4f2ada86bf4993713af3dac21c1e5dafe42ab533bd9c"
+      "bytes": 6024,
+      "sha256": "617202be717ccac71f8e89eca699508827d4e4f1f2452493cc828524a4e85841"
     },
     {
       "variant": "head/no_reduce",
@@ -466,8 +466,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3848,
-      "sha256": "1a95efec4125aae7fdd95da1a52ec2bcc30af117a2a028f37442d5f1d1e9a4b4"
+      "bytes": 3882,
+      "sha256": "b88dae091aa78c0acdf1200235d076d62c3bf9db7daed8ca92f5377a80f0bdcf"
     },
     {
       "variant": "worker",
@@ -490,8 +490,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6329,
-      "sha256": "bc59e5122213bd3f9ae622b4373ca1b3eea685c045e6d9c76d6c4de6409174ab"
+      "bytes": 6363,
+      "sha256": "527750be5a396fbde1fcd3bfce853100909ce0db69afb7f9eb18b469939b2e9b"
     },
     {
       "variant": "primary/no_reduce",
@@ -502,8 +502,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4187,
-      "sha256": "f0af7440c723c4af12f2d5784e55555d953aad0ac807e9719a545412c9f3745a"
+      "bytes": 4221,
+      "sha256": "1182d1a2f2b07c563743ed870bf58a5c2a7147df4d140d7afb6a791e043c93d0"
     },
     {
       "variant": "subagent",
@@ -526,8 +526,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -550,8 +550,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6329,
-      "sha256": "bc59e5122213bd3f9ae622b4373ca1b3eea685c045e6d9c76d6c4de6409174ab"
+      "bytes": 6363,
+      "sha256": "527750be5a396fbde1fcd3bfce853100909ce0db69afb7f9eb18b469939b2e9b"
     },
     {
       "variant": "head/no_reduce",
@@ -562,8 +562,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4187,
-      "sha256": "f0af7440c723c4af12f2d5784e55555d953aad0ac807e9719a545412c9f3745a"
+      "bytes": 4221,
+      "sha256": "1182d1a2f2b07c563743ed870bf58a5c2a7147df4d140d7afb6a791e043c93d0"
     },
     {
       "variant": "worker",
@@ -586,8 +586,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6138,
-      "sha256": "b89b1212c42135fe359b203e14cdc8ca1ea1a46d5fb44e723e5452366a76638a"
+      "bytes": 6172,
+      "sha256": "5c9ccd5f5986eb7efc3b9d410c322df52b2932e394625e42f3268c8b73f71522"
     },
     {
       "variant": "primary/no_reduce",
@@ -598,8 +598,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3996,
-      "sha256": "05b93bb0c8f33b4b0e860fa767cf1a2614fd2c3ff4a714a9135cf4f3352b9683"
+      "bytes": 4030,
+      "sha256": "5682b413d6ed51fbb3b71343e511c2444088bc0e8b818563179aac0a69fc7b94"
     },
     {
       "variant": "subagent",
@@ -622,8 +622,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -646,8 +646,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6138,
-      "sha256": "b89b1212c42135fe359b203e14cdc8ca1ea1a46d5fb44e723e5452366a76638a"
+      "bytes": 6172,
+      "sha256": "5c9ccd5f5986eb7efc3b9d410c322df52b2932e394625e42f3268c8b73f71522"
     },
     {
       "variant": "head/no_reduce",
@@ -658,8 +658,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 3996,
-      "sha256": "05b93bb0c8f33b4b0e860fa767cf1a2614fd2c3ff4a714a9135cf4f3352b9683"
+      "bytes": 4030,
+      "sha256": "5682b413d6ed51fbb3b71343e511c2444088bc0e8b818563179aac0a69fc7b94"
     },
     {
       "variant": "worker",
@@ -682,8 +682,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6477,
-      "sha256": "363b72b7fabc3976e2a10bad07d58d6764d8e8ea0126c874dc8b756b759114cc"
+      "bytes": 6511,
+      "sha256": "2b7f28a4c665bb397f699c11054bc200ea48c87380a7ab9c92c835f24d3537a6"
     },
     {
       "variant": "primary/no_reduce",
@@ -694,8 +694,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4335,
-      "sha256": "9fd0a95921c3192debde2964b71466aedc22eda0faf5a93d91384bfaa154f192"
+      "bytes": 4369,
+      "sha256": "9f3d74cc3bf068de9d572bdd8ed5849cf5c78620fa17b2a919ecac31f0bb8ba9"
     },
     {
       "variant": "subagent",
@@ -718,8 +718,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -742,8 +742,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 6477,
-      "sha256": "363b72b7fabc3976e2a10bad07d58d6764d8e8ea0126c874dc8b756b759114cc"
+      "bytes": 6511,
+      "sha256": "2b7f28a4c665bb397f699c11054bc200ea48c87380a7ab9c92c835f24d3537a6"
     },
     {
       "variant": "head/no_reduce",
@@ -754,8 +754,8 @@
       "caveman": false,
       "language": null,
       "surface": "full",
-      "bytes": 4335,
-      "sha256": "9fd0a95921c3192debde2964b71466aedc22eda0faf5a93d91384bfaa154f192"
+      "bytes": 4369,
+      "sha256": "9f3d74cc3bf068de9d572bdd8ed5849cf5c78620fa17b2a919ecac31f0bb8ba9"
     },
     {
       "variant": "worker",
@@ -778,8 +778,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6449,
-      "sha256": "e7f126cff0eec5fecb3b873975b6a97d051ef09b000d56d0af2baedfa01c06dc"
+      "bytes": 6483,
+      "sha256": "dad38559a015f638d99dd95024697ac436ab2debcb1a749411b6ef03e2998916"
     },
     {
       "variant": "primary/no_reduce",
@@ -790,8 +790,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4307,
-      "sha256": "2d1db50a1b673b7f5af941cbc6c2d947832ecb907450a422ada1b6644da7eff0"
+      "bytes": 4341,
+      "sha256": "4c099dd66a18a8b9e16f7d212771e5d46a21d2cb05fa923c3ce408967d04de3b"
     },
     {
       "variant": "subagent",
@@ -814,8 +814,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -838,8 +838,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6449,
-      "sha256": "e7f126cff0eec5fecb3b873975b6a97d051ef09b000d56d0af2baedfa01c06dc"
+      "bytes": 6483,
+      "sha256": "dad38559a015f638d99dd95024697ac436ab2debcb1a749411b6ef03e2998916"
     },
     {
       "variant": "head/no_reduce",
@@ -850,8 +850,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4307,
-      "sha256": "2d1db50a1b673b7f5af941cbc6c2d947832ecb907450a422ada1b6644da7eff0"
+      "bytes": 4341,
+      "sha256": "4c099dd66a18a8b9e16f7d212771e5d46a21d2cb05fa923c3ce408967d04de3b"
     },
     {
       "variant": "worker",
@@ -874,8 +874,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6788,
-      "sha256": "2857ee6b98ba8c2bbafac4edac6dba09e7e8ae585762ffeda7eb8679b28f0839"
+      "bytes": 6822,
+      "sha256": "344f1d20de9a9b544197f349d280563fb68eb5a55b66c9cf522a912eed783cf0"
     },
     {
       "variant": "primary/no_reduce",
@@ -886,8 +886,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4646,
-      "sha256": "be418a19b36c1d1428d703aa8f7897595706584bef2abf6a6042dbdbd9fdf3bf"
+      "bytes": 4680,
+      "sha256": "ae37e670b8f1e4b8864ff90f27973b3107828a23893339583420c7284eae8775"
     },
     {
       "variant": "subagent",
@@ -910,8 +910,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -934,8 +934,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6788,
-      "sha256": "2857ee6b98ba8c2bbafac4edac6dba09e7e8ae585762ffeda7eb8679b28f0839"
+      "bytes": 6822,
+      "sha256": "344f1d20de9a9b544197f349d280563fb68eb5a55b66c9cf522a912eed783cf0"
     },
     {
       "variant": "head/no_reduce",
@@ -946,8 +946,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4646,
-      "sha256": "be418a19b36c1d1428d703aa8f7897595706584bef2abf6a6042dbdbd9fdf3bf"
+      "bytes": 4680,
+      "sha256": "ae37e670b8f1e4b8864ff90f27973b3107828a23893339583420c7284eae8775"
     },
     {
       "variant": "worker",
@@ -970,8 +970,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6597,
-      "sha256": "6e129cf72df74379bedd816299e3824caa1bd7410c7c1e25ad9018d6ff8e19ba"
+      "bytes": 6631,
+      "sha256": "6414c69089615c266a97d56cd09315f7e074222f5d5c39b06eb5692d1ae5f911"
     },
     {
       "variant": "primary/no_reduce",
@@ -982,8 +982,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4455,
-      "sha256": "ec8dd26413f391ea1739619f55bf0d20a7312f1cdf6b2e1a715fd0c0ecf6779b"
+      "bytes": 4489,
+      "sha256": "7c9e3f588e2752ada23450977a4aa74456820428f6edc702a4a8987d6c5a25a4"
     },
     {
       "variant": "subagent",
@@ -1006,8 +1006,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -1030,8 +1030,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6597,
-      "sha256": "6e129cf72df74379bedd816299e3824caa1bd7410c7c1e25ad9018d6ff8e19ba"
+      "bytes": 6631,
+      "sha256": "6414c69089615c266a97d56cd09315f7e074222f5d5c39b06eb5692d1ae5f911"
     },
     {
       "variant": "head/no_reduce",
@@ -1042,8 +1042,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4455,
-      "sha256": "ec8dd26413f391ea1739619f55bf0d20a7312f1cdf6b2e1a715fd0c0ecf6779b"
+      "bytes": 4489,
+      "sha256": "7c9e3f588e2752ada23450977a4aa74456820428f6edc702a4a8987d6c5a25a4"
     },
     {
       "variant": "worker",
@@ -1066,8 +1066,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6936,
-      "sha256": "5fbbce46526bc0189237cb5ac962cd0e9882d046689398bf81c81f37843c30ef"
+      "bytes": 6970,
+      "sha256": "0b383540bd39710d59a2f803db921628ce726a2343624b46e2a6a4d51cd2ddae"
     },
     {
       "variant": "primary/no_reduce",
@@ -1078,8 +1078,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4794,
-      "sha256": "5f849445342ef37e729020d9c2f2aa84bf4634059768becc5732fd5cbab8ea9e"
+      "bytes": 4828,
+      "sha256": "d69dabdd993edaaa03f7c9ed9ecd0e7b11e5a0111e0c81ddda55b19875b3d7c0"
     },
     {
       "variant": "subagent",
@@ -1102,8 +1102,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -1126,8 +1126,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6936,
-      "sha256": "5fbbce46526bc0189237cb5ac962cd0e9882d046689398bf81c81f37843c30ef"
+      "bytes": 6970,
+      "sha256": "0b383540bd39710d59a2f803db921628ce726a2343624b46e2a6a4d51cd2ddae"
     },
     {
       "variant": "head/no_reduce",
@@ -1138,8 +1138,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4794,
-      "sha256": "5f849445342ef37e729020d9c2f2aa84bf4634059768becc5732fd5cbab8ea9e"
+      "bytes": 4828,
+      "sha256": "d69dabdd993edaaa03f7c9ed9ecd0e7b11e5a0111e0c81ddda55b19875b3d7c0"
     },
     {
       "variant": "worker",
@@ -1162,8 +1162,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6611,
-      "sha256": "5f57c57d36e38994d81d84e0fb0c7e5e2911f802bdbaded874584260ea886c84"
+      "bytes": 6645,
+      "sha256": "982bd4628be7804e8d039c4cfafb9501378555af937608ef487ac7b224092f40"
     },
     {
       "variant": "primary/no_reduce",
@@ -1174,8 +1174,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4469,
-      "sha256": "e3c60e67ab80cfdc5e049b630013349c40ddd98740aeee86325e069ff1367c40"
+      "bytes": 4503,
+      "sha256": "cc82be5c432c7363bb86747571bb919d064331282b090470636b9350f72414b1"
     },
     {
       "variant": "subagent",
@@ -1198,8 +1198,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -1222,8 +1222,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6611,
-      "sha256": "5f57c57d36e38994d81d84e0fb0c7e5e2911f802bdbaded874584260ea886c84"
+      "bytes": 6645,
+      "sha256": "982bd4628be7804e8d039c4cfafb9501378555af937608ef487ac7b224092f40"
     },
     {
       "variant": "head/no_reduce",
@@ -1234,8 +1234,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4469,
-      "sha256": "e3c60e67ab80cfdc5e049b630013349c40ddd98740aeee86325e069ff1367c40"
+      "bytes": 4503,
+      "sha256": "cc82be5c432c7363bb86747571bb919d064331282b090470636b9350f72414b1"
     },
     {
       "variant": "worker",
@@ -1258,8 +1258,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6950,
-      "sha256": "0094ab1ccf1ddb75e4179d94083c50398746f8b8023f64622601b08e3ee12f29"
+      "bytes": 6984,
+      "sha256": "1238589cc02cdf82ba0b174fd311c2ea46a93afbc8ec2807b02dd473896e4777"
     },
     {
       "variant": "primary/no_reduce",
@@ -1270,8 +1270,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4808,
-      "sha256": "1bfbcacccb5e59ca9ad0fe93cc857e308d276d98cc24e27ed906391a6b93fa27"
+      "bytes": 4842,
+      "sha256": "bb5231716300c1516766ace08ec4ca482a339d3e124ffb649422396b43ae6db8"
     },
     {
       "variant": "subagent",
@@ -1294,8 +1294,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -1318,8 +1318,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6950,
-      "sha256": "0094ab1ccf1ddb75e4179d94083c50398746f8b8023f64622601b08e3ee12f29"
+      "bytes": 6984,
+      "sha256": "1238589cc02cdf82ba0b174fd311c2ea46a93afbc8ec2807b02dd473896e4777"
     },
     {
       "variant": "head/no_reduce",
@@ -1330,8 +1330,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4808,
-      "sha256": "1bfbcacccb5e59ca9ad0fe93cc857e308d276d98cc24e27ed906391a6b93fa27"
+      "bytes": 4842,
+      "sha256": "bb5231716300c1516766ace08ec4ca482a339d3e124ffb649422396b43ae6db8"
     },
     {
       "variant": "worker",
@@ -1354,8 +1354,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6759,
-      "sha256": "1590f5fc7a6b95c5c2ee6a0a3c0a6694c8adf9f0b055b5229262d75f14985657"
+      "bytes": 6793,
+      "sha256": "d9d7626c6ad819c10ed17b5c0f441e5e3339defe4e8c3405ad15e343cd074248"
     },
     {
       "variant": "primary/no_reduce",
@@ -1366,8 +1366,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4617,
-      "sha256": "44514ab850590a57358f74b487947690d6c8a4abff6132d286fd0dd4f8870333"
+      "bytes": 4651,
+      "sha256": "7738572827e60026ee891f35001bfe1baf913157f19430ac59fabee813a1fbcd"
     },
     {
       "variant": "subagent",
@@ -1390,8 +1390,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 564,
-      "sha256": "91fb78f47ff228edb47c31c410eb841fe6d0ad64dcc7b14cbcd1a86ef8e09ff7"
+      "bytes": 598,
+      "sha256": "3a4d2e19da52c892fe62c59890b1d86d144945994124c9c71dc21d3f83406c89"
     },
     {
       "variant": "primary/reduce",
@@ -1414,8 +1414,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 6759,
-      "sha256": "1590f5fc7a6b95c5c2ee6a0a3c0a6694c8adf9f0b055b5229262d75f14985657"
+      "bytes": 6793,
+      "sha256": "d9d7626c6ad819c10ed17b5c0f441e5e3339defe4e8c3405ad15e343cd074248"
     },
     {
       "variant": "head/no_reduce",
@@ -1426,8 +1426,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4617,
-      "sha256": "44514ab850590a57358f74b487947690d6c8a4abff6132d286fd0dd4f8870333"
+      "bytes": 4651,
+      "sha256": "7738572827e60026ee891f35001bfe1baf913157f19430ac59fabee813a1fbcd"
     },
     {
       "variant": "worker",
@@ -1450,8 +1450,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 7098,
-      "sha256": "76bbbbcc213f7ce4e2c69de5847248db667341b66bf3bd7ce8ca6217e673a238"
+      "bytes": 7132,
+      "sha256": "8214c9121f42dacea6ded4c476959f6d1068d623cc4ec43623171410f90e3d1d"
     },
     {
       "variant": "primary/no_reduce",
@@ -1462,8 +1462,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4956,
-      "sha256": "f06fb558f3ccae616d12d1c57cca8b83810b68360e39d1dbe2c05539b1816429"
+      "bytes": 4990,
+      "sha256": "f1fe286799c4b07c4e5fa9cff0740e89b44b4d89f96a3206f6eb0bf94cbf1e25"
     },
     {
       "variant": "subagent",
@@ -1486,8 +1486,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 916,
-      "sha256": "921b3a2f6f2504e87ce7d2b415035971ae4aa04351af973f21e752171e2ff586"
+      "bytes": 950,
+      "sha256": "249a23d5985ae06ff52c5e4b9f1c34c6112ad790c7022565bb7a0a4b23f0ab9a"
     },
     {
       "variant": "primary/reduce",
@@ -1510,8 +1510,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 7098,
-      "sha256": "76bbbbcc213f7ce4e2c69de5847248db667341b66bf3bd7ce8ca6217e673a238"
+      "bytes": 7132,
+      "sha256": "8214c9121f42dacea6ded4c476959f6d1068d623cc4ec43623171410f90e3d1d"
     },
     {
       "variant": "head/no_reduce",
@@ -1522,8 +1522,8 @@
       "caveman": true,
       "language": null,
       "surface": "full",
-      "bytes": 4956,
-      "sha256": "f06fb558f3ccae616d12d1c57cca8b83810b68360e39d1dbe2c05539b1816429"
+      "bytes": 4990,
+      "sha256": "f1fe286799c4b07c4e5fa9cff0740e89b44b4d89f96a3206f6eb0bf94cbf1e25"
     },
     {
       "variant": "worker",
@@ -1546,8 +1546,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6030,
-      "sha256": "7fd200e4160f726a956233f77ac8f5c876e9707088070f2ec264e79ee68740b3"
+      "bytes": 6064,
+      "sha256": "c804dffda3a57e15ab9c4507e6179d8d57c1f2fc5b969b6c393f65a5de7bfbae"
     },
     {
       "variant": "primary/no_reduce",
@@ -1558,8 +1558,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 3888,
-      "sha256": "8a5277755ab7d9057ebb0ce1b2a76d0b471c04b0e71ccf1ab9ce0f1baeffb1f4"
+      "bytes": 3922,
+      "sha256": "dd07653f57367dd2c54fa0611e34bcdae3fed4ec2e6e1c78947e8876ea2c6002"
     },
     {
       "variant": "subagent",
@@ -1582,8 +1582,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -1606,8 +1606,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6030,
-      "sha256": "7fd200e4160f726a956233f77ac8f5c876e9707088070f2ec264e79ee68740b3"
+      "bytes": 6064,
+      "sha256": "c804dffda3a57e15ab9c4507e6179d8d57c1f2fc5b969b6c393f65a5de7bfbae"
     },
     {
       "variant": "head/no_reduce",
@@ -1618,8 +1618,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 3888,
-      "sha256": "8a5277755ab7d9057ebb0ce1b2a76d0b471c04b0e71ccf1ab9ce0f1baeffb1f4"
+      "bytes": 3922,
+      "sha256": "dd07653f57367dd2c54fa0611e34bcdae3fed4ec2e6e1c78947e8876ea2c6002"
     },
     {
       "variant": "worker",
@@ -1642,8 +1642,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6369,
-      "sha256": "c1eb85b824483ac5b79aa090d73c7b58e41c4eae2a38d2b51f4cbcc86300af6f"
+      "bytes": 6403,
+      "sha256": "80e7598f3a25a706660c0bb7ebfd9d184b8bfbcc2b3c401091307216c01c89fe"
     },
     {
       "variant": "primary/no_reduce",
@@ -1654,8 +1654,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4227,
-      "sha256": "96b1ec323f125c44ea093e20fe64607ccb9609d8a1ba5a936ef24f692fb3eed5"
+      "bytes": 4261,
+      "sha256": "3a388508af16ebce12cd5cc64c4d47d1dd3082e37c9c6d7170c20b2630cb755d"
     },
     {
       "variant": "subagent",
@@ -1678,8 +1678,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -1702,8 +1702,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6369,
-      "sha256": "c1eb85b824483ac5b79aa090d73c7b58e41c4eae2a38d2b51f4cbcc86300af6f"
+      "bytes": 6403,
+      "sha256": "80e7598f3a25a706660c0bb7ebfd9d184b8bfbcc2b3c401091307216c01c89fe"
     },
     {
       "variant": "head/no_reduce",
@@ -1714,8 +1714,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4227,
-      "sha256": "96b1ec323f125c44ea093e20fe64607ccb9609d8a1ba5a936ef24f692fb3eed5"
+      "bytes": 4261,
+      "sha256": "3a388508af16ebce12cd5cc64c4d47d1dd3082e37c9c6d7170c20b2630cb755d"
     },
     {
       "variant": "worker",
@@ -1738,8 +1738,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6178,
-      "sha256": "198c12323d7e44d000986d1163840b04ddb9704639d2b8deea3f2fe8442fb053"
+      "bytes": 6212,
+      "sha256": "b1e03a6b03fe57d73d4915207a265a56e4c55488397950c00463c7ed34c36505"
     },
     {
       "variant": "primary/no_reduce",
@@ -1750,8 +1750,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4036,
-      "sha256": "1d9c00b0237cd69d1a5212b3ac2a4cb237f48beeaa7846cedd1864ebaa2246bf"
+      "bytes": 4070,
+      "sha256": "6e20f33e8b95a8f5ad4e449c3b39317914f61e111e3e5e3986c332ea6b98028f"
     },
     {
       "variant": "subagent",
@@ -1774,8 +1774,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -1798,8 +1798,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6178,
-      "sha256": "198c12323d7e44d000986d1163840b04ddb9704639d2b8deea3f2fe8442fb053"
+      "bytes": 6212,
+      "sha256": "b1e03a6b03fe57d73d4915207a265a56e4c55488397950c00463c7ed34c36505"
     },
     {
       "variant": "head/no_reduce",
@@ -1810,8 +1810,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4036,
-      "sha256": "1d9c00b0237cd69d1a5212b3ac2a4cb237f48beeaa7846cedd1864ebaa2246bf"
+      "bytes": 4070,
+      "sha256": "6e20f33e8b95a8f5ad4e449c3b39317914f61e111e3e5e3986c332ea6b98028f"
     },
     {
       "variant": "worker",
@@ -1834,8 +1834,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6517,
-      "sha256": "0bf83bf6d766483ec4cebea86fad1a342f4a9e7b2704a653d6057408d35bcee5"
+      "bytes": 6551,
+      "sha256": "78bc42858ca242233fcc6dce27057c5eb27a32d610adcdc2c8677a6814e74eaa"
     },
     {
       "variant": "primary/no_reduce",
@@ -1846,8 +1846,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4375,
-      "sha256": "6ec44755b21530d4d22b2542fbb3bce14dad111c09027bf073599a4519458d07"
+      "bytes": 4409,
+      "sha256": "612b027d768f6c67dfbc6eae200bf6840a91283b0559878699504928d60a61bd"
     },
     {
       "variant": "subagent",
@@ -1870,8 +1870,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -1894,8 +1894,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6517,
-      "sha256": "0bf83bf6d766483ec4cebea86fad1a342f4a9e7b2704a653d6057408d35bcee5"
+      "bytes": 6551,
+      "sha256": "78bc42858ca242233fcc6dce27057c5eb27a32d610adcdc2c8677a6814e74eaa"
     },
     {
       "variant": "head/no_reduce",
@@ -1906,8 +1906,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4375,
-      "sha256": "6ec44755b21530d4d22b2542fbb3bce14dad111c09027bf073599a4519458d07"
+      "bytes": 4409,
+      "sha256": "612b027d768f6c67dfbc6eae200bf6840a91283b0559878699504928d60a61bd"
     },
     {
       "variant": "worker",
@@ -1930,8 +1930,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6192,
-      "sha256": "d67b17f0773ad640794027962dd2d2bf3619b0ce0a681d47825963b01bf4ffe0"
+      "bytes": 6226,
+      "sha256": "555d18660ea0c3dc3284049f1d45fe3baca4b9fa85c647105eb746a52db529c0"
     },
     {
       "variant": "primary/no_reduce",
@@ -1942,8 +1942,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4050,
-      "sha256": "7f3f426a8d98050f506a7afba0f4ba6a43e46c34764181a1f06294fc7e4c78dc"
+      "bytes": 4084,
+      "sha256": "2bd04b97fb3bafd19ce6035f94342f79275450e733f1b55a7730abd3bfa5b280"
     },
     {
       "variant": "subagent",
@@ -1966,8 +1966,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -1990,8 +1990,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6192,
-      "sha256": "d67b17f0773ad640794027962dd2d2bf3619b0ce0a681d47825963b01bf4ffe0"
+      "bytes": 6226,
+      "sha256": "555d18660ea0c3dc3284049f1d45fe3baca4b9fa85c647105eb746a52db529c0"
     },
     {
       "variant": "head/no_reduce",
@@ -2002,8 +2002,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4050,
-      "sha256": "7f3f426a8d98050f506a7afba0f4ba6a43e46c34764181a1f06294fc7e4c78dc"
+      "bytes": 4084,
+      "sha256": "2bd04b97fb3bafd19ce6035f94342f79275450e733f1b55a7730abd3bfa5b280"
     },
     {
       "variant": "worker",
@@ -2026,8 +2026,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6531,
-      "sha256": "20e1dba052d64a99433a3e7ad1c561de6f4f4d7c093152c5a025a982ec2b9faf"
+      "bytes": 6565,
+      "sha256": "28dfc8ed63f28771238e46ec13f3b20d29165618345ddb9564cd3aae1fad6355"
     },
     {
       "variant": "primary/no_reduce",
@@ -2038,8 +2038,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4389,
-      "sha256": "f2354597d6d0bddf1bd931b6d1e5b235405992836cd85b653c9c5eb0f7ea46d3"
+      "bytes": 4423,
+      "sha256": "7b6b3690d950cb1d4e80c3755398ddaa5919c04463f98ad33a5e4c1547a36c31"
     },
     {
       "variant": "subagent",
@@ -2062,8 +2062,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -2086,8 +2086,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6531,
-      "sha256": "20e1dba052d64a99433a3e7ad1c561de6f4f4d7c093152c5a025a982ec2b9faf"
+      "bytes": 6565,
+      "sha256": "28dfc8ed63f28771238e46ec13f3b20d29165618345ddb9564cd3aae1fad6355"
     },
     {
       "variant": "head/no_reduce",
@@ -2098,8 +2098,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4389,
-      "sha256": "f2354597d6d0bddf1bd931b6d1e5b235405992836cd85b653c9c5eb0f7ea46d3"
+      "bytes": 4423,
+      "sha256": "7b6b3690d950cb1d4e80c3755398ddaa5919c04463f98ad33a5e4c1547a36c31"
     },
     {
       "variant": "worker",
@@ -2122,8 +2122,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6340,
-      "sha256": "98f6049b8a486380a5a9392742083cbdec29657c731af2817a7ec51701544710"
+      "bytes": 6374,
+      "sha256": "17df7a1b11735e83a852388a205bdcc6ac092f0927a362332fb4fa196ca5a22e"
     },
     {
       "variant": "primary/no_reduce",
@@ -2134,8 +2134,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4198,
-      "sha256": "f53031996a9892c530522ada184d22dca57af4730b66a07dfd7971b5a2e2f5b0"
+      "bytes": 4232,
+      "sha256": "73da831516ee45eca8ab29c561d327743e2dd737b23adef04128c750aadca237"
     },
     {
       "variant": "subagent",
@@ -2158,8 +2158,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -2182,8 +2182,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6340,
-      "sha256": "98f6049b8a486380a5a9392742083cbdec29657c731af2817a7ec51701544710"
+      "bytes": 6374,
+      "sha256": "17df7a1b11735e83a852388a205bdcc6ac092f0927a362332fb4fa196ca5a22e"
     },
     {
       "variant": "head/no_reduce",
@@ -2194,8 +2194,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4198,
-      "sha256": "f53031996a9892c530522ada184d22dca57af4730b66a07dfd7971b5a2e2f5b0"
+      "bytes": 4232,
+      "sha256": "73da831516ee45eca8ab29c561d327743e2dd737b23adef04128c750aadca237"
     },
     {
       "variant": "worker",
@@ -2218,8 +2218,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6679,
-      "sha256": "21bc12199d44261ebd996be87a80276c40323c8da6ebbcd9f63ee2453d406e7a"
+      "bytes": 6713,
+      "sha256": "9d0fccdb3b48efeb7793d2ad6b29466fa127e436f8076a88866d1b5f62feaa6d"
     },
     {
       "variant": "primary/no_reduce",
@@ -2230,8 +2230,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4537,
-      "sha256": "e5803cf11ade2c490c04d55ca1e133e07cac6a17a753ad21e7aa9fc6decbb903"
+      "bytes": 4571,
+      "sha256": "11c41fc5c52c72dd6f06e23f8185784385e00e9331371c5d2b40176b53eef240"
     },
     {
       "variant": "subagent",
@@ -2254,8 +2254,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -2278,8 +2278,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 6679,
-      "sha256": "21bc12199d44261ebd996be87a80276c40323c8da6ebbcd9f63ee2453d406e7a"
+      "bytes": 6713,
+      "sha256": "9d0fccdb3b48efeb7793d2ad6b29466fa127e436f8076a88866d1b5f62feaa6d"
     },
     {
       "variant": "head/no_reduce",
@@ -2290,8 +2290,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "full",
-      "bytes": 4537,
-      "sha256": "e5803cf11ade2c490c04d55ca1e133e07cac6a17a753ad21e7aa9fc6decbb903"
+      "bytes": 4571,
+      "sha256": "11c41fc5c52c72dd6f06e23f8185784385e00e9331371c5d2b40176b53eef240"
     },
     {
       "variant": "worker",
@@ -2314,8 +2314,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6651,
-      "sha256": "6c5bbb855b2f57983ad4bac9e22d8a0e912c0c34bfcce0696b2f9231e8558243"
+      "bytes": 6685,
+      "sha256": "208dd9a351f5a62058136c2126d4502b3b242c30308a21ff66d9985bc3edb25e"
     },
     {
       "variant": "primary/no_reduce",
@@ -2326,8 +2326,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4509,
-      "sha256": "e9e01aa2d308745b6f4c086724d9861c281a340fb47f7b71c9917624f8b45f2a"
+      "bytes": 4543,
+      "sha256": "68b4e75b16d7b97ea10d5ad860e8a3cfac5c151bd71ca8a3f32bd581c4cf5886"
     },
     {
       "variant": "subagent",
@@ -2350,8 +2350,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -2374,8 +2374,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6651,
-      "sha256": "6c5bbb855b2f57983ad4bac9e22d8a0e912c0c34bfcce0696b2f9231e8558243"
+      "bytes": 6685,
+      "sha256": "208dd9a351f5a62058136c2126d4502b3b242c30308a21ff66d9985bc3edb25e"
     },
     {
       "variant": "head/no_reduce",
@@ -2386,8 +2386,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4509,
-      "sha256": "e9e01aa2d308745b6f4c086724d9861c281a340fb47f7b71c9917624f8b45f2a"
+      "bytes": 4543,
+      "sha256": "68b4e75b16d7b97ea10d5ad860e8a3cfac5c151bd71ca8a3f32bd581c4cf5886"
     },
     {
       "variant": "worker",
@@ -2410,8 +2410,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6990,
-      "sha256": "dac57f5fb246c399022584c80c863471959979339726144b41b1e9803de3fea5"
+      "bytes": 7024,
+      "sha256": "c552ae87cf3db71459ee458e44e55849f1362010e028ee3bd25411fe0c6a3b98"
     },
     {
       "variant": "primary/no_reduce",
@@ -2422,8 +2422,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4848,
-      "sha256": "53fd06c0af3e472c796a921c8f2bfc77fd74a8c59962b778edcfeab93c50fcd2"
+      "bytes": 4882,
+      "sha256": "6d916e2d2024475af95642beb024d069fdee11361526708329abbab8978037e7"
     },
     {
       "variant": "subagent",
@@ -2446,8 +2446,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -2470,8 +2470,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6990,
-      "sha256": "dac57f5fb246c399022584c80c863471959979339726144b41b1e9803de3fea5"
+      "bytes": 7024,
+      "sha256": "c552ae87cf3db71459ee458e44e55849f1362010e028ee3bd25411fe0c6a3b98"
     },
     {
       "variant": "head/no_reduce",
@@ -2482,8 +2482,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4848,
-      "sha256": "53fd06c0af3e472c796a921c8f2bfc77fd74a8c59962b778edcfeab93c50fcd2"
+      "bytes": 4882,
+      "sha256": "6d916e2d2024475af95642beb024d069fdee11361526708329abbab8978037e7"
     },
     {
       "variant": "worker",
@@ -2506,8 +2506,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6799,
-      "sha256": "f07f18629f7118c32564c5dc94fb5355555932e8d41e69ce77d56b20e834360d"
+      "bytes": 6833,
+      "sha256": "3a25c288940af91decdfa3e5cfebc3fbff0e7773173bdad0f24e5153d8b9eff7"
     },
     {
       "variant": "primary/no_reduce",
@@ -2518,8 +2518,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4657,
-      "sha256": "17a359f9291054e3cd74d3c07545c8df10d76086f0f2e195359375f60d9b4bb9"
+      "bytes": 4691,
+      "sha256": "1e8dc4f211becf3fb2f7144563a69ce27f67fdcdfbb46564396de1677883c061"
     },
     {
       "variant": "subagent",
@@ -2542,8 +2542,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -2566,8 +2566,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6799,
-      "sha256": "f07f18629f7118c32564c5dc94fb5355555932e8d41e69ce77d56b20e834360d"
+      "bytes": 6833,
+      "sha256": "3a25c288940af91decdfa3e5cfebc3fbff0e7773173bdad0f24e5153d8b9eff7"
     },
     {
       "variant": "head/no_reduce",
@@ -2578,8 +2578,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4657,
-      "sha256": "17a359f9291054e3cd74d3c07545c8df10d76086f0f2e195359375f60d9b4bb9"
+      "bytes": 4691,
+      "sha256": "1e8dc4f211becf3fb2f7144563a69ce27f67fdcdfbb46564396de1677883c061"
     },
     {
       "variant": "worker",
@@ -2602,8 +2602,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 7138,
-      "sha256": "4be52e39049ca87e7e7035fe072801f7a65cee7e5269ac465dce134aa7636d8d"
+      "bytes": 7172,
+      "sha256": "6221cf3e60e9632da72d0b2e1cbc90c665137e0a390756b5b0a1cfbf37a779d7"
     },
     {
       "variant": "primary/no_reduce",
@@ -2614,8 +2614,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4996,
-      "sha256": "4ba67cbdf656d247be6f2fd94fda09e721c573cfc23d2bbb333a7b3e3d1273d9"
+      "bytes": 5030,
+      "sha256": "e67fa196c08abed483cb188eabea753766de3f909b5a18e0f7443f5519c07340"
     },
     {
       "variant": "subagent",
@@ -2638,8 +2638,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -2662,8 +2662,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 7138,
-      "sha256": "4be52e39049ca87e7e7035fe072801f7a65cee7e5269ac465dce134aa7636d8d"
+      "bytes": 7172,
+      "sha256": "6221cf3e60e9632da72d0b2e1cbc90c665137e0a390756b5b0a1cfbf37a779d7"
     },
     {
       "variant": "head/no_reduce",
@@ -2674,8 +2674,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4996,
-      "sha256": "4ba67cbdf656d247be6f2fd94fda09e721c573cfc23d2bbb333a7b3e3d1273d9"
+      "bytes": 5030,
+      "sha256": "e67fa196c08abed483cb188eabea753766de3f909b5a18e0f7443f5519c07340"
     },
     {
       "variant": "worker",
@@ -2698,8 +2698,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6813,
-      "sha256": "99ad5bf92ee8f3cc526b69c3d26db316c52728d112c6ab558bf314cc7067ceb6"
+      "bytes": 6847,
+      "sha256": "8c2b69e980c27700808cac78b29a4637eb3d9769a92ead9d16ba65d05923febf"
     },
     {
       "variant": "primary/no_reduce",
@@ -2710,8 +2710,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4671,
-      "sha256": "f2c768ddf9f1ec76ec02366651b351d99a5c8237365e91ae830aa84ce2537c6e"
+      "bytes": 4705,
+      "sha256": "f676399919526c7aa91338f88400bbabb7dadd3abffabbb7ad1fb1c38844c081"
     },
     {
       "variant": "subagent",
@@ -2734,8 +2734,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
     },
     {
       "variant": "primary/reduce",
@@ -2758,8 +2758,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6813,
-      "sha256": "99ad5bf92ee8f3cc526b69c3d26db316c52728d112c6ab558bf314cc7067ceb6"
+      "bytes": 6847,
+      "sha256": "8c2b69e980c27700808cac78b29a4637eb3d9769a92ead9d16ba65d05923febf"
     },
     {
       "variant": "head/no_reduce",
@@ -2770,8 +2770,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 4671,
-      "sha256": "f2c768ddf9f1ec76ec02366651b351d99a5c8237365e91ae830aa84ce2537c6e"
+      "bytes": 4705,
+      "sha256": "f676399919526c7aa91338f88400bbabb7dadd3abffabbb7ad1fb1c38844c081"
     },
     {
       "variant": "worker",
@@ -2794,8 +2794,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 7152,
-      "sha256": "d04d2b29b772556a5e82bc8427700fa41fd57326d566d9472cfb4cccd8578711"
+      "bytes": 7186,
+      "sha256": "9fd65055595346183f9481afbce81507967247e4da8cc608a1f59ac8a1e26c34"
     },
     {
       "variant": "primary/no_reduce",
@@ -2806,8 +2806,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 5010,
-      "sha256": "0d31cbd04686cf0398326438fe2feec3c3a5fcefefacb80adeed5d64d76dee36"
+      "bytes": 5044,
+      "sha256": "0977a9d03958b198ef3bd9149348fbf79be3734df2cb02aab89c987e92175b38"
     },
     {
       "variant": "subagent",
@@ -2830,8 +2830,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
     },
     {
       "variant": "primary/reduce",
@@ -2854,8 +2854,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 7152,
-      "sha256": "d04d2b29b772556a5e82bc8427700fa41fd57326d566d9472cfb4cccd8578711"
+      "bytes": 7186,
+      "sha256": "9fd65055595346183f9481afbce81507967247e4da8cc608a1f59ac8a1e26c34"
     },
     {
       "variant": "head/no_reduce",
@@ -2866,8 +2866,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 5010,
-      "sha256": "0d31cbd04686cf0398326438fe2feec3c3a5fcefefacb80adeed5d64d76dee36"
+      "bytes": 5044,
+      "sha256": "0977a9d03958b198ef3bd9149348fbf79be3734df2cb02aab89c987e92175b38"
     },
     {
       "variant": "worker",
@@ -2890,8 +2890,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
-      "bytes": 6961,
-      "sha256": "15c1b23330aa932b1b66bdd72f154e28818c6a2a58112a602f705af348854125"
+      "bytes": 6995,
+      "sha256": "f4a7a9bde55130053b0692aa84d8718cecee81c8400206fb8624d49231cfba1d"
     },
     {
       "variant": "primary/no_reduce",
@@ -2902,152 +2902,920 @@
       "caveman": true,
       "language": "fr",
       "surface": "full",
+      "bytes": 4853,
+      "sha256": "d90d099ace6c80cc97af81e5946844f003dace1a7941c89eca0d9a0efc6077b2"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 2474,
+      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 800,
+      "sha256": "91a43c71682ff4e326f7fb16156c1d3431cdbd1a39b9c42d9e8da4b4895ec7e2"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 1566,
+      "sha256": "bf3e7ab81e8953fdeffdaa3c4790b625c471cd9a343b2e77f62f8668a63d9e3a"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 6995,
+      "sha256": "f4a7a9bde55130053b0692aa84d8718cecee81c8400206fb8624d49231cfba1d"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 4853,
+      "sha256": "d90d099ace6c80cc97af81e5946844f003dace1a7941c89eca0d9a0efc6077b2"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 2474,
+      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 7334,
+      "sha256": "b57ac1696e1dfdc57a0f560f5e37f8d004076f7cc20342d1880b7f5cbc8ce606"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 5192,
+      "sha256": "d5b9c60d30ce5c0871b70631ef52813f43e7816fcd932972891503d903982594"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 2474,
+      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 1152,
+      "sha256": "3648b5726c5a4b73c9b48b5d7c7096d3290f2eadc5969a3f19ebe027a5d0c62c"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 1566,
+      "sha256": "bf3e7ab81e8953fdeffdaa3c4790b625c471cd9a343b2e77f62f8668a63d9e3a"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 7334,
+      "sha256": "b57ac1696e1dfdc57a0f560f5e37f8d004076f7cc20342d1880b7f5cbc8ce606"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 5192,
+      "sha256": "d5b9c60d30ce5c0871b70631ef52813f43e7816fcd932972891503d903982594"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": true,
+      "language": "fr",
+      "surface": "full",
+      "bytes": 2474,
+      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4437,
+      "sha256": "7ea948fe5516c1c9904401c25ea7935f11876620287337822a06072ccea43db5"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3027,
+      "sha256": "8b0e6715bd8eec0232ab258873142251cce6201ffbc2c63e4ea952d596719caa"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 68,
+      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4437,
+      "sha256": "7ea948fe5516c1c9904401c25ea7935f11876620287337822a06072ccea43db5"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3027,
+      "sha256": "8b0e6715bd8eec0232ab258873142251cce6201ffbc2c63e4ea952d596719caa"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4670,
+      "sha256": "c184415d73e93cca83001fa4d45ed942c14a1e2d82b1b6d67af06597e547e91f"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3260,
+      "sha256": "22e35136bf047fd8f52f102f02fc6ab425f0fad46b7aab4e85e80e4666d4e7f5"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 68,
+      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4670,
+      "sha256": "c184415d73e93cca83001fa4d45ed942c14a1e2d82b1b6d67af06597e547e91f"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3260,
+      "sha256": "22e35136bf047fd8f52f102f02fc6ab425f0fad46b7aab4e85e80e4666d4e7f5"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4541,
+      "sha256": "c5871c8aa9defccb9e25e5bebd3cf8ec2a27eccea19a63e6f1eefb7bcd3406b4"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3131,
+      "sha256": "fb6d7670f02deca8cf3423bacbe19d2a679b46df447446fb51abcb6361a78791"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 68,
+      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4541,
+      "sha256": "c5871c8aa9defccb9e25e5bebd3cf8ec2a27eccea19a63e6f1eefb7bcd3406b4"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3131,
+      "sha256": "fb6d7670f02deca8cf3423bacbe19d2a679b46df447446fb51abcb6361a78791"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4774,
+      "sha256": "9c3080e3b3eabd4e58ebfa47aaef10f179fb5c31f2af771c8b83c5d15080bff4"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3364,
+      "sha256": "828561eadcd89a7b42fe94c5fda2bdb3576d20d9581dcfadbc0d18ebeefb4c7c"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 68,
+      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4774,
+      "sha256": "9c3080e3b3eabd4e58ebfa47aaef10f179fb5c31f2af771c8b83c5d15080bff4"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3364,
+      "sha256": "828561eadcd89a7b42fe94c5fda2bdb3576d20d9581dcfadbc0d18ebeefb4c7c"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": false,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4482,
+      "sha256": "bc65e26a7578074aeee3a3e54c1877674dc9a923622692b6874e6ddfefc130da"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3072,
+      "sha256": "a4c8a2cac80c7d8eee85db50f968c945d38de027b41ff2c2d353793e1c55ed9e"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 743,
+      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4482,
+      "sha256": "bc65e26a7578074aeee3a3e54c1877674dc9a923622692b6874e6ddfefc130da"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3072,
+      "sha256": "a4c8a2cac80c7d8eee85db50f968c945d38de027b41ff2c2d353793e1c55ed9e"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": false,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4715,
+      "sha256": "5a059fffbc9c581f99b56ba952fbb5f23549809f9eeb5db1582599ecc357fc78"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3305,
+      "sha256": "0ddb70544451883fbe1c4693cb4d070f1d0129b6319471509d1b97cf39d0ba78"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 743,
+      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4715,
+      "sha256": "5a059fffbc9c581f99b56ba952fbb5f23549809f9eeb5db1582599ecc357fc78"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3305,
+      "sha256": "0ddb70544451883fbe1c4693cb4d070f1d0129b6319471509d1b97cf39d0ba78"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": true,
+      "dreamer": false,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4586,
+      "sha256": "82f68c5bac2b792f17520b063db528ba1b17241badd0febf5aaf5579e6d668b4"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3176,
+      "sha256": "7cb17df9bda41f5ce918aaded20f17dcef8da60eb822c38df8a14291cc6bbcbe"
+    },
+    {
+      "variant": "subagent",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "tools_only",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": true,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 743,
+      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
+    },
+    {
+      "variant": "head/reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 4586,
+      "sha256": "82f68c5bac2b792f17520b063db528ba1b17241badd0febf5aaf5579e6d668b4"
+    },
+    {
+      "variant": "head/no_reduce",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3176,
+      "sha256": "7cb17df9bda41f5ce918aaded20f17dcef8da60eb822c38df8a14291cc6bbcbe"
+    },
+    {
+      "variant": "worker",
+      "override": false,
+      "memory": false,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
+    },
+    {
+      "variant": "primary/reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
       "bytes": 4819,
-      "sha256": "6fb120937eb04b2bd25a59f375c7a3289fa5a5c114c105e6fb8c65870d1673fe"
+      "sha256": "9745f7362331219689a0351edf998d0b8f2bc8ef8362231d9af72bc6d90ac97a"
+    },
+    {
+      "variant": "primary/no_reduce",
+      "override": false,
+      "memory": true,
+      "dreamer": true,
+      "temporal": true,
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 3409,
+      "sha256": "47c8bec42d0007867c1c13fadfd58cf553f41a58b214a271674643af495a4ee5"
     },
     {
       "variant": "subagent",
       "override": false,
-      "memory": false,
+      "memory": true,
       "dreamer": true,
       "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 2474,
-      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 1934,
+      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
     },
     {
       "variant": "tools_only",
       "override": false,
-      "memory": false,
+      "memory": true,
       "dreamer": true,
       "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 766,
-      "sha256": "3eb021ed49c3df5ebad4bc4e3e374fa8fc7f0f0bf521fdbd974adf492cf0294d"
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
     },
     {
       "variant": "primary/reduce",
       "override": true,
-      "memory": false,
+      "memory": true,
       "dreamer": true,
       "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 1566,
-      "sha256": "bf3e7ab81e8953fdeffdaa3c4790b625c471cd9a343b2e77f62f8668a63d9e3a"
+      "caveman": false,
+      "language": null,
+      "surface": "light",
+      "bytes": 743,
+      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
     },
     {
       "variant": "head/reduce",
       "override": false,
-      "memory": false,
+      "memory": true,
       "dreamer": true,
       "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 6961,
-      "sha256": "15c1b23330aa932b1b66bdd72f154e28818c6a2a58112a602f705af348854125"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
+      "caveman": false,
+      "language": null,
+      "surface": "light",
       "bytes": 4819,
-      "sha256": "6fb120937eb04b2bd25a59f375c7a3289fa5a5c114c105e6fb8c65870d1673fe"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 2474,
-      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 7300,
-      "sha256": "8b44471c497d15ed7fa8ec34d6ca2b4a481cd62d45ca94acbc74a505dd3aebeb"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 5158,
-      "sha256": "cff5ca672e47b08852a58b1b19039bb2b6d34b139c3583a7120dc9b5928be771"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 2474,
-      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 1118,
-      "sha256": "08b0b17a7054cabd015810d9c5dd61612495079e1a47f0f64f0287c7dad765b7"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 1566,
-      "sha256": "bf3e7ab81e8953fdeffdaa3c4790b625c471cd9a343b2e77f62f8668a63d9e3a"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 7300,
-      "sha256": "8b44471c497d15ed7fa8ec34d6ca2b4a481cd62d45ca94acbc74a505dd3aebeb"
+      "sha256": "9745f7362331219689a0351edf998d0b8f2bc8ef8362231d9af72bc6d90ac97a"
     },
     {
       "variant": "head/no_reduce",
@@ -3055,779 +3823,11 @@
       "memory": true,
       "dreamer": true,
       "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 5158,
-      "sha256": "cff5ca672e47b08852a58b1b19039bb2b6d34b139c3583a7120dc9b5928be771"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": true,
-      "language": "fr",
-      "surface": "full",
-      "bytes": 2474,
-      "sha256": "184be02a6230e4ad30c83490e586da2a75f2aa1c57278e3b24a3f8bb9a137b98"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
       "caveman": false,
       "language": null,
       "surface": "light",
-      "bytes": 4411,
-      "sha256": "5f863837bbac19c92297253e3c5104742090ecd51f698f24c2fbc2da5174c7cf"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3001,
-      "sha256": "97cebb3514f73a5b89ddbce42afc775a410db0f4019b11784520ab95fd34a055"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 68,
-      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4411,
-      "sha256": "5f863837bbac19c92297253e3c5104742090ecd51f698f24c2fbc2da5174c7cf"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3001,
-      "sha256": "97cebb3514f73a5b89ddbce42afc775a410db0f4019b11784520ab95fd34a055"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4644,
-      "sha256": "b31ac3878bd124b8a97e28948ffdbae9af0fca1daefd57320165071225c94a56"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3234,
-      "sha256": "9af95005e2bf5ec56fe154ab53679eb4ea4d9faf3809266c52828ad7ddf49bdd"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 68,
-      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4644,
-      "sha256": "b31ac3878bd124b8a97e28948ffdbae9af0fca1daefd57320165071225c94a56"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3234,
-      "sha256": "9af95005e2bf5ec56fe154ab53679eb4ea4d9faf3809266c52828ad7ddf49bdd"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4515,
-      "sha256": "e55ed7fe1a170bdbab4d78accab01033060a3c682a4db844e5eb32660c639855"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3105,
-      "sha256": "3e267b10dd932e9ba8a0200e95beaedd0d7005ab961fb4b3ff185a02ea23f02f"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 68,
-      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4515,
-      "sha256": "e55ed7fe1a170bdbab4d78accab01033060a3c682a4db844e5eb32660c639855"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3105,
-      "sha256": "3e267b10dd932e9ba8a0200e95beaedd0d7005ab961fb4b3ff185a02ea23f02f"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4748,
-      "sha256": "b7fe890168ada91f5c6c46e6fcd8f63cad386218b986497789ec61df24836695"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3338,
-      "sha256": "51999251c7bdbc07daf4747216ab47e6711fafb3c62e7ff0bba17529801b9ce6"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 68,
-      "sha256": "5ee2f2976a1a805757519c2b043647aeab121844fe775bbc3c8dafe03084773f"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4748,
-      "sha256": "b7fe890168ada91f5c6c46e6fcd8f63cad386218b986497789ec61df24836695"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3338,
-      "sha256": "51999251c7bdbc07daf4747216ab47e6711fafb3c62e7ff0bba17529801b9ce6"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": false,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4456,
-      "sha256": "804c52e6850ae805a302065f864460f4863d6e78423cbb6bac3e2bbd2c241088"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3046,
-      "sha256": "8f26e3c36a6ae40f843f2221af0b53c880ab12c858e8cad36c1f8ec3386fe688"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 743,
-      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4456,
-      "sha256": "804c52e6850ae805a302065f864460f4863d6e78423cbb6bac3e2bbd2c241088"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3046,
-      "sha256": "8f26e3c36a6ae40f843f2221af0b53c880ab12c858e8cad36c1f8ec3386fe688"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": false,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4689,
-      "sha256": "68a6104b7ad1c1f2b1e22125602317c85a76d62945a43bb8127f3dad4347eed1"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3279,
-      "sha256": "53ed2f1f668e1d9ac7176087f4ce366bed67681ab1c5dba1e242bb0f614f09f3"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 743,
-      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4689,
-      "sha256": "68a6104b7ad1c1f2b1e22125602317c85a76d62945a43bb8127f3dad4347eed1"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3279,
-      "sha256": "53ed2f1f668e1d9ac7176087f4ce366bed67681ab1c5dba1e242bb0f614f09f3"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": true,
-      "dreamer": false,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4560,
-      "sha256": "378434710c8b6c8419bc51cb4ceb3fefe545fa5caaf555fc215a9572ba7586c6"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3150,
-      "sha256": "2b23ff9af067fb884fed7780ffd6390ee376d41cb24c686fc53ef82a98c5e76e"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 743,
-      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4560,
-      "sha256": "378434710c8b6c8419bc51cb4ceb3fefe545fa5caaf555fc215a9572ba7586c6"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3150,
-      "sha256": "2b23ff9af067fb884fed7780ffd6390ee376d41cb24c686fc53ef82a98c5e76e"
-    },
-    {
-      "variant": "worker",
-      "override": false,
-      "memory": false,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4793,
-      "sha256": "29d67cb99dae2fa50fe4211ff58f4623dc8dc113e2e9ed7ac80700dc782bb2ac"
-    },
-    {
-      "variant": "primary/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3383,
-      "sha256": "ba4fa84654f5d9cd8632b57943b94867f44330b7e8b648a98b28331b74457974"
-    },
-    {
-      "variant": "subagent",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 1934,
-      "sha256": "45b8712f1787a042d1962cf727ef612350c813ac8f2821902f1986ca80e0e589"
-    },
-    {
-      "variant": "tools_only",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
-    },
-    {
-      "variant": "primary/reduce",
-      "override": true,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 743,
-      "sha256": "7a861e99cd1f8a611099e8624bdd8dc3b4da1486431070ca22d8393c5c74773e"
-    },
-    {
-      "variant": "head/reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 4793,
-      "sha256": "29d67cb99dae2fa50fe4211ff58f4623dc8dc113e2e9ed7ac80700dc782bb2ac"
-    },
-    {
-      "variant": "head/no_reduce",
-      "override": false,
-      "memory": true,
-      "dreamer": true,
-      "temporal": true,
-      "caveman": false,
-      "language": null,
-      "surface": "light",
-      "bytes": 3383,
-      "sha256": "ba4fa84654f5d9cd8632b57943b94867f44330b7e8b648a98b28331b74457974"
+      "bytes": 3409,
+      "sha256": "47c8bec42d0007867c1c13fadfd58cf553f41a58b214a271674643af495a4ee5"
     },
     {
       "variant": "worker",
@@ -3850,8 +3850,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5032,
-      "sha256": "8e15f871717a149a95359e1ff4567a79cc314edb62065a9cbedbebdefc468016"
+      "bytes": 5058,
+      "sha256": "72dc28eed256b278d498350a919ca77dba2034bda6b3aa71ff9031357ac5ea16"
     },
     {
       "variant": "primary/no_reduce",
@@ -3862,8 +3862,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3622,
-      "sha256": "e6ca9b857ecfa41dc34d4da4ed98b26c914c26caf834f7968745581e3a948b4a"
+      "bytes": 3648,
+      "sha256": "62450aca1ed5230fdf34839a22b1e9772876f9fbd14819e84a6de311e46894f5"
     },
     {
       "variant": "subagent",
@@ -3886,8 +3886,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
     },
     {
       "variant": "primary/reduce",
@@ -3910,8 +3910,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5032,
-      "sha256": "8e15f871717a149a95359e1ff4567a79cc314edb62065a9cbedbebdefc468016"
+      "bytes": 5058,
+      "sha256": "72dc28eed256b278d498350a919ca77dba2034bda6b3aa71ff9031357ac5ea16"
     },
     {
       "variant": "head/no_reduce",
@@ -3922,8 +3922,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3622,
-      "sha256": "e6ca9b857ecfa41dc34d4da4ed98b26c914c26caf834f7968745581e3a948b4a"
+      "bytes": 3648,
+      "sha256": "62450aca1ed5230fdf34839a22b1e9772876f9fbd14819e84a6de311e46894f5"
     },
     {
       "variant": "worker",
@@ -3946,8 +3946,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5265,
-      "sha256": "65863de52aa99455b3e4e46cdc203ee39a4da2cc291d3dcc0fa958771622729b"
+      "bytes": 5291,
+      "sha256": "c368310215f071ac77541fa9bc5dc31526fb407ed98b7ee27a123c2912c5f7c6"
     },
     {
       "variant": "primary/no_reduce",
@@ -3958,8 +3958,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3855,
-      "sha256": "31c2fbd9e2269eb290fae14f32573f18e1e7c0522aff3336218b400f04f8e6ab"
+      "bytes": 3881,
+      "sha256": "d1e0277e529849b79c9204766e3dbe99a9f050c42f2e6dd113a1d9bd41ec9017"
     },
     {
       "variant": "subagent",
@@ -3982,8 +3982,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
     },
     {
       "variant": "primary/reduce",
@@ -4006,8 +4006,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5265,
-      "sha256": "65863de52aa99455b3e4e46cdc203ee39a4da2cc291d3dcc0fa958771622729b"
+      "bytes": 5291,
+      "sha256": "c368310215f071ac77541fa9bc5dc31526fb407ed98b7ee27a123c2912c5f7c6"
     },
     {
       "variant": "head/no_reduce",
@@ -4018,8 +4018,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3855,
-      "sha256": "31c2fbd9e2269eb290fae14f32573f18e1e7c0522aff3336218b400f04f8e6ab"
+      "bytes": 3881,
+      "sha256": "d1e0277e529849b79c9204766e3dbe99a9f050c42f2e6dd113a1d9bd41ec9017"
     },
     {
       "variant": "worker",
@@ -4042,8 +4042,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5136,
-      "sha256": "16bc39b457b92e037cfafbbb20a3018ef2f6ed47c6c998e6c4dff6492a7792d4"
+      "bytes": 5162,
+      "sha256": "0bd02c2c8b5e99541407de4d275263336ff1e57a81488d48d7d86d92bf7e2a08"
     },
     {
       "variant": "primary/no_reduce",
@@ -4054,8 +4054,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3726,
-      "sha256": "8ae06ad23d99b653434eea6cb1b4039626130cb90004e4fc12589f7da81a186a"
+      "bytes": 3752,
+      "sha256": "8631a0a6d1bdd4d02c6c117b8cfe1df9892ff5f61fc72b484bc6761bfeea42a1"
     },
     {
       "variant": "subagent",
@@ -4078,8 +4078,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
     },
     {
       "variant": "primary/reduce",
@@ -4102,8 +4102,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5136,
-      "sha256": "16bc39b457b92e037cfafbbb20a3018ef2f6ed47c6c998e6c4dff6492a7792d4"
+      "bytes": 5162,
+      "sha256": "0bd02c2c8b5e99541407de4d275263336ff1e57a81488d48d7d86d92bf7e2a08"
     },
     {
       "variant": "head/no_reduce",
@@ -4114,8 +4114,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3726,
-      "sha256": "8ae06ad23d99b653434eea6cb1b4039626130cb90004e4fc12589f7da81a186a"
+      "bytes": 3752,
+      "sha256": "8631a0a6d1bdd4d02c6c117b8cfe1df9892ff5f61fc72b484bc6761bfeea42a1"
     },
     {
       "variant": "worker",
@@ -4138,8 +4138,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5369,
-      "sha256": "384cb7c4102db6bd945858196340241b8822aa3d8df21e0672efe610bb742d45"
+      "bytes": 5395,
+      "sha256": "5240e64a2e9c262f116b302367ad58300faedd97b492bd892682d48e03ad87f4"
     },
     {
       "variant": "primary/no_reduce",
@@ -4150,8 +4150,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3959,
-      "sha256": "a00cf914c5ce0a0f6f614d614f704810dcbd1de3dfa0046eb9ef1df683ac202b"
+      "bytes": 3985,
+      "sha256": "2382ac89ee6bc0c78ad1e6eb7f9abfb5f3ad9ad011b397ecc3c25a77cb29de14"
     },
     {
       "variant": "subagent",
@@ -4174,8 +4174,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
     },
     {
       "variant": "primary/reduce",
@@ -4198,8 +4198,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5369,
-      "sha256": "384cb7c4102db6bd945858196340241b8822aa3d8df21e0672efe610bb742d45"
+      "bytes": 5395,
+      "sha256": "5240e64a2e9c262f116b302367ad58300faedd97b492bd892682d48e03ad87f4"
     },
     {
       "variant": "head/no_reduce",
@@ -4210,8 +4210,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3959,
-      "sha256": "a00cf914c5ce0a0f6f614d614f704810dcbd1de3dfa0046eb9ef1df683ac202b"
+      "bytes": 3985,
+      "sha256": "2382ac89ee6bc0c78ad1e6eb7f9abfb5f3ad9ad011b397ecc3c25a77cb29de14"
     },
     {
       "variant": "worker",
@@ -4234,8 +4234,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5077,
-      "sha256": "0f0d08ad5807fcad0ced151311548d424de6fd1df47b3d57ee137040643d08a5"
+      "bytes": 5103,
+      "sha256": "ecc952fee8bc82923ba29170cd489e36852232fd90f44f73865618eaf383454e"
     },
     {
       "variant": "primary/no_reduce",
@@ -4246,8 +4246,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3667,
-      "sha256": "77ce0efa46e5ca2d1454923d013a2ac995e8d45ee73310b1a841438c8fe779ee"
+      "bytes": 3693,
+      "sha256": "f5f5808789aefdd48d1d48d67f51581830228f456c46170ff0436dfc51429e86"
     },
     {
       "variant": "subagent",
@@ -4270,8 +4270,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
     },
     {
       "variant": "primary/reduce",
@@ -4294,8 +4294,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5077,
-      "sha256": "0f0d08ad5807fcad0ced151311548d424de6fd1df47b3d57ee137040643d08a5"
+      "bytes": 5103,
+      "sha256": "ecc952fee8bc82923ba29170cd489e36852232fd90f44f73865618eaf383454e"
     },
     {
       "variant": "head/no_reduce",
@@ -4306,8 +4306,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3667,
-      "sha256": "77ce0efa46e5ca2d1454923d013a2ac995e8d45ee73310b1a841438c8fe779ee"
+      "bytes": 3693,
+      "sha256": "f5f5808789aefdd48d1d48d67f51581830228f456c46170ff0436dfc51429e86"
     },
     {
       "variant": "worker",
@@ -4330,8 +4330,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5310,
-      "sha256": "2195da2573266d1f7deefeafd756d9e40a0607735c109d5457abda85256e7f53"
+      "bytes": 5336,
+      "sha256": "91d78d033a252e467f20fa7989fc4e1bcbb404f5a5ae0a62e4fb4f70b2aa1833"
     },
     {
       "variant": "primary/no_reduce",
@@ -4342,8 +4342,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3900,
-      "sha256": "8a182a495963992242fbc3285edd60ce0534a80392e115991a696145090efd1d"
+      "bytes": 3926,
+      "sha256": "3d1a10350a54236b84da4c4638da5a47a0429aa2f4ec1f4798aedbb6e22041e8"
     },
     {
       "variant": "subagent",
@@ -4366,8 +4366,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
     },
     {
       "variant": "primary/reduce",
@@ -4390,8 +4390,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5310,
-      "sha256": "2195da2573266d1f7deefeafd756d9e40a0607735c109d5457abda85256e7f53"
+      "bytes": 5336,
+      "sha256": "91d78d033a252e467f20fa7989fc4e1bcbb404f5a5ae0a62e4fb4f70b2aa1833"
     },
     {
       "variant": "head/no_reduce",
@@ -4402,8 +4402,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3900,
-      "sha256": "8a182a495963992242fbc3285edd60ce0534a80392e115991a696145090efd1d"
+      "bytes": 3926,
+      "sha256": "3d1a10350a54236b84da4c4638da5a47a0429aa2f4ec1f4798aedbb6e22041e8"
     },
     {
       "variant": "worker",
@@ -4426,8 +4426,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5181,
-      "sha256": "fd0ac466fc03291b09bc4f1c7aeba242105f6ec7e6768792d0cc4dcc565ad266"
+      "bytes": 5207,
+      "sha256": "e9cacb9dfae6c91da4575cb7bd0cf971a00a037be98aee065c101b135f161abf"
     },
     {
       "variant": "primary/no_reduce",
@@ -4438,8 +4438,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3771,
-      "sha256": "1aef400615418461c0814151c18a4a29d8ca0ebca4e2f1a84a32e974a708f9ed"
+      "bytes": 3797,
+      "sha256": "7a8b974aa8238c36d7339011f02fcecbdcf4aa58662feb9ac88cb8931206dc34"
     },
     {
       "variant": "subagent",
@@ -4462,8 +4462,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 472,
-      "sha256": "8b825014846c05677851770b58782b27ffb50e3c2cf686c5674450ea467c3c2f"
+      "bytes": 498,
+      "sha256": "e750563c0ca39b719bad48372bc118573c6af89f26370479d9e8bff5ea86c6df"
     },
     {
       "variant": "primary/reduce",
@@ -4486,8 +4486,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5181,
-      "sha256": "fd0ac466fc03291b09bc4f1c7aeba242105f6ec7e6768792d0cc4dcc565ad266"
+      "bytes": 5207,
+      "sha256": "e9cacb9dfae6c91da4575cb7bd0cf971a00a037be98aee065c101b135f161abf"
     },
     {
       "variant": "head/no_reduce",
@@ -4498,8 +4498,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 3771,
-      "sha256": "1aef400615418461c0814151c18a4a29d8ca0ebca4e2f1a84a32e974a708f9ed"
+      "bytes": 3797,
+      "sha256": "7a8b974aa8238c36d7339011f02fcecbdcf4aa58662feb9ac88cb8931206dc34"
     },
     {
       "variant": "worker",
@@ -4522,8 +4522,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5414,
-      "sha256": "3dae24ef13e79d4c637744dd17929f29aed06885a9f90d6f33de56c11c200591"
+      "bytes": 5440,
+      "sha256": "dacd3c06bb75515a585e89a25d7fbbfc929735973e9199d6e6dd2f5c11c8e0a2"
     },
     {
       "variant": "primary/no_reduce",
@@ -4534,8 +4534,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 4004,
-      "sha256": "c70a62d2b0df1d267cf6828bf5e6cebfe55325d827ec62dee19a8a523c3b7067"
+      "bytes": 4030,
+      "sha256": "0790b88db182a2cf8a7296ac62ca21b5afe21fa9d1fab30afddc9981034db13c"
     },
     {
       "variant": "subagent",
@@ -4558,8 +4558,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 725,
-      "sha256": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8"
+      "bytes": 751,
+      "sha256": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998"
     },
     {
       "variant": "primary/reduce",
@@ -4582,8 +4582,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 5414,
-      "sha256": "3dae24ef13e79d4c637744dd17929f29aed06885a9f90d6f33de56c11c200591"
+      "bytes": 5440,
+      "sha256": "dacd3c06bb75515a585e89a25d7fbbfc929735973e9199d6e6dd2f5c11c8e0a2"
     },
     {
       "variant": "head/no_reduce",
@@ -4594,8 +4594,8 @@
       "caveman": true,
       "language": null,
       "surface": "light",
-      "bytes": 4004,
-      "sha256": "c70a62d2b0df1d267cf6828bf5e6cebfe55325d827ec62dee19a8a523c3b7067"
+      "bytes": 4030,
+      "sha256": "0790b88db182a2cf8a7296ac62ca21b5afe21fa9d1fab30afddc9981034db13c"
     },
     {
       "variant": "worker",
@@ -4618,8 +4618,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4613,
-      "sha256": "c2b3af122f7a4661f937117a13d79d6e9a02ed2af01b1b360055778feb90d425"
+      "bytes": 4639,
+      "sha256": "473cb17cc3be773ca9b71066746b74ec05ce525b3650c7d7bdb510efcf688013"
     },
     {
       "variant": "primary/no_reduce",
@@ -4630,8 +4630,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3203,
-      "sha256": "0d53ce55fc69e6091c8d5516d4c0ba679e8322e0e15ee3483100bc568162823a"
+      "bytes": 3229,
+      "sha256": "a372896a3b3c6941861dcdfb34669c142d746437046cc4e7c11341e5adf1b9b5"
     },
     {
       "variant": "subagent",
@@ -4654,8 +4654,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -4678,8 +4678,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4613,
-      "sha256": "c2b3af122f7a4661f937117a13d79d6e9a02ed2af01b1b360055778feb90d425"
+      "bytes": 4639,
+      "sha256": "473cb17cc3be773ca9b71066746b74ec05ce525b3650c7d7bdb510efcf688013"
     },
     {
       "variant": "head/no_reduce",
@@ -4690,8 +4690,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3203,
-      "sha256": "0d53ce55fc69e6091c8d5516d4c0ba679e8322e0e15ee3483100bc568162823a"
+      "bytes": 3229,
+      "sha256": "a372896a3b3c6941861dcdfb34669c142d746437046cc4e7c11341e5adf1b9b5"
     },
     {
       "variant": "worker",
@@ -4714,8 +4714,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4846,
-      "sha256": "42cb098d0641d52d839ca6d6d84f393ebe7e75b9413fffe8670ee8999d385ebf"
+      "bytes": 4872,
+      "sha256": "6ee0d937f16f4fabfd81069e8fe5be4a4dd1e0ff7a58b90b0130701994a342da"
     },
     {
       "variant": "primary/no_reduce",
@@ -4726,8 +4726,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3436,
-      "sha256": "799ba49ec6eadf49a4be6b3ec478c65febea15971c24bcb4de6b1e9c34ea089a"
+      "bytes": 3462,
+      "sha256": "ee3db5699cf628b601bd5efc57c9ef422dfee80ec12a6857a68c186b6cc03231"
     },
     {
       "variant": "subagent",
@@ -4750,8 +4750,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -4774,8 +4774,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4846,
-      "sha256": "42cb098d0641d52d839ca6d6d84f393ebe7e75b9413fffe8670ee8999d385ebf"
+      "bytes": 4872,
+      "sha256": "6ee0d937f16f4fabfd81069e8fe5be4a4dd1e0ff7a58b90b0130701994a342da"
     },
     {
       "variant": "head/no_reduce",
@@ -4786,8 +4786,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3436,
-      "sha256": "799ba49ec6eadf49a4be6b3ec478c65febea15971c24bcb4de6b1e9c34ea089a"
+      "bytes": 3462,
+      "sha256": "ee3db5699cf628b601bd5efc57c9ef422dfee80ec12a6857a68c186b6cc03231"
     },
     {
       "variant": "worker",
@@ -4810,8 +4810,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4717,
-      "sha256": "4fd5dab64264b40706c54e05c802c0d499ccbb9fa51f92776cee01d428468f73"
+      "bytes": 4743,
+      "sha256": "e5e5253563b122395c3ff7ff32a36b1ba79c03c0a2a327b74c52464ccfa56a04"
     },
     {
       "variant": "primary/no_reduce",
@@ -4822,8 +4822,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3307,
-      "sha256": "172d09f58dcd536f4f21891afa2cc6e3ea2176d113fbd9749598d0502a19d0db"
+      "bytes": 3333,
+      "sha256": "1242ea91d06b56078083904d1d2a4682eea2f9b4bbf8f96f11764aa323f48f26"
     },
     {
       "variant": "subagent",
@@ -4846,8 +4846,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -4870,8 +4870,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4717,
-      "sha256": "4fd5dab64264b40706c54e05c802c0d499ccbb9fa51f92776cee01d428468f73"
+      "bytes": 4743,
+      "sha256": "e5e5253563b122395c3ff7ff32a36b1ba79c03c0a2a327b74c52464ccfa56a04"
     },
     {
       "variant": "head/no_reduce",
@@ -4882,8 +4882,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3307,
-      "sha256": "172d09f58dcd536f4f21891afa2cc6e3ea2176d113fbd9749598d0502a19d0db"
+      "bytes": 3333,
+      "sha256": "1242ea91d06b56078083904d1d2a4682eea2f9b4bbf8f96f11764aa323f48f26"
     },
     {
       "variant": "worker",
@@ -4906,8 +4906,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4950,
-      "sha256": "d6418d0f615dbb5f0828fe73cbb4ba49db59c64be443f1b5e637ab6459ea6d24"
+      "bytes": 4976,
+      "sha256": "6bf09c800ab89b4a834bf471a7826f5838e6cac6c8cb3768738c0d365f358a96"
     },
     {
       "variant": "primary/no_reduce",
@@ -4918,8 +4918,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3540,
-      "sha256": "976de8cfe85f94e0731b78f9e1e1c0c1c705bd8608b1067c7b718c47157e1c7d"
+      "bytes": 3566,
+      "sha256": "4a57ce6599c6eccedddc6eb102781bab92315888f573b877fb4f8b5854290926"
     },
     {
       "variant": "subagent",
@@ -4942,8 +4942,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -4966,8 +4966,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4950,
-      "sha256": "d6418d0f615dbb5f0828fe73cbb4ba49db59c64be443f1b5e637ab6459ea6d24"
+      "bytes": 4976,
+      "sha256": "6bf09c800ab89b4a834bf471a7826f5838e6cac6c8cb3768738c0d365f358a96"
     },
     {
       "variant": "head/no_reduce",
@@ -4978,8 +4978,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3540,
-      "sha256": "976de8cfe85f94e0731b78f9e1e1c0c1c705bd8608b1067c7b718c47157e1c7d"
+      "bytes": 3566,
+      "sha256": "4a57ce6599c6eccedddc6eb102781bab92315888f573b877fb4f8b5854290926"
     },
     {
       "variant": "worker",
@@ -5002,8 +5002,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4658,
-      "sha256": "069dcaf6d02b78629777c13891e32c7ddc59bd44d29f2e4a3ceaeacc0c6d2711"
+      "bytes": 4684,
+      "sha256": "0fa952a69555e3797a92f3facf613a9000718d1fe8276729e8e7d9129a4db520"
     },
     {
       "variant": "primary/no_reduce",
@@ -5014,8 +5014,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3248,
-      "sha256": "f3a53750412bd34050e87082ad31cadd34232191b3033c12e0adc650c2c38dff"
+      "bytes": 3274,
+      "sha256": "4c8dc9981fcafdccce69e0e0acbf86120e3518b2026b51b715d627638bb18334"
     },
     {
       "variant": "subagent",
@@ -5038,8 +5038,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -5062,8 +5062,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4658,
-      "sha256": "069dcaf6d02b78629777c13891e32c7ddc59bd44d29f2e4a3ceaeacc0c6d2711"
+      "bytes": 4684,
+      "sha256": "0fa952a69555e3797a92f3facf613a9000718d1fe8276729e8e7d9129a4db520"
     },
     {
       "variant": "head/no_reduce",
@@ -5074,8 +5074,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3248,
-      "sha256": "f3a53750412bd34050e87082ad31cadd34232191b3033c12e0adc650c2c38dff"
+      "bytes": 3274,
+      "sha256": "4c8dc9981fcafdccce69e0e0acbf86120e3518b2026b51b715d627638bb18334"
     },
     {
       "variant": "worker",
@@ -5098,8 +5098,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4891,
-      "sha256": "2afc86fcf70da0c13ca9828ac1e8323b2b638d0cd72e9dd6c35a0de66bff88cb"
+      "bytes": 4917,
+      "sha256": "c86f5ccc94d85c9209d74c434ebd2a96a40637da2e801b40ef5f78b3fc774e74"
     },
     {
       "variant": "primary/no_reduce",
@@ -5110,8 +5110,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3481,
-      "sha256": "a0857423f6be0cea547b04d2015657721428ca7636f8f23e8d1b89b20d5d20da"
+      "bytes": 3507,
+      "sha256": "6335e85af96d72006cbb0e8b87c848b99972088fca9803bd1b837d2ee9f19816"
     },
     {
       "variant": "subagent",
@@ -5134,8 +5134,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -5158,8 +5158,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4891,
-      "sha256": "2afc86fcf70da0c13ca9828ac1e8323b2b638d0cd72e9dd6c35a0de66bff88cb"
+      "bytes": 4917,
+      "sha256": "c86f5ccc94d85c9209d74c434ebd2a96a40637da2e801b40ef5f78b3fc774e74"
     },
     {
       "variant": "head/no_reduce",
@@ -5170,8 +5170,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3481,
-      "sha256": "a0857423f6be0cea547b04d2015657721428ca7636f8f23e8d1b89b20d5d20da"
+      "bytes": 3507,
+      "sha256": "6335e85af96d72006cbb0e8b87c848b99972088fca9803bd1b837d2ee9f19816"
     },
     {
       "variant": "worker",
@@ -5194,8 +5194,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4762,
-      "sha256": "023194c257f6e308537839143a7f0609197276962b5dc58272f1998955712caa"
+      "bytes": 4788,
+      "sha256": "044ec465f7e4eceedcb001163f861fd1106bbc821102343a2f90b3404ca0cba2"
     },
     {
       "variant": "primary/no_reduce",
@@ -5206,8 +5206,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3352,
-      "sha256": "80cb67aeb80ce726db792c20660a74cc3a2679587c501d2424e2f978d2b87e5b"
+      "bytes": 3378,
+      "sha256": "baea1e7666386db6429a85ed2bf04b482495b1db639404be7c2db8697faaa3a5"
     },
     {
       "variant": "subagent",
@@ -5230,8 +5230,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -5254,8 +5254,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4762,
-      "sha256": "023194c257f6e308537839143a7f0609197276962b5dc58272f1998955712caa"
+      "bytes": 4788,
+      "sha256": "044ec465f7e4eceedcb001163f861fd1106bbc821102343a2f90b3404ca0cba2"
     },
     {
       "variant": "head/no_reduce",
@@ -5266,8 +5266,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3352,
-      "sha256": "80cb67aeb80ce726db792c20660a74cc3a2679587c501d2424e2f978d2b87e5b"
+      "bytes": 3378,
+      "sha256": "baea1e7666386db6429a85ed2bf04b482495b1db639404be7c2db8697faaa3a5"
     },
     {
       "variant": "worker",
@@ -5290,8 +5290,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4995,
-      "sha256": "d80cd4f6e4cc27650fa48f55f8d16e88583ab5f0c7b494254c54db154a14db05"
+      "bytes": 5021,
+      "sha256": "6162eb80e8d13274a3cf48f882d89772cbae3e1f72a233144c7210247764f0c8"
     },
     {
       "variant": "primary/no_reduce",
@@ -5302,8 +5302,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3585,
-      "sha256": "db32b8429cd994844350e3168f01f222620b99335410958e908c687a8b1110f3"
+      "bytes": 3611,
+      "sha256": "636a03460886b5f60a4926358808232b2ddd55d3d307ae7743af697c43fe5c8a"
     },
     {
       "variant": "subagent",
@@ -5326,8 +5326,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -5350,8 +5350,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 4995,
-      "sha256": "d80cd4f6e4cc27650fa48f55f8d16e88583ab5f0c7b494254c54db154a14db05"
+      "bytes": 5021,
+      "sha256": "6162eb80e8d13274a3cf48f882d89772cbae3e1f72a233144c7210247764f0c8"
     },
     {
       "variant": "head/no_reduce",
@@ -5362,8 +5362,8 @@
       "caveman": false,
       "language": "fr",
       "surface": "light",
-      "bytes": 3585,
-      "sha256": "db32b8429cd994844350e3168f01f222620b99335410958e908c687a8b1110f3"
+      "bytes": 3611,
+      "sha256": "636a03460886b5f60a4926358808232b2ddd55d3d307ae7743af697c43fe5c8a"
     },
     {
       "variant": "worker",
@@ -5386,8 +5386,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5234,
-      "sha256": "db184140ad27cdf750fab19531cc7148e24dd7bf5444951e6fc3f2c0f1912960"
+      "bytes": 5260,
+      "sha256": "5836b3123c83e93c0ce8e5f09e8bfd1a5c0243b4c2180dfa3390f84024b99267"
     },
     {
       "variant": "primary/no_reduce",
@@ -5398,8 +5398,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3824,
-      "sha256": "85aca6aa695ac658477bcb349c7cef39dd47b14073a41593f0f212586a627c72"
+      "bytes": 3850,
+      "sha256": "147581a7fe42522352f02b489119c21d5802be724a0b070f35d254d86bc98249"
     },
     {
       "variant": "subagent",
@@ -5422,8 +5422,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -5446,8 +5446,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5234,
-      "sha256": "db184140ad27cdf750fab19531cc7148e24dd7bf5444951e6fc3f2c0f1912960"
+      "bytes": 5260,
+      "sha256": "5836b3123c83e93c0ce8e5f09e8bfd1a5c0243b4c2180dfa3390f84024b99267"
     },
     {
       "variant": "head/no_reduce",
@@ -5458,8 +5458,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3824,
-      "sha256": "85aca6aa695ac658477bcb349c7cef39dd47b14073a41593f0f212586a627c72"
+      "bytes": 3850,
+      "sha256": "147581a7fe42522352f02b489119c21d5802be724a0b070f35d254d86bc98249"
     },
     {
       "variant": "worker",
@@ -5482,8 +5482,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5467,
-      "sha256": "1481fad9fba05412cd125fbe39450133859b40b4179d229480b5719c5d73ad74"
+      "bytes": 5493,
+      "sha256": "2951e9174adaf148eb57fbd72a2489eb4343cc5530343adf72017ffb14feb9b3"
     },
     {
       "variant": "primary/no_reduce",
@@ -5494,8 +5494,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4057,
-      "sha256": "dc4401964676a9367c189810d277ca63d954062adc8880b67b90593315769dc2"
+      "bytes": 4083,
+      "sha256": "5cb6956b34470d4e5973e6a0f166c82ec7b8f0522cf9b7a1520c81aecc2010bc"
     },
     {
       "variant": "subagent",
@@ -5518,8 +5518,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -5542,8 +5542,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5467,
-      "sha256": "1481fad9fba05412cd125fbe39450133859b40b4179d229480b5719c5d73ad74"
+      "bytes": 5493,
+      "sha256": "2951e9174adaf148eb57fbd72a2489eb4343cc5530343adf72017ffb14feb9b3"
     },
     {
       "variant": "head/no_reduce",
@@ -5554,8 +5554,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4057,
-      "sha256": "dc4401964676a9367c189810d277ca63d954062adc8880b67b90593315769dc2"
+      "bytes": 4083,
+      "sha256": "5cb6956b34470d4e5973e6a0f166c82ec7b8f0522cf9b7a1520c81aecc2010bc"
     },
     {
       "variant": "worker",
@@ -5578,8 +5578,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5338,
-      "sha256": "8bcfc0f7b843ed85f8ef2a6bf2d4fe22e55bfa16ffb5edc24ff0481eb8d399f0"
+      "bytes": 5364,
+      "sha256": "faa1b59c0ec5f5916c553e24b31d0b77488d4786cab397d0fb34b645c8157a3c"
     },
     {
       "variant": "primary/no_reduce",
@@ -5590,8 +5590,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3928,
-      "sha256": "b33f2e2f17b37164e571561d7c7c1b10e84961cf58bd3b1e787dd185e7c361e4"
+      "bytes": 3954,
+      "sha256": "11562bfcec7d5b9f686e20ad81c68c3847876106621db8ebcc6303095725bc89"
     },
     {
       "variant": "subagent",
@@ -5614,8 +5614,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -5638,8 +5638,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5338,
-      "sha256": "8bcfc0f7b843ed85f8ef2a6bf2d4fe22e55bfa16ffb5edc24ff0481eb8d399f0"
+      "bytes": 5364,
+      "sha256": "faa1b59c0ec5f5916c553e24b31d0b77488d4786cab397d0fb34b645c8157a3c"
     },
     {
       "variant": "head/no_reduce",
@@ -5650,8 +5650,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3928,
-      "sha256": "b33f2e2f17b37164e571561d7c7c1b10e84961cf58bd3b1e787dd185e7c361e4"
+      "bytes": 3954,
+      "sha256": "11562bfcec7d5b9f686e20ad81c68c3847876106621db8ebcc6303095725bc89"
     },
     {
       "variant": "worker",
@@ -5674,8 +5674,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5571,
-      "sha256": "8e7d431061e2e7e4e288d9d415bd6b4c644ab3fbe67c074469d28eb3cc26bb8f"
+      "bytes": 5597,
+      "sha256": "1417b76ba7bb71819b90bffc5a139b3944a24ecb055f5d77ac8129780e4e30ba"
     },
     {
       "variant": "primary/no_reduce",
@@ -5686,8 +5686,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4161,
-      "sha256": "720165e2ea2b5230d5f99c6d9383343ab148cacdf8cfb52f5c91761c66ac977a"
+      "bytes": 4187,
+      "sha256": "ecbe9ae7af1f6fda5f5056179b9efcb94f48872007003cb7cfea42488ce26126"
     },
     {
       "variant": "subagent",
@@ -5710,8 +5710,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -5734,8 +5734,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5571,
-      "sha256": "8e7d431061e2e7e4e288d9d415bd6b4c644ab3fbe67c074469d28eb3cc26bb8f"
+      "bytes": 5597,
+      "sha256": "1417b76ba7bb71819b90bffc5a139b3944a24ecb055f5d77ac8129780e4e30ba"
     },
     {
       "variant": "head/no_reduce",
@@ -5746,8 +5746,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4161,
-      "sha256": "720165e2ea2b5230d5f99c6d9383343ab148cacdf8cfb52f5c91761c66ac977a"
+      "bytes": 4187,
+      "sha256": "ecbe9ae7af1f6fda5f5056179b9efcb94f48872007003cb7cfea42488ce26126"
     },
     {
       "variant": "worker",
@@ -5770,8 +5770,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5279,
-      "sha256": "988860aeb2df39d16a24dbfd81a959cf73f932f16c1c51c709dd1ba027ec018b"
+      "bytes": 5305,
+      "sha256": "fa96b4badebf130e603177403143c6c62dd2b85d81914a2ca0b72167efac4e3e"
     },
     {
       "variant": "primary/no_reduce",
@@ -5782,8 +5782,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3869,
-      "sha256": "8e88dfeb2cae708a08c486a6ab35e22b0764e6c5b536eb49bb6737cbf7ffc11d"
+      "bytes": 3895,
+      "sha256": "676f9da6d1132541ba35858faaad58b8a30dcd078964647aad60bdc91dab6045"
     },
     {
       "variant": "subagent",
@@ -5806,8 +5806,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -5830,8 +5830,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5279,
-      "sha256": "988860aeb2df39d16a24dbfd81a959cf73f932f16c1c51c709dd1ba027ec018b"
+      "bytes": 5305,
+      "sha256": "fa96b4badebf130e603177403143c6c62dd2b85d81914a2ca0b72167efac4e3e"
     },
     {
       "variant": "head/no_reduce",
@@ -5842,8 +5842,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3869,
-      "sha256": "8e88dfeb2cae708a08c486a6ab35e22b0764e6c5b536eb49bb6737cbf7ffc11d"
+      "bytes": 3895,
+      "sha256": "676f9da6d1132541ba35858faaad58b8a30dcd078964647aad60bdc91dab6045"
     },
     {
       "variant": "worker",
@@ -5866,8 +5866,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5512,
-      "sha256": "ae04473e332be08132f653afe1dc0068fd2914edd8f69fe8ff75d4cacfb12198"
+      "bytes": 5538,
+      "sha256": "88a5e2a004eb03fddddf36e5952371cd71fa6f327c1b0f21dc02676654f59a7c"
     },
     {
       "variant": "primary/no_reduce",
@@ -5878,8 +5878,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4102,
-      "sha256": "fba01d86a505bb2ca25e959358bff888a7ab487a7ac752e87137df688ec8d5f5"
+      "bytes": 4128,
+      "sha256": "8cb93aeefc3f506839360f487c2d753c6b942fb69185f15346c5e98d401ae01c"
     },
     {
       "variant": "subagent",
@@ -5902,8 +5902,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -5926,8 +5926,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5512,
-      "sha256": "ae04473e332be08132f653afe1dc0068fd2914edd8f69fe8ff75d4cacfb12198"
+      "bytes": 5538,
+      "sha256": "88a5e2a004eb03fddddf36e5952371cd71fa6f327c1b0f21dc02676654f59a7c"
     },
     {
       "variant": "head/no_reduce",
@@ -5938,8 +5938,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4102,
-      "sha256": "fba01d86a505bb2ca25e959358bff888a7ab487a7ac752e87137df688ec8d5f5"
+      "bytes": 4128,
+      "sha256": "8cb93aeefc3f506839360f487c2d753c6b942fb69185f15346c5e98d401ae01c"
     },
     {
       "variant": "worker",
@@ -5962,8 +5962,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5383,
-      "sha256": "bac6dbe7936c216295288ec941e9cd27160deb16b5f9355388c798598877162a"
+      "bytes": 5409,
+      "sha256": "2896a59bf3f7561a9b1caa2715a88909fe8f04d55ffdf8fab7e0757f20a1d7ac"
     },
     {
       "variant": "primary/no_reduce",
@@ -5974,8 +5974,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3973,
-      "sha256": "04694b14f767a1e4cd3a9494341d3f6b43da3dbcfb363982963b037f9c12db44"
+      "bytes": 3999,
+      "sha256": "66045e36e560316eec161260bcb6e95c4ab21c9237483c2356ee4d1608d70ff2"
     },
     {
       "variant": "subagent",
@@ -5998,8 +5998,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 674,
-      "sha256": "a7f1318d047ce109218864492264006588f2caf8147557b62a82dd16fb0dcce1"
+      "bytes": 700,
+      "sha256": "614c879254941d1e74ef367a7415caf60ba1fdb9312b1fb35ae0b7a5fd29b8da"
     },
     {
       "variant": "primary/reduce",
@@ -6022,8 +6022,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5383,
-      "sha256": "bac6dbe7936c216295288ec941e9cd27160deb16b5f9355388c798598877162a"
+      "bytes": 5409,
+      "sha256": "2896a59bf3f7561a9b1caa2715a88909fe8f04d55ffdf8fab7e0757f20a1d7ac"
     },
     {
       "variant": "head/no_reduce",
@@ -6034,8 +6034,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 3973,
-      "sha256": "04694b14f767a1e4cd3a9494341d3f6b43da3dbcfb363982963b037f9c12db44"
+      "bytes": 3999,
+      "sha256": "66045e36e560316eec161260bcb6e95c4ab21c9237483c2356ee4d1608d70ff2"
     },
     {
       "variant": "worker",
@@ -6058,8 +6058,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5616,
-      "sha256": "317a6758dabd4da3db4630a698520a623b3a0ecc2e45c6f4a2fd59a6fe0a18eb"
+      "bytes": 5642,
+      "sha256": "02c9edd79dc745adbbb2256787d2a7d50388b68f9ef548668b69c3a46aad42d7"
     },
     {
       "variant": "primary/no_reduce",
@@ -6070,8 +6070,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4206,
-      "sha256": "82fea10b5fd417525058742951597181ff18df2b062c9dd942a9ced35e73d417"
+      "bytes": 4232,
+      "sha256": "5505f58f76d053bc064fb20a9a6eb3853413fb1cf77ff4a1f616359cf11e2433"
     },
     {
       "variant": "subagent",
@@ -6094,8 +6094,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 927,
-      "sha256": "ffb6bc9b49df778243ab1e2b7f4c389726fa4d12dbdc2c649c2e19f7a0c53e8f"
+      "bytes": 953,
+      "sha256": "5731f37c2b89e70f3eee9e4b4e3bfa164ced004994562892391b753d495c229f"
     },
     {
       "variant": "primary/reduce",
@@ -6118,8 +6118,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 5616,
-      "sha256": "317a6758dabd4da3db4630a698520a623b3a0ecc2e45c6f4a2fd59a6fe0a18eb"
+      "bytes": 5642,
+      "sha256": "02c9edd79dc745adbbb2256787d2a7d50388b68f9ef548668b69c3a46aad42d7"
     },
     {
       "variant": "head/no_reduce",
@@ -6130,8 +6130,8 @@
       "caveman": true,
       "language": "fr",
       "surface": "light",
-      "bytes": 4206,
-      "sha256": "82fea10b5fd417525058742951597181ff18df2b062c9dd942a9ced35e73d417"
+      "bytes": 4232,
+      "sha256": "5505f58f76d053bc064fb20a9a6eb3853413fb1cf77ff4a1f616359cf11e2433"
     },
     {
       "variant": "worker",

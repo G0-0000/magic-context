@@ -1,6 +1,6 @@
 {
-  "generation": "1fba547a8ae3692a9c093a129620cb39d8b7514e32e643d95b3e4b09a26b4428",
-  "catalog_digest": "1fba547a8ae3692a9c093a129620cb39d8b7514e32e643d95b3e4b09a26b4428",
+  "generation": "e36535e996402a0b8c2ba4b45ba6fa346bad8204ce404ff5507856f25fc40da0",
+  "catalog_digest": "e36535e996402a0b8c2ba4b45ba6fa346bad8204ce404ff5507856f25fc40da0",
   "composition_digest": "4f419cf9a5a1a35380ef9ce2dbf1452e9e1f8f137218053ac076174a389df77e",
   "tools": [
     {
@@ -148,14 +148,14 @@
       "capabilities": [
         "magic-context:archive.search/v1"
       ],
-      "description": "Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: \"How are retry_backoff_ms and max_retries configured?\"; Bad: \"upload client retry backoff config\"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: [\"memory\"]` answers from project memories only; exclude `\"memory\"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates.",
+      "description": "Ask the archive a question — project memories, compacted conversation, commits, primers, notes, and the cross-project wiki. ALWAYS write one complete English question (even in non-English chats) carrying 2–3 exact anchor terms (paths, symbols, config keys, errors) — NEVER pass bare keywords (Good: \"How are retry_backoff_ms and max_retries configured?\"; Bad: \"upload client retry backoff config\"). Default (omit sources/from/to) returns a synthesized answer grounded in project memories (`#id`) and non-memory hits, with automatic wiki fallback; `sources: [\"memory\"]` answers from project memories only; exclude `\"memory\"`, pass `sources: []`, or set `from`/`to` for raw ranked excerpts (filtering visible memories and live tail). Memory IDs alone (`#7234`) resolve directly. Sources (omit for default): memory (rules, decisions, config), message (compacted conversation; ordinals for ctx_expand), git_commit (commits), primer (distilled project Q&A), note (parked follow-ups), wiki (cross-project Markdown knowledge base via hybrid search; automatic fallback or explicit). `from`/`to` restrict raw retrieval to inclusive UTC dates.",
       "input_schema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
             "maxLength": 1024,
-            "description": "Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."
+            "description": "ALWAYS write a complete English question (even in non-English chats) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: \"How is retry_backoff_ms configured?\"; Bad: \"retry backoff config\"). Memory IDs alone (\"#7234\") resolve directly."
           },
           "limit": {
             "type": "integer",
@@ -195,9 +195,9 @@
     }
   ],
   "system_text": {
-    "text": "## Magic Context\n\n`ctx_search` searches this project's archive — what earlier sessions said and decided, commits and notes; ask it before asking the user anything that may already be recorded, phrased as a complete question (prefer English) with 2–3 exact anchor terms, never bare keywords. `ctx_memory` pins facts that stay true for the months this work lasts, for you and every agent on the project: what must not have to be found again, especially what cost you turns. They are not shown to you automatically; recall them with `ctx_search`. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note; \"take a note\" from the user always goes there.",
-    "item_digest": "8cafb9e7f03087e40999a05e3d1d9e6f10ac6d7f75be594ce7901e2e28b5dbf8",
-    "preflight_digest": "77a153423626622912c0d3887207954e431ef0868ffc3f2465373f46b6161edd",
+    "text": "## Magic Context\n\n`ctx_search` searches this project's archive — what earlier sessions said and decided, commits and notes; ask it before asking the user anything that may already be recorded, ALWAYS phrased as a complete English question (even in non-English chats) with 2–3 exact anchor terms, never bare keywords. `ctx_memory` pins facts that stay true for the months this work lasts, for you and every agent on the project: what must not have to be found again, especially what cost you turns. They are not shown to you automatically; recall them with `ctx_search`. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note; \"take a note\" from the user always goes there.",
+    "item_digest": "1b9019d8d0d9b58bd52bf722761b31bb4f13044c1afc25dff66ac3cd6f308998",
+    "preflight_digest": "6c48372d915882bb76b6e452a8b1982ac7a642339cdc4a9ee3cfbd761141903e",
     "tool_names": [
       "ctx_memory",
       "ctx_note",

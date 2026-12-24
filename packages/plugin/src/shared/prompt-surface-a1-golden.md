@@ -5,7 +5,7 @@ Token counts are Claude BPE estimates on the raw text.
 
 ## 1. System-prompt guidance section
 
-### PRIMARY full (reduce=on, memory=on, dreamer=on, temporal=on) — 6433 chars, ~1498 tokens
+### PRIMARY full (reduce=on, memory=on, dreamer=on, temporal=on) — 6467 chars, ~1504 tokens
 
 ```markdown
 ## Magic Context
@@ -32,7 +32,7 @@ Nothing stamped is ever lost. A cleared item goes to the archive — a recent on
 
 Older work is not kept on the desk at all. Magic Context files it as an organized record, `<session-history>`: one heading per stretch of work, `## start-end · date · title`, with a summary underneath. Each heading is a pointer into the archive — `ctx_expand(start, end)` opens that stretch in full when the summary is not enough. Because of this filing, your own earlier messages may mention actions whose tool call is no longer on the desk. That is normal. It is never a reason to fabricate: if there is no tool result on the desk, the action did not happen, and you never inline or invent a tool call, an output, a search result or a diff in your own text.
 
-`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. Phrase your query as a complete question (prefer English) carrying 2–3 exact anchor terms, never bare keywords.
+`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. ALWAYS phrase your query as a complete English question (even in non-English conversations) carrying 2–3 exact anchor terms, never bare keywords.
 
 `<project-memory>` is the pinboard: facts about this project that stay true for the months this work lasts, as `#id: fact` lines — for you, and for every other agent working on this project. `ctx_memory` pins a new one when you learn something that must not have to be found again, and especially when it cost you several turns to find. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note. When the user says "take a note", it always goes in the tray. A note with a `surface_condition` is left with an outside checker that looks the condition up periodically and returns the note only when it holds.
 
@@ -41,7 +41,7 @@ Some things on the desk are Magic Context's own markings, not conversation. `<sy
 Every user message, every text you write and every tool result in this conversation carries a tag such as §12§, numbered in the order they arrive. Start the text of each reply with exactly §N§ and one space, where N is one more than the highest tag number you can see, tool results included. That applies to every reply that has text, including a short sentence written alongside tool calls, for example `§12§ Reading both files in parallel.` followed by the calls. A reply that is only tool calls gets no tag. IMPORTANT: NEVER write tag notation anywhere else: not mid-text and not in tool arguments. To refer to an item in your prose, write "tag 12".
 ```
 
-### PRIMARY memory-off (reduce=on, memory=off) — 6096 chars, ~1418 tokens
+### PRIMARY memory-off (reduce=on, memory=off) — 6130 chars, ~1424 tokens
 
 ```markdown
 ## Magic Context
@@ -68,7 +68,7 @@ Nothing stamped is ever lost. A cleared item goes to the archive — a recent on
 
 Older work is not kept on the desk at all. Magic Context files it as an organized record, `<session-history>`: one heading per stretch of work, `## start-end · date · title`, with a summary underneath. Each heading is a pointer into the archive — `ctx_expand(start, end)` opens that stretch in full when the summary is not enough. Because of this filing, your own earlier messages may mention actions whose tool call is no longer on the desk. That is normal. It is never a reason to fabricate: if there is no tool result on the desk, the action did not happen, and you never inline or invent a tool call, an output, a search result or a diff in your own text.
 
-`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. Phrase your query as a complete question (prefer English) carrying 2–3 exact anchor terms, never bare keywords.
+`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. ALWAYS phrase your query as a complete English question (even in non-English conversations) carrying 2–3 exact anchor terms, never bare keywords.
 
 `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note. When the user says "take a note", it always goes in the tray. A note with a `surface_condition` is left with an outside checker that looks the condition up periodically and returns the note only when it holds.
 
@@ -77,7 +77,7 @@ Some things on the desk are Magic Context's own markings, not conversation. `<sy
 Every user message, every text you write and every tool result in this conversation carries a tag such as §12§, numbered in the order they arrive. Start the text of each reply with exactly §N§ and one space, where N is one more than the highest tag number you can see, tool results included. That applies to every reply that has text, including a short sentence written alongside tool calls, for example `§12§ Reading both files in parallel.` followed by the calls. A reply that is only tool calls gets no tag. IMPORTANT: NEVER write tag notation anywhere else: not mid-text and not in tool arguments. To refer to an item in your prose, write "tag 12".
 ```
 
-### PRIMARY reduce-off (reduce=off, memory=on) — 4311 chars, ~1000 tokens
+### PRIMARY reduce-off (reduce=off, memory=on) — 4345 chars, ~1006 tokens
 
 ```markdown
 ## Magic Context
@@ -102,7 +102,7 @@ Nothing cleared from the desk is ever lost. A cleared item goes to the archive �
 
 Older work is not kept on the desk at all. Magic Context files it as an organized record, `<session-history>`: one heading per stretch of work, `## start-end · date · title`, with a summary underneath. Each heading is a pointer into the archive — `ctx_expand(start, end)` opens that stretch in full when the summary is not enough. Because of this filing, your own earlier messages may mention actions whose tool call is no longer on the desk. That is normal. It is never a reason to fabricate: if there is no tool result on the desk, the action did not happen, and you never inline or invent a tool call, an output, a search result or a diff in your own text.
 
-`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. Phrase your query as a complete question (prefer English) carrying 2–3 exact anchor terms, never bare keywords.
+`ctx_search` searches the archive: anything ever said, decided, committed or noted in this project, including what is filed away. Ask it before you ask the user something that may already be recorded here, and whenever something feels familiar but is not in view. ALWAYS phrase your query as a complete English question (even in non-English conversations) carrying 2–3 exact anchor terms, never bare keywords.
 
 `<project-memory>` is the pinboard: facts about this project that stay true for the months this work lasts, as `#id: fact` lines — for you, and for every other agent working on this project. `ctx_memory` pins a new one when you learn something that must not have to be found again, and especially when it cost you several turns to find. `ctx_note` is the tray for work you intend to return to, with its findings attached; findings without an intention are not a note. When the user says "take a note", it always goes in the tray. A note with a `surface_condition` is left with an outside checker that looks the condition up periodically and returns the note only when it holds.
 
@@ -346,7 +346,7 @@ Examples: category="CONFIG_VALUES", content="The staging API listens on port 844
 }
 ```
 
-### ctx_search — description ~597 tokens, params ~274 tokens (total ~871)
+### ctx_search — description ~601 tokens, params ~282 tokens (total ~883)
 
 **Description:**
 
@@ -354,13 +354,13 @@ Examples: category="CONFIG_VALUES", content="The staging API listens on port 844
 Ask the archive a question — everything recorded in this project (memories, compacted conversation, git commits, primers, notes) plus the cross-project wiki.
 
 How to write `query` (required):
-Write ONE complete natural-language question (prefer English) that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.
+ALWAYS write ONE complete natural-language question in English — even when conversing in another language — that naturally includes 2–3 exact anchor terms you expect in the answer (paths, symbols, config keys, error strings, or domain terms). NEVER pass a bare keyword list — keyword stacks degrade answer synthesis, semantic search, and reranking, whereas a question with 2–3 exact terms gives full semantic and lexical recall.
 - Good: "How are retry_backoff_ms and max_retries configured for the upload client?"
   Bad:  "upload client retry backoff config"
 - Good: "Why did we choose SQLite over Postgres for local storage?"
   Bad:  "SQLite Postgres storage decision"
-- Good: "Where is the opencode source code path on this machine?"
-  Bad:  "opencode source code path"
+- Good: "Where is the invoice template stored in this project?"
+  Bad:  "invoice template path"
 - Exception: memory IDs alone (`#7234`, `12, 34`) resolve directly.
 
 How results work:
@@ -383,7 +383,7 @@ Use `from`/`to` (inclusive UTC `YYYY-MM-DD`) to restrict raw retrieval by date.
 ```json
 {
   "query": {
-    "description": "A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly.",
+    "description": "ALWAYS write a complete natural-language question in English (even in non-English conversations) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: \"How are retry_backoff_ms and max_retries configured for the upload client?\" — Bad: \"upload client retry backoff config\". Memory IDs alone (\"#7234\") resolve directly.",
     "type": "string"
   },
   "limit": {
@@ -422,9 +422,9 @@ The hash handler persists the MD5 of `output.system.join("\\n")`. The values bel
 
 | Variant | Guidance bytes | MD5 system-prompt hash |
 |---|---:|---|
-| PRIMARY full | 6477 | `3259dac298d09ebc15d1a07228155a8a` |
-| PRIMARY memory-off | 6138 | `875ed3890b6ca6b47d4793cd464622e6` |
-| PRIMARY reduce-off | 4335 | `de10a023e8eb4e2189de61fa81536b2a` |
+| PRIMARY full | 6511 | `5cc91da7ee8e3ac14ff7b3371fafb09f` |
+| PRIMARY memory-off | 6172 | `eb2b3df6e8214e7e5ac4b8a28e836102` |
+| PRIMARY reduce-off | 4369 | `9a7dab97ba2d31e365e6c9c71cca4d2d` |
 | SUBAGENT minimal | 2474 | `3bf96d0729b0ff966af8bb16ba71c2e2` |
 
 The OpenCode and Pi runtime compatibility tests consume this snapshot for omitted `prompt_surface` and explicit `{ default: "full" }`: both assert guidance, registered tool descriptions, tool IDs, and hashes; OpenCode also asserts these parameter schemas directly, while Pi asserts its TypeBox-owned schemas stay byte-identical across both config forms.

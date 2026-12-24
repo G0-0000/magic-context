@@ -36,7 +36,7 @@ export const FULL_PARAMETER_DESCRIPTIONS = {
         reason: "Why it is being archived (optional).",
     },
     ctx_search: {
-        query: 'A complete natural-language question (prefer English) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
+        query: 'ALWAYS write a complete natural-language question in English (even in non-English conversations) carrying 2–3 exact anchor terms (paths, symbols, config keys, error strings). NEVER pass a bare keyword list. Good: "How are retry_backoff_ms and max_retries configured for the upload client?" — Bad: "upload client retry backoff config". Memory IDs alone ("#7234") resolve directly.',
         limit: "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
         sources:
             'Restrict to these sources; omit for default synthesized recall across all enabled sources (with automatic wiki fallback), pass [] for classic raw hits across all enabled sources, or exclude "memory" (e.g. ["message"], ["wiki"]) for raw non-memory hits.',
@@ -78,7 +78,7 @@ export const LIGHT_PARAMETER_DESCRIPTIONS = {
         reason: "Why it is archived (optional).",
     },
     ctx_search: {
-        query: 'Complete natural-language question (prefer English) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: "How is retry_backoff_ms configured?"; Bad: "retry backoff config"). Memory IDs alone ("#7234") resolve directly.',
+        query: 'ALWAYS write a complete English question (even in non-English chats) with 2–3 exact anchor terms. NEVER pass bare keywords (Good: "How is retry_backoff_ms configured?"; Bad: "retry backoff config"). Memory IDs alone ("#7234") resolve directly.',
         limit: "Maximum results for raw search or supporting excerpts (default 10, max 25). Does not truncate synthesized answers.",
         sources:
             'Restrict sources; omit for default synthesized recall, pass [] for classic raw search across all enabled sources, or exclude "memory" for raw non-memory hits.',
