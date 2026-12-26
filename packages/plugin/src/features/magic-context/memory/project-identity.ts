@@ -619,7 +619,8 @@ function* probeProjectIdentity(
 ): IdentityProbe<string> {
     assertProjectAllowed(directory, allowHomeProject);
     const canonical = path.resolve(directory);
-    const cachedFallback = directoryFallbackCache.get(canonical);
+    const useCache = options.cache !== false;
+    const cachedFallback = useCache ? directoryFallbackCache.get(canonical) : undefined;
     if (cachedFallback !== undefined) {
         // Serve the cached `dir:` fallback only while the directory still has no
         // `.git` in itself or any ancestor. If a repo appeared above a nested
@@ -631,7 +632,7 @@ function* probeProjectIdentity(
         directoryFallbackCache.delete(canonical);
     }
 
-    if (allowRefresh && asyncIdentityDirectories.has(canonical)) {
+    if (useCache && allowRefresh && asyncIdentityDirectories.has(canonical)) {
         const cooldown = transientFailureCooldown.get(canonical);
         const refreshing = activeIdentityRefreshes.has(canonical);
         if (
@@ -646,7 +647,7 @@ function* probeProjectIdentity(
         }
     }
 
-    if (getActiveCooldown(canonical) !== undefined) {
+    if (useCache && getActiveCooldown(canonical) !== undefined) {
         if (hasGitDir(canonical)) {
             const cachedGitIdentity = reuseLastKnownGitIdentity(canonical);
             if (cachedGitIdentity !== undefined) {
@@ -669,11 +670,13 @@ function* probeProjectIdentity(
             if (error.errorClass === "no_commits") return directoryFallback(canonical);
             if (!hasGitDir(canonical)) {
                 if (error.errorClass === "permission_denied") throw error;
+                if (!useCache) return directoryFallback(canonical);
                 const resolved = rememberedIdentityOrDirectoryFallback(canonical);
                 directoryFallbackCache.set(canonical, resolved);
                 transientFailureCooldown.delete(canonical);
                 return resolved;
             }
+            if (!useCache) throw error;
             transientFailureCooldown.set(canonical, nowMs() + TRANSIENT_FAILURE_COOLDOWN_MS);
             const cachedGitIdentity = reuseLastKnownGitIdentity(canonical);
             if (error.errorClass === "dubious_ownership") recordDubiousOwnershipFallback(canonical);
@@ -706,6 +709,7 @@ function* probeIdentityOrFallback(
     allowHomeProject: boolean,
     options: { cache?: boolean } = {},
 ): IdentityProbe<string> {
+    const useCache = options.cache !== false;
     try {
         return yield* probeProjectIdentity(directory, allowHomeProject, true, options);
     } catch (error) {
@@ -715,7 +719,9 @@ function* probeIdentityOrFallback(
             (error instanceof ProjectIdentityError && error.errorClass === "home_project_disabled")
         )
             throw error;
-        const fallback = rememberedIdentityOrDirectoryFallback(canonical);
+        const fallback = useCache
+            ? rememberedIdentityOrDirectoryFallback(canonical)
+            : directoryFallback(canonical);
         const message = error instanceof Error ? error.message : String(error);
         log(
             `[magic-context] project identity resolution failed for ${canonical}; using directory fallback ${fallback}: ${message}`,
@@ -853,17 +859,20 @@ function* probeSessionIdentity(
     startup: boolean,
     options: { cache?: boolean } = {},
 ): IdentityProbe<string | undefined> {
+    const useCache = options.cache !== false;
     const resolvedDirectory = path.resolve(directory);
     const cacheKey = `${allowHomeProject ? "1" : "0"}\0${resolvedDirectory}`;
-    const cached = sessionIdentityCache.get(cacheKey);
-    if (
-        cached &&
-        (cached.revalidateAt === null || nowMs() < cached.revalidateAt) &&
-        !(cached.identity?.startsWith("dir:") && hasGitDir(resolvedDirectory))
-    ) {
-        return cached.identity;
+    if (useCache) {
+        const cached = sessionIdentityCache.get(cacheKey);
+        if (
+            cached &&
+            (cached.revalidateAt === null || nowMs() < cached.revalidateAt) &&
+            !(cached.identity?.startsWith("dir:") && hasGitDir(resolvedDirectory))
+        ) {
+            return cached.identity;
+        }
+        sessionIdentityCache.delete(cacheKey);
     }
-    sessionIdentityCache.delete(cacheKey);
 
     filesystemProbeObserverForTests?.();
     const canonicalDirectory = (() => {
@@ -886,20 +895,25 @@ function* probeSessionIdentity(
             identity = yield* probeIdentityOrFallback(target, allowHomeProject, options);
         } catch (error) {
             if (!(error instanceof ProjectIdentityError)) throw error;
-            const reason =
-                error.errorClass === "git_identity_unavailable"
-                    ? (pausedIdentityReasons.get(resolvedDirectory) ?? error.errorClass)
-                    : error.errorClass;
-            pausedIdentityReasons.set(resolvedDirectory, reason);
-            const logKey = `${resolvedDirectory}\0${reason}`;
-            if (!pausedIdentityLogged.has(logKey)) {
-                pausedIdentityLogged.add(logKey);
-                log(`[magic-context] memory features paused for ${resolvedDirectory}: ${reason}`);
+            if (useCache) {
+                const reason =
+                    error.errorClass === "git_identity_unavailable"
+                        ? (pausedIdentityReasons.get(resolvedDirectory) ?? error.errorClass)
+                        : error.errorClass;
+                pausedIdentityReasons.set(resolvedDirectory, reason);
+                const logKey = `${resolvedDirectory}\0${reason}`;
+                if (!pausedIdentityLogged.has(logKey)) {
+                    pausedIdentityLogged.add(logKey);
+                    log(
+                        `[magic-context] memory features paused for ${resolvedDirectory}: ${reason}`,
+                    );
+                }
             }
             identity = undefined;
         }
-        if (startup) asyncIdentityDirectories.add(path.resolve(target));
+        if (startup && useCache) asyncIdentityDirectories.add(path.resolve(target));
     }
+    if (!useCache) return identity;
     // A lookup from elsewhere may have finished while this one waited for git. Sessions
     // already use its answer, and a running session never changes its identity.
     const pinned = sessionIdentityCache.get(cacheKey)?.identity;

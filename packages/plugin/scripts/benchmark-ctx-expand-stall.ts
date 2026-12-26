@@ -70,7 +70,9 @@ try {
         const connection = new Database(join(root,'context.db'));
         try { return renderSearchArchive(connection,SESSION,174998,175000,15000); } finally { connection.close(); }
     });
-    const after = await measure('after legacy archive worker', () => renderSearchArchiveOffThread(db,SESSION,174998,175000,15000));
+    const after = await measure('after legacy archive worker', () =>
+        renderSearchArchiveOffThread(db, SESSION, 174998, 175000, 15000).then((r) => r.text),
+    );
     if (before !== after) throw new Error('legacy output differs');
     await measure('bounded startup backfill worker outside search', () => startMessageFtsRowidMapBackfill(db));
     output.push({ backfilledSessionFirst: withMessageFtsSessionFilter(db,SESSION,value=>value), mappedPlan:db.prepare('EXPLAIN QUERY PLAN SELECT f.content FROM message_fts_rowid_map m JOIN message_history_fts f ON f.rowid=m.fts_rowid WHERE m.session_id=? AND m.message_ordinal BETWEEN ? AND ? ORDER BY m.message_ordinal').all(SESSION,174998,175000) });
@@ -78,7 +80,9 @@ try {
         const connection = new Database(join(root,'context.db'));
         try { return renderSearchArchive(connection,SESSION,174998,175000,15000); } finally { connection.close(); }
     });
-    const mappedAfter = await measure('after mapped archive worker', () => renderSearchArchiveOffThread(db,SESSION,174998,175000,15000));
+    const mappedAfter = await measure('after mapped archive worker', () =>
+        renderSearchArchiveOffThread(db, SESSION, 174998, 175000, 15000).then((r) => r.text),
+    );
     if (mappedBefore !== mappedAfter || before !== mappedAfter) throw new Error('mapped output differs');
     console.log(JSON.stringify(output,null,2));
 } finally {

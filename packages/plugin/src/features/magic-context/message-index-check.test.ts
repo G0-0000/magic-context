@@ -366,7 +366,7 @@ it("ctx_expand gives no undone text while the undo waits for a busy store", asyn
     // The archive of a file store is read by a worker, which can't know about the undo.
     const archiveOffThread = () =>
         renderSearchArchiveOffThread(db, SESSION, 205, 205, 10_000, true);
-    expect(await archiveOffThread()).toContain("secretword205");
+    expect((await archiveOffThread()).text).toContain("secretword205");
     const other = openTestDb(join(root, "context.db"));
     const archive = () =>
         renderSearchArchive(db, SESSION, 205, 205, 10_000, true, () => new Map()) ?? "";
@@ -377,7 +377,7 @@ it("ctx_expand gives no undone text while the undo waits for a busy store", asyn
         // Search is closed for this chat until the undo is recorded.
         expect(found("secretword205")).toEqual([]);
         expect(archive()).not.toContain("secretword205");
-        expect(await archiveOffThread()).toBeNull();
+        expect((await archiveOffThread()).text).toBeNull();
     } finally {
         other.exec("ROLLBACK");
         other.close();

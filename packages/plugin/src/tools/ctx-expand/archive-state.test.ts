@@ -70,7 +70,7 @@ test("the OpenCode 2 worker shows no archived text while an undo waits", async (
         const use = (args: object) =>
             expand.execute(args as never, { sessionID: SESSION } as never);
         const texts = async () => ({
-            range: await renderSearchArchiveOffThread(db, SESSION, ordinal, ordinal, 6_000),
+            range: (await renderSearchArchiveOffThread(db, SESSION, ordinal, ordinal, 6_000)).text,
             message: await use({ message: ordinal }),
             verbose: await use({ start: ordinal, end: ordinal, verbose: true }),
         });

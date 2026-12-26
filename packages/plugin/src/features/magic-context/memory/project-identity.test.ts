@@ -292,3 +292,58 @@ describe("the early lookup at OpenCode's start", () => {
         }
     });
 });
+
+describe("cache: false read-only probes", () => {
+    test("a transient git timeout under cache:false does not poison session cache or cooldown", () => {
+        const dir = tempDir();
+        try {
+            const git = (...args: string[]) =>
+                execFileSync(
+                    "git",
+                    ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", ...args],
+                    { cwd: dir, encoding: "utf8", windowsHide: true },
+                ).trim();
+            git("init", "-q");
+            git("commit", "-qm", "one", "--allow-empty");
+            const expected = `git:${git("rev-parse", "HEAD")}`;
+
+            __setProjectIdentityTestHooks({
+                execFileSync: (() => {
+                    throw Object.assign(new Error("timeout"), { code: "ETIMEDOUT", killed: true });
+                }) as typeof execFileSync,
+            });
+            expect(resolveProjectIdentityForSession(dir, true, { cache: false })).toBeUndefined();
+
+            __setProjectIdentityTestHooks({ execFileSync });
+            expect(resolveProjectIdentityForSession(dir, true)).toBe(expected);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    test("cache:false bypasses an existing session cache entry without overwriting it", () => {
+        const dir = tempDir();
+        try {
+            const git = (...args: string[]) =>
+                execFileSync(
+                    "git",
+                    ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", ...args],
+                    { cwd: dir, encoding: "utf8", windowsHide: true },
+                ).trim();
+            git("init", "-q");
+            git("commit", "-qm", "one", "--allow-empty");
+            const first = `git:${git("rev-parse", "HEAD")}`;
+            expect(resolveProjectIdentityForSession(dir, true)).toBe(first);
+
+            git("commit", "--amend", "-qm", "two", "--allow-empty");
+            const amended = `git:${git("rev-parse", "HEAD")}`;
+            expect(amended).not.toBe(first);
+
+            expect(resolveProjectIdentityForSession(dir, true, { cache: false })).toBe(amended);
+            // The cached session entry remains untouched.
+            expect(resolveProjectIdentityForSession(dir, true)).toBe(first);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+});

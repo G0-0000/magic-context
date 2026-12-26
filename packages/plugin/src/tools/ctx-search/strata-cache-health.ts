@@ -592,7 +592,13 @@ export async function rebuildStrataCache(cacheKey: string): Promise<{ cacheKey: 
             "cacheKey is not a discovered, rebuildable strata cache target",
         );
     }
-    const context = tryResolve(discoveredRoot);
+    let context: CacheContext | null = null;
+    try {
+        // Match rebuildCache's default cached identity resolution so the lease key cannot diverge.
+        context = resolveContext(discoveredRoot);
+    } catch {
+        context = null;
+    }
     if (!context) {
         throw new StrataCacheRebuildError(
             "UNKNOWN_CACHE",
